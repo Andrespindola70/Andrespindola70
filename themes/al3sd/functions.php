@@ -61,6 +61,70 @@ function al3sd_meta_description() {
 	);
 }
 
+/**
+ * Endereço de uma fotografia da pasta wp-content/uploads/al3sd-galeria/.
+ *
+ * As fotografias dos trabalhos ficam no servidor, não dentro do tema. Se o ficheiro não
+ * existir devolve '' e quem chama não mostra a imagem: o site nunca fica com fotos partidas.
+ *
+ * @param string $file Nome do ficheiro (ex.: moedas-amarelas.webp).
+ * @return string
+ */
+function al3sd_photo_url( $file ) {
+	$path = al3sd_photo_path( $file );
+	if ( '' === $path ) {
+		return '';
+	}
+	$up = wp_get_upload_dir();
+	return trailingslashit( $up['baseurl'] ) . 'al3sd-galeria/' . rawurlencode( basename( $path ) ) . '?v=' . filemtime( $path );
+}
+
+/**
+ * Caminho no disco de uma fotografia da galeria ('' se não existir).
+ *
+ * @param string $file Nome do ficheiro.
+ * @return string
+ */
+function al3sd_photo_path( $file ) {
+	$up   = wp_get_upload_dir();
+	$path = trailingslashit( $up['basedir'] ) . 'al3sd-galeria/' . basename( $file );
+	return is_file( $path ) ? $path : '';
+}
+
+/**
+ * Fotografias da galeria: largura e altura reais, carregamento só quando aparecem no ecrã
+ * e prioridade para a foto principal do destaque. O bloco de imagem fica igual no editor.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $html, $block ) {
+		if ( false === strpos( $html, '/al3sd-galeria/' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( ! $tags->next_tag( 'img' ) ) {
+			return $html;
+		}
+		$src  = (string) $tags->get_attribute( 'src' );
+		$path = al3sd_photo_path( (string) wp_parse_url( $src, PHP_URL_PATH ) );
+		$size = $path ? wp_getimagesize( $path ) : false;
+		if ( $size && null === $tags->get_attribute( 'width' ) ) {
+			$tags->set_attribute( 'width', (string) $size[0] );
+			$tags->set_attribute( 'height', (string) $size[1] );
+		}
+		$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+		if ( false !== strpos( $class, 'al3sd-hero__photo--main' ) ) {
+			$tags->set_attribute( 'fetchpriority', 'high' );
+		} elseif ( false === strpos( $class, 'al3sd-hero__photo' ) ) {
+			$tags->set_attribute( 'loading', 'lazy' );
+		}
+		$tags->set_attribute( 'decoding', 'async' );
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+
 add_action(
 	'after_setup_theme',
 	function () {

@@ -6,7 +6,7 @@ Description: Tema do site AL3SD — impressão 3D sob medida. Página inicial co
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.0.0
+Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: al3sd
@@ -266,6 +266,38 @@ header.wp-block-template-part {
 	aspect-ratio: 56 / 52;
 }
 
+/* Três fotografias: uma grande à esquerda, duas quadradas à direita */
+.al3sd-hero__photos {
+	display: grid;
+	grid-template-columns: 1.62fr 1fr;
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	gap: clamp(0.6rem, 1.4vw, 0.9rem);
+	width: 100%;
+	max-width: 560px;
+	aspect-ratio: 56 / 43;
+	margin: 0 auto;
+}
+
+.al3sd-hero__photos > * {
+	min-height: 0;
+	margin: 0 !important;
+}
+
+.al3sd-hero__photos > .al3sd-hero__photo--main {
+	grid-row: 1 / span 2;
+}
+
+.al3sd-hero__photos img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 18px;
+	outline: 1px solid rgba(255, 255, 255, 0.08);
+	outline-offset: -1px;
+	box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
 .al3sd-checks {
 	display: flex;
 	flex-wrap: wrap;
@@ -484,6 +516,105 @@ header.wp-block-template-part {
 	font-size: 0.82rem;
 	font-weight: 600;
 	text-align: left;
+}
+
+/* Galeria com fotografias: quadrados, legenda por baixo, 4 colunas (2 no telemóvel) */
+.al3sd-gallery-group {
+	margin-top: clamp(2.25rem, 5vw, 3.5rem) !important;
+}
+
+.al3sd-gallery-group > * + * {
+	margin-block-start: 0;
+}
+
+.al3sd-gallery-group__title {
+	margin: 0;
+	font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+	letter-spacing: -0.015em;
+}
+
+.al3sd-gallery-group__text {
+	max-width: 46rem;
+	margin: 0.45rem 0 1.4rem !important;
+	color: var(--wp--preset--color--muted);
+}
+
+.al3sd-gallery.al3sd-gallery--photos {
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	gap: clamp(1rem, 2.2vw, 1.5rem) clamp(0.75rem, 1.8vw, 1.25rem);
+}
+
+.al3sd-gallery--photos .wp-block-image {
+	overflow: visible;
+	border-radius: 0;
+	background: none;
+}
+
+.al3sd-gallery--photos .wp-block-image img {
+	aspect-ratio: 1;
+	border-radius: 16px;
+	background: var(--wp--preset--color--line);
+	box-shadow: 0 1px 2px rgba(10, 11, 13, 0.06);
+	transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.al3sd-gallery--photos .wp-block-image:hover img {
+	transform: translateY(-4px);
+	box-shadow: 0 18px 36px -16px rgba(10, 11, 13, 0.35);
+}
+
+.al3sd-gallery--photos .wp-block-image figcaption {
+	position: static;
+	margin: 0.7rem 0 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	color: var(--wp--preset--color--ink);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.al3sd-gallery-cta {
+	gap: 1rem 1.75rem;
+	justify-content: space-between;
+	margin-top: clamp(2.5rem, 5vw, 3.5rem) !important;
+	padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 18px;
+	background: var(--wp--preset--color--white);
+}
+
+.al3sd-gallery-cta p {
+	flex: 1 1 22rem;
+	margin: 0;
+	font-weight: 600;
+}
+
+.al3sd-gallery-cta .wp-block-buttons {
+	margin: 0;
+}
+
+@media (max-width: 900px) {
+	.al3sd-gallery.al3sd-gallery--photos {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	.al3sd-gallery--photos .wp-block-image figcaption {
+		font-size: 0.88rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.al3sd-gallery--photos .wp-block-image img {
+		transition: none;
+	}
+
+	.al3sd-gallery--photos .wp-block-image:hover img {
+		transform: none;
+	}
 }
 
 /* ---------- Perguntas frequentes ---------- */

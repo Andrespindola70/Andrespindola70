@@ -3,11 +3,26 @@
  * Title: Destaque principal (hero)
  * Slug: al3sd/hero
  * Categories: al3sd, banner
- * Description: Título, texto, botões de orçamento e ilustração da impressora 3D.
+ * Description: Título, texto, botões de orçamento e três fotografias de trabalhos (ou a ilustração da impressora 3D).
+ *
+ * As fotografias ficam no servidor, em wp-content/uploads/al3sd-galeria/. Se faltar alguma,
+ * mostra a ilustração do tema.
  *
  * @package al3sd
  */
 
+$al3sd_hero_photos = array(
+	array( 'destaque-porta-chaves.webp', 'Porta-chaves AL3SD com moeda magnética para carrinho de compras, em cima de uma secretária', 'al3sd-hero__photo al3sd-hero__photo--main' ),
+	array( 'moedas-amarelas.webp', 'Moedas para carrinho de compras em amarelo e cinzento com o logótipo AL3SD', 'al3sd-hero__photo' ),
+	array( 'coracao-rosa.webp', 'Coração decorativo branco com uma rosa vermelha ao centro', 'al3sd-hero__photo' ),
+);
+foreach ( $al3sd_hero_photos as $al3sd_i => $al3sd_photo ) {
+	$al3sd_hero_photos[ $al3sd_i ][0] = al3sd_photo_url( $al3sd_photo[0] );
+	if ( '' === $al3sd_hero_photos[ $al3sd_i ][0] ) {
+		$al3sd_hero_photos = array();
+		break;
+	}
+}
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"al3sd-section al3sd-hero","backgroundColor":"ink","textColor":"white","layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull al3sd-section al3sd-hero has-white-color has-ink-background-color has-text-color has-background">
@@ -57,9 +72,21 @@
 
 		<!-- wp:column {"verticalAlignment":"center","width":"46%"} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:46%">
+			<?php if ( $al3sd_hero_photos ) : ?>
+			<!-- wp:group {"className":"al3sd-hero__photos","layout":{"type":"default"}} -->
+			<div class="wp-block-group al3sd-hero__photos">
+				<?php foreach ( $al3sd_hero_photos as $al3sd_photo ) : ?>
+				<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"<?php echo esc_attr( $al3sd_photo[2] ); ?>"} -->
+				<figure class="wp-block-image size-full <?php echo esc_attr( $al3sd_photo[2] ); ?>"><img src="<?php echo esc_url( $al3sd_photo[0] ); ?>" alt="<?php echo esc_attr( $al3sd_photo[1] ); ?>"/></figure>
+				<!-- /wp:image -->
+				<?php endforeach; ?>
+			</div>
+			<!-- /wp:group -->
+			<?php else : ?>
 			<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"al3sd-hero__art"} -->
 			<figure class="wp-block-image size-full al3sd-hero__art"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-printer.svg' ) ); ?>" alt="Ilustração de uma impressora 3D imprimindo um vaso, camada por camada"/></figure>
 			<!-- /wp:image -->
+			<?php endif; ?>
 		</div>
 		<!-- /wp:column -->
 	</div>

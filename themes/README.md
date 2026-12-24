@@ -55,7 +55,8 @@ Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
 ### Como editar depois
 
 - **Textos e imagens:** **Aparência → Editor → Modelos → Página inicial**. Clique no texto que quer mudar e digite.
-- **Trocar as ilustrações da galeria por fotos reais:** clique na imagem → **Substituir** → envie a foto.
+- **Fotografias (destaque e galeria "Modelos que já fazemos"):** ficam no servidor, em `public_html/al3sd/wp-content/uploads/al3sd-galeria/`, e não dentro do tema (nem neste repositório, que é público). São ficheiros WebP de 640×640 (a foto grande do destaque tem 720×900). Para trocar uma foto, envie outra com o mesmo nome para essa pasta. A lista de fotos, os títulos e as descrições estão em `patterns/gallery.php` e `patterns/hero.php`.
+- Uma foto que não esteja no servidor simplesmente não aparece; sem nenhuma, o tema volta a mostrar as ilustrações (nunca fica uma imagem partida).
 - **WhatsApp e e-mail:** estão no começo do arquivo `functions.php`, nas constantes `AL3SD_WHATSAPP`, `AL3SD_PHONE_DISPLAY` e `AL3SD_EMAIL`. Se preferir, peça a alteração e o tema é gerado de novo.
 
 ### O que conferir antes de divulgar
@@ -64,7 +65,7 @@ Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
 - Materiais listados: PLA, PETG, ABS e TPU. Remova os que você não usa.
 - Promessas a confirmar: orçamento rápido, peças pequenas prontas "em poucos dias" e envio pelos CTT para todo o país.
 - Rodapé: NIF 516592998 (o do sistema AL3SD), link para o Livro de Reclamações (obrigatório em Portugal para quem vende ao consumidor) e as redes @al3sd_of (Instagram), @a.l.3.s.d (TikTok) e a página do Facebook.
-- As imagens da galeria são ilustrações. O ideal é trocá-las por fotos dos seus trabalhos.
+- A galeria tem muitos modelos de Natal: depois das festas, vale a pena trocar alguns por outros trabalhos.
 
 ### Detalhes técnicos
 
