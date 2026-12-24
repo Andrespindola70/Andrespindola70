@@ -4,9 +4,17 @@
 
 Site de uma página só, com serviços, como funciona, materiais, trabalhos, perguntas frequentes e contato pelo WhatsApp.
 Usa a identidade da marca: logotipo oficial, preto e branco com o azul AL3SD (#2F5BFF), e textos em português de Portugal (os clientes estão em Portugal).
-Endereço previsto: **https://espindola.biz/al3sd/**
+**No ar desde 24/12/2026: https://espindola.biz/al3sd/**
 
-O arquivo pronto para instalar é o **`dist/al3sd.zip`**.
+### Situação atual
+
+- WordPress 7.2 em português de Portugal (com o Acordo Ortográfico), instalado em `public_html/al3sd` na Homehost.
+- Usa a mesma base de dados do site da ALES, mas com tabelas próprias (prefixo `al3sd_`). Nada da ALES foi alterado.
+- Painel: **https://espindola.biz/al3sd/wp-admin**, utilizador **andre**. A Homehost pode mostrar antes uma verificação "não sou um robô"; é normal.
+- Já configurado: slogan "Impressão 3D por medida", fuso de Lisboa, endereços no formato `/nome-da-pagina/`, comentários fechados, conteúdo de exemplo apagado, https obrigatório e sem www.
+- Edição de ficheiros pelo painel desligada por segurança (`DISALLOW_FILE_EDIT`).
+
+O arquivo do tema é o **`dist/al3sd.zip`**. Os passos abaixo só servem se um dia for preciso instalar de novo.
 
 ### Como colocar no ar (cerca de 10 minutos)
 
