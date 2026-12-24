@@ -1,0 +1,1134 @@
+/*
+Theme Name: ALES Personal Service
+Theme URI: https://espindola.biz/
+Author: ALES Personal Service
+Description: Tema do site da ALES Personal Service — transfers nos aeroportos, city tours e motorista particular em Portugal. Preto e branco, nas cores do logo, com o Tesla em destaque.
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ales
+*/
+
+/* ===== Base ===== */
+:root {
+	--ales-radius: 20px;
+	--ales-radius-lg: 28px;
+	--ales-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--ales-shadow: 0 22px 50px -26px rgba(10, 10, 11, 0.38);
+	--ales-line-dark: rgba(255, 255, 255, 0.09);
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 96px;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: #0a0a0b;
+	color: #fff;
+}
+
+.ales-dark ::selection {
+	background: #fff;
+	color: #0a0a0b;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.ales-dark a:where(:not(.wp-element-button)) {
+	color: #fff;
+}
+
+.ales-dark a:where(:not(.wp-element-button)):hover {
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-muted {
+	color: var(--wp--preset--color--muted);
+}
+
+/* ===== Cabeçalho ===== */
+/* O cabeçalho fica preso no topo (aplicado ao contentor da parte do modelo). */
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 100;
+}
+
+/* Sem espaços brancos entre cabeçalho, conteúdo e rodapé. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+/* Preto sólido, como o fundo do logo. (Sem backdrop-filter: ele prenderia o menu do celular dentro do cabeçalho.) */
+.ales-header {
+	padding-block: 12px;
+	box-shadow: inset 0 -1px 0 var(--ales-line-dark);
+}
+
+@media (max-width: 600px) {
+	.wp-site-blocks > header.wp-block-template-part {
+		top: 0;
+	}
+}
+
+.ales-logo {
+	--ales-logo-h: 50px;
+	margin: 0;
+	flex-shrink: 0;
+}
+
+.ales-logo--footer {
+	--ales-logo-h: 76px;
+}
+
+.ales-logo img,
+.wp-block-image.ales-logo img,
+.wp-block-image.ales-logo .components-resizable-box__container img {
+	display: block;
+	width: auto;
+	height: var(--ales-logo-h);
+}
+
+.ales-header__right {
+	gap: clamp(0.75rem, 2.5vw, 2rem);
+}
+
+.ales-nav .wp-block-navigation-item__content {
+	text-decoration: none;
+	opacity: 0.78;
+	transition: opacity 0.2s var(--ales-ease);
+}
+
+.ales-nav .wp-block-navigation-item__content:hover,
+.ales-nav .wp-block-navigation-item__content:focus-visible,
+.ales-nav .wp-block-navigation-item__content[aria-current="page"] {
+	opacity: 1;
+	color: #fff;
+}
+
+.ales-nav .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	padding: 1.25rem clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.ales-nav .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container) {
+	align-items: flex-start;
+}
+
+.ales-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 0.4rem;
+}
+
+.ales-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-size: 1.75rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	opacity: 1;
+}
+
+.ales-header__cta {
+	gap: 0;
+}
+
+.ales-header__cta .wp-block-button__link {
+	padding: 0.62em 1.25em;
+	font-size: 0.92rem;
+}
+
+/* ===== Botões ===== */
+.wp-block-button__link {
+	transition: background-color 0.2s var(--ales-ease), color 0.2s var(--ales-ease), border-color 0.2s var(--ales-ease), transform 0.2s var(--ales-ease);
+}
+
+.wp-block-button__link:hover {
+	transform: translateY(-1px);
+}
+
+.wp-block-buttons {
+	gap: 0.75rem;
+}
+
+.ales-btn-light > .wp-block-button__link {
+	background-color: #fff;
+	color: #0a0a0b;
+}
+
+.ales-btn-light > .wp-block-button__link:hover,
+.ales-btn-light > .wp-block-button__link:focus-visible {
+	background-color: #e4e4e7;
+	color: #0a0a0b;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	background-color: transparent;
+	color: inherit;
+	border: 1.5px solid currentColor;
+	padding: calc(0.9em - 1.5px) calc(1.6em - 1.5px);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background-color: #0a0a0b;
+	border-color: #0a0a0b;
+	color: #fff;
+}
+
+.ales-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.55);
+}
+
+.ales-dark .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background-color: #fff;
+	border-color: #fff;
+	color: #0a0a0b;
+}
+
+/* ===== Textos de apoio ===== */
+.ales-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted);
+}
+
+.ales-eyebrow::before {
+	content: "";
+	flex: 0 0 28px;
+	height: 1.5px;
+	background: currentColor;
+}
+
+.has-text-align-center.ales-eyebrow {
+	justify-content: center;
+}
+
+.ales-dark .ales-eyebrow {
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-lead {
+	max-width: 40rem;
+	font-size: clamp(1.08rem, 0.7rem + 1.1vw, 1.28rem);
+	line-height: 1.6;
+	color: var(--wp--preset--color--muted);
+}
+
+.ales-dark .ales-lead {
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 700;
+	text-decoration: none;
+	color: inherit;
+}
+
+.ales-link a::after {
+	content: "";
+	width: 18px;
+	height: 18px;
+	background: currentColor;
+	-webkit-mask: url(assets/images/icons/seta.svg) center / contain no-repeat;
+	mask: url(assets/images/icons/seta.svg) center / contain no-repeat;
+	transition: transform 0.25s var(--ales-ease);
+}
+
+.ales-link a:hover {
+	color: inherit;
+}
+
+.ales-link a:hover::after {
+	transform: translateX(4px);
+}
+
+/* ===== Abertura (Tesla) ===== */
+.ales-hero {
+	position: relative;
+	overflow: hidden;
+	padding-block: clamp(3rem, 7vw, 6.5rem) clamp(3.5rem, 7vw, 6rem);
+	background-image: radial-gradient(ellipse 60% 70% at 78% 45%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+
+.ales-hero__cols {
+	gap: clamp(2rem, 4vw, 4rem);
+}
+
+.ales-hero h1 {
+	margin-block: 1rem 1.25rem;
+	font-size: clamp(2.6rem, 1.2rem + 4.4vw, 4.6rem);
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+
+.ales-hero .wp-block-buttons {
+	margin-top: 2rem;
+}
+
+.ales-trust {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 1.6rem;
+	margin: 2.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.92rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-trust li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+}
+
+.ales-trust li::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	-webkit-mask: url(assets/images/icons/check.svg) center / contain no-repeat;
+	mask: url(assets/images/icons/check.svg) center / contain no-repeat;
+}
+
+.ales-car {
+	position: relative;
+	isolation: isolate;
+	margin: 0;
+}
+
+/* Luz suave no chão, por baixo do carro. */
+.ales-car::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	left: -4%;
+	right: -8%;
+	bottom: -6%;
+	height: 50%;
+	background: radial-gradient(ellipse 50% 50% at 50% 58%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 55%, transparent 72%);
+	filter: blur(6px);
+}
+
+.ales-car img {
+	display: block;
+	width: 100%;
+	max-width: 780px;
+	height: auto;
+	margin-inline: auto;
+	animation: ales-entrada 0.9s var(--ales-ease) 0.1s both;
+}
+
+@keyframes ales-entrada {
+	from {
+		opacity: 0;
+		transform: translateX(28px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ===== Secções ===== */
+.ales-section {
+	padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.ales-section__head {
+	margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.ales-section h2 {
+	font-size: clamp(2rem, 1.2rem + 2.6vw, 3.1rem);
+}
+
+.ales-section__head h2,
+.ales-page-hero h1,
+.ales-page-hero .wp-block-post-title {
+	margin-block: 0.9rem 1rem;
+}
+
+.ales-grid,
+.ales-steps {
+	--ales-col-min: 16rem;
+	gap: clamp(1rem, 2vw, 1.5rem);
+	/* As colunas ocupam a linha toda e passam para uma só no celular. */
+	grid-template-columns: repeat(auto-fit, minmax(min(var(--ales-col-min), 100%), 1fr)) !important;
+}
+
+#servicos .ales-grid {
+	--ales-col-min: 18rem;
+}
+
+#valores .ales-grid {
+	--ales-col-min: 14rem;
+}
+
+.ales-section .ales-grid:has(> .ales-mv) {
+	--ales-col-min: 20rem;
+}
+
+/* Cartões de serviço */
+.ales-card {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--ales-radius);
+	transition: transform 0.35s var(--ales-ease), box-shadow 0.35s var(--ales-ease);
+}
+
+.ales-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--ales-shadow);
+}
+
+.ales-card > * {
+	margin: 0;
+}
+
+.ales-card__img {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+}
+
+.ales-card__img img,
+.ales-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: grayscale(1) contrast(1.05);
+	transition: filter 0.6s var(--ales-ease), transform 0.7s var(--ales-ease);
+}
+
+.ales-card:hover .ales-card__img img {
+	filter: grayscale(0);
+	transform: scale(1.03);
+}
+
+.ales-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.8rem;
+	padding: 1.6rem 1.6rem 1.8rem;
+}
+
+.ales-card__body > * {
+	margin: 0;
+}
+
+.ales-card__body p {
+	color: var(--wp--preset--color--muted);
+}
+
+.ales-card__body .ales-link {
+	margin-top: auto;
+	padding-top: 0.4rem;
+	color: #0a0a0b;
+}
+
+/* Passos */
+.ales-step {
+	margin: 0;
+	padding: 2rem 1.8rem 2.1rem;
+	background: var(--wp--preset--color--black-2);
+	border: 1px solid var(--ales-line-dark);
+	border-radius: var(--ales-radius);
+}
+
+.ales-step > * {
+	margin: 0;
+}
+
+.ales-step__num {
+	margin-bottom: 1.5rem !important;
+	font-size: 3.2rem;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: transparent;
+	-webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.ales-step h3 {
+	margin-bottom: 0.6rem !important;
+}
+
+.ales-step p:not(.ales-step__num) {
+	color: var(--wp--preset--color--muted-light);
+}
+
+/* Valores (com ícones) */
+.ales-value {
+	position: relative;
+	margin: 0;
+	padding: 2rem 1.8rem 2.1rem;
+	background: #fff;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--ales-radius);
+}
+
+.ales-value > * {
+	margin: 0;
+}
+
+.ales-value h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.ales-value p {
+	color: var(--wp--preset--color--muted);
+}
+
+.ales-icon::before {
+	content: "";
+	display: block;
+	width: 52px;
+	height: 52px;
+	margin-bottom: 1.4rem;
+	background: #0a0a0b;
+	border-radius: 16px;
+}
+
+.ales-icon::after {
+	content: "";
+	position: absolute;
+	top: calc(2rem + 13px);
+	left: calc(1.8rem + 13px);
+	width: 26px;
+	height: 26px;
+	background: #fff;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+.ales-icon--excelencia::after {
+	-webkit-mask-image: url(assets/images/icons/excelencia.svg);
+	mask-image: url(assets/images/icons/excelencia.svg);
+}
+
+.ales-icon--confianca::after {
+	-webkit-mask-image: url(assets/images/icons/confianca.svg);
+	mask-image: url(assets/images/icons/confianca.svg);
+}
+
+.ales-icon--personalizacao::after {
+	-webkit-mask-image: url(assets/images/icons/personalizacao.svg);
+	mask-image: url(assets/images/icons/personalizacao.svg);
+}
+
+.ales-icon--hospitalidade::after {
+	-webkit-mask-image: url(assets/images/icons/hospitalidade.svg);
+	mask-image: url(assets/images/icons/hospitalidade.svg);
+}
+
+/* Sobre nós (resumo) */
+.ales-statement {
+	gap: clamp(2rem, 5vw, 5rem);
+}
+
+.ales-statement h2 {
+	margin-block: 0.9rem 0;
+	font-size: clamp(2rem, 1.1rem + 2.6vw, 3rem);
+}
+
+.ales-statement .ales-lead {
+	margin-top: 0;
+}
+
+@media (min-width: 782px) {
+	.ales-statement .wp-block-column:last-child {
+		padding-top: 2.4rem;
+	}
+}
+
+/* Chamada final */
+.ales-cta {
+	padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.ales-cta__card {
+	padding: clamp(2.75rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+	text-align: center;
+	border-radius: var(--ales-radius-lg);
+	background-image: radial-gradient(ellipse 60% 90% at 50% 125%, rgba(255, 255, 255, 0.16), transparent 70%);
+}
+
+.ales-cta__card h2 {
+	margin: 0 0 1rem;
+	font-size: clamp(2rem, 1.2rem + 2.8vw, 3.2rem);
+}
+
+.ales-cta__card .ales-lead {
+	margin-inline: auto;
+}
+
+.ales-cta__card .wp-block-buttons {
+	margin-top: 2rem;
+}
+
+.ales-cta__contacts {
+	margin-top: 1.75rem !important;
+	font-size: 0.95rem;
+	color: var(--wp--preset--color--muted-light);
+}
+
+/* ===== Páginas internas ===== */
+.ales-page-hero {
+	padding-block: clamp(3.5rem, 7vw, 6rem);
+	background-image: radial-gradient(ellipse 55% 120% at 88% 0%, rgba(255, 255, 255, 0.08), transparent 70%);
+}
+
+.ales-page-hero h1,
+.ales-page-hero .wp-block-post-title {
+	font-size: clamp(2.4rem, 1.2rem + 4vw, 4rem);
+	line-height: 1.04;
+	letter-spacing: -0.035em;
+}
+
+.ales-page-hero .wp-block-post-date {
+	font-size: 0.9rem;
+}
+
+.ales-split {
+	gap: clamp(2rem, 5vw, 5rem);
+}
+
+.ales-split + .ales-split {
+	margin-top: clamp(4rem, 8vw, 7rem) !important;
+}
+
+@media (min-width: 782px) {
+	.ales-split--reverse {
+		flex-direction: row-reverse;
+	}
+}
+
+.ales-split h2 {
+	margin-block: 0.9rem 0.75rem;
+}
+
+.ales-photo {
+	margin: 0;
+	aspect-ratio: 5 / 4;
+	overflow: hidden;
+	border-radius: var(--ales-radius-lg);
+}
+
+.ales-split:hover .ales-photo img {
+	filter: grayscale(0);
+}
+
+.ales-checks {
+	display: grid;
+	gap: 0.8rem;
+	margin: 1.5rem 0 2rem;
+	padding: 0;
+	list-style: none;
+}
+
+.ales-checks li {
+	position: relative;
+	margin: 0;
+	padding-left: 2rem;
+}
+
+.ales-checks li::before {
+	content: "";
+	position: absolute;
+	top: 0.2em;
+	left: 0;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: url(assets/images/icons/check.svg) center / contain no-repeat;
+	mask: url(assets/images/icons/check.svg) center / contain no-repeat;
+}
+
+.ales-story {
+	gap: clamp(2rem, 5vw, 5rem);
+}
+
+.ales-story h2 {
+	margin-block: 0.9rem 0;
+	font-size: clamp(1.9rem, 1.1rem + 2.2vw, 2.7rem);
+}
+
+.ales-story .wp-block-column:last-child p {
+	font-size: 1.1rem;
+	color: #3f3f46;
+}
+
+@media (min-width: 782px) {
+	.ales-story .wp-block-column:first-child {
+		position: sticky;
+		top: 120px;
+		align-self: flex-start;
+	}
+}
+
+.ales-mv {
+	margin: 0;
+	padding: clamp(2rem, 4vw, 2.75rem);
+	background: var(--wp--preset--color--black-2);
+	border: 1px solid var(--ales-line-dark);
+	border-radius: var(--ales-radius);
+}
+
+.ales-mv > * {
+	margin: 0;
+}
+
+.ales-mv p:not(.ales-eyebrow) {
+	margin-top: 1.1rem;
+	font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.4rem);
+	font-weight: 600;
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+}
+
+/* ===== Contato ===== */
+.ales-contact {
+	gap: clamp(2rem, 4vw, 4rem);
+}
+
+.ales-contact h2 {
+	font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.2rem);
+}
+
+.ales-reserva {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem 1.1rem;
+	margin-top: 1.75rem;
+}
+
+.ales-reserva p {
+	margin: 0;
+}
+
+.ales-campo {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.ales-campo--largo,
+.ales-reserva__acoes,
+.ales-reserva__nota {
+	grid-column: 1 / -1;
+}
+
+.ales-reserva label {
+	font-size: 0.88rem;
+	font-weight: 700;
+}
+
+.ales-reserva input,
+.ales-reserva select,
+.ales-reserva textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.8rem 0.95rem;
+	font: inherit;
+	font-size: 1rem;
+	color: #0a0a0b;
+	background: #fff;
+	border: 1.5px solid #d4d4d8;
+	border-radius: 12px;
+	transition: border-color 0.2s var(--ales-ease), box-shadow 0.2s var(--ales-ease);
+}
+
+.ales-reserva textarea {
+	min-height: 112px;
+	resize: vertical;
+}
+
+.ales-reserva :is(input, select, textarea):focus {
+	outline: none;
+	border-color: #0a0a0b;
+	box-shadow: 0 0 0 3px rgba(10, 10, 11, 0.12);
+}
+
+.ales-reserva__acoes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 0.4rem !important;
+}
+
+.ales-reserva button {
+	padding: 0.9em 1.6em;
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	color: #fff;
+	background: #0a0a0b;
+	border: 1.5px solid #0a0a0b;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 0.2s var(--ales-ease), color 0.2s var(--ales-ease), transform 0.2s var(--ales-ease);
+}
+
+.ales-reserva button:hover {
+	background: #1e1e21;
+	transform: translateY(-1px);
+}
+
+.ales-reserva .ales-btn-secundario {
+	color: #0a0a0b;
+	background: transparent;
+}
+
+.ales-reserva .ales-btn-secundario:hover {
+	color: #fff;
+	background: #0a0a0b;
+}
+
+.ales-reserva__nota {
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--muted);
+}
+
+.ales-contact-card {
+	padding: clamp(1.8rem, 4vw, 2.6rem);
+	border-radius: var(--ales-radius-lg);
+}
+
+@media (min-width: 782px) {
+	.ales-contact-card {
+		position: sticky;
+		top: 110px;
+	}
+}
+
+.ales-contact-card h3 {
+	margin-top: 0;
+}
+
+.ales-contact-list {
+	display: grid;
+	gap: 1.15rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ales-ci {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 46px;
+	margin: 0;
+	padding-left: 62px;
+}
+
+.ales-ci::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 46px;
+	height: 46px;
+	margin-top: -23px;
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+}
+
+.ales-ci::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 13px;
+	width: 20px;
+	height: 20px;
+	margin-top: -10px;
+	background: #fff;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+.ales-ci strong {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-ci a {
+	font-weight: 700;
+	text-decoration: none;
+	word-break: break-word;
+}
+
+.ales-ci--whatsapp::after {
+	-webkit-mask-image: url(assets/images/icons/whatsapp.svg);
+	mask-image: url(assets/images/icons/whatsapp.svg);
+}
+
+.ales-ci--telefone::after {
+	-webkit-mask-image: url(assets/images/icons/telefone.svg);
+	mask-image: url(assets/images/icons/telefone.svg);
+}
+
+.ales-ci--email::after {
+	-webkit-mask-image: url(assets/images/icons/email.svg);
+	mask-image: url(assets/images/icons/email.svg);
+}
+
+.ales-ci--instagram::after {
+	-webkit-mask-image: url(assets/images/icons/instagram.svg);
+	mask-image: url(assets/images/icons/instagram.svg);
+}
+
+.ales-ci--facebook::after {
+	-webkit-mask-image: url(assets/images/icons/facebook.svg);
+	mask-image: url(assets/images/icons/facebook.svg);
+}
+
+@media (max-width: 600px) {
+	.ales-reserva {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ===== Páginas de texto (termos, privacidade) ===== */
+.ales-prose {
+	font-size: 1.05rem;
+}
+
+.ales-prose :where(p, li) {
+	color: #3f3f46;
+}
+
+.ales-prose h2 {
+	margin-top: 2.5rem;
+	font-size: 1.6rem;
+}
+
+.ales-prose h3 {
+	margin-top: 2rem;
+	font-size: 1.25rem;
+}
+
+.ales-prose a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ===== Rodapé ===== */
+.ales-footer {
+	padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+	box-shadow: inset 0 1px 0 var(--ales-line-dark);
+}
+
+.ales-footer__cols {
+	gap: clamp(2rem, 4vw, 3rem);
+}
+
+.ales-footer__tagline {
+	margin-top: 1.4rem !important;
+	font-size: 1.15rem;
+	font-weight: 800;
+}
+
+.ales-footer__text {
+	max-width: 22rem;
+	font-size: 0.95rem;
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-footer__title {
+	margin-bottom: 1rem;
+	font-size: 0.78rem !important;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-footer__list {
+	display: grid;
+	gap: 0.55rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ales-footer__list li {
+	margin: 0;
+}
+
+.ales-footer a {
+	color: #fff;
+	text-decoration: none;
+}
+
+.ales-footer__list a {
+	opacity: 0.85;
+}
+
+.ales-footer__list a:hover {
+	color: #fff;
+	opacity: 1;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.wp-block-social-links.ales-social {
+	gap: 0.6rem;
+}
+
+.ales-social .wp-social-link {
+	color: #fff !important;
+	background: var(--wp--preset--color--black-3) !important;
+	border-radius: 12px;
+	transition: background-color 0.2s var(--ales-ease), transform 0.2s var(--ales-ease);
+}
+
+.ales-social .wp-social-link:hover {
+	background: #2c2c30 !important;
+	transform: translateY(-2px);
+}
+
+.ales-social .wp-social-link a {
+	padding: 0.6em;
+}
+
+.ales-social .wp-social-link svg {
+	width: 1.15em;
+	height: 1.15em;
+	fill: currentColor;
+}
+
+.ales-footer__bottom {
+	gap: 0.6rem 1.5rem;
+	margin-top: clamp(2.5rem, 5vw, 4rem) !important;
+	padding-top: 1.6rem;
+	font-size: 0.88rem;
+	color: var(--wp--preset--color--muted-light);
+	border-top: 1px solid var(--ales-line-dark);
+}
+
+.ales-footer__bottom p {
+	margin: 0;
+}
+
+.ales-footer__bottom a {
+	color: var(--wp--preset--color--muted-light);
+}
+
+.ales-footer__bottom a:hover {
+	color: #fff;
+}
+
+/* ===== Botão flutuante do WhatsApp ===== */
+.ales-wa-float {
+	position: fixed;
+	right: clamp(14px, 3vw, 28px);
+	bottom: clamp(14px, 3vw, 28px);
+	z-index: 90;
+	display: grid;
+	place-items: center;
+	width: 58px;
+	height: 58px;
+	color: #fff;
+	background: #0a0a0b;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6), 0 14px 34px -10px rgba(0, 0, 0, 0.55);
+	transition: transform 0.25s var(--ales-ease);
+}
+
+.ales-wa-float:hover,
+.ales-wa-float:focus-visible {
+	color: #fff;
+	transform: scale(1.06);
+}
+
+.ales-wa-float svg {
+	width: 28px;
+	height: 28px;
+	fill: currentColor;
+}
+
+/* ===== Telas pequenas ===== */
+@media (max-width: 781px) {
+	.ales-logo {
+		--ales-logo-h: 42px;
+	}
+
+	.ales-hero {
+		padding-top: 2.5rem;
+	}
+
+	.ales-hero__visual {
+		margin-top: 0.5rem;
+	}
+
+	.ales-logo--footer {
+		--ales-logo-h: 64px;
+	}
+}
+
+@media (max-width: 380px) {
+	.ales-header__cta .wp-block-button__link {
+		padding: 0.55em 0.95em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}

@@ -1,5 +1,25 @@
 # Temas WordPress — espindola.biz
 
+## ALES Personal Service (site principal) — `ales/`
+
+Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e branco, nas cores do logo, com o Tesla branco em destaque.
+**Situação: pronto e testado aqui; ainda não publicado (aguarda aprovação).**
+
+- Páginas: Início, Serviços, Sobre nós e Contato. Termos de Uso e Política de Privacidade mantêm o texto atual.
+- Contato: formulário de orçamento que abre o WhatsApp (ou o e-mail) com a mensagem já montada. Nada fica guardado no site.
+- Contatos num só lugar, no início do `functions.php`: WhatsApp, telefone, e-mail, Instagram e Facebook.
+- Fotos: usa as que já estão no servidor (o Tesla e as três fotos dos serviços); não ficam neste repositório.
+  Na primeira visita, o tema prepara a foto do Tesla para fundo escuro (`inc/foto-carro.php`) e grava
+  `wp-content/uploads/ales/tesla-branco-escuro-2.webp`. Se não conseguir, mostra a foto original.
+- Corrige o que estava errado no site antigo: telefone sem "+351" no link, textos em inglês no formulário,
+  erros de digitação, ano fixo no rodapé, falta de descrição para o Google e para as prévias do WhatsApp.
+
+### Como publicar
+
+1. Enviar a pasta `ales` para `public_html/wp-content/themes/` (ou instalar o `dist/ales.zip` em Aparência → Temas).
+2. Ativar o tema. Nas páginas feitas com o Elementor, o modelo da página passa a "Padrão", senão o Elementor continua a desenhá-las.
+3. Para voltar atrás: ativar de novo o Hello Elementor. O conteúdo antigo continua guardado.
+
 ## AL3SD (impressão 3D) — `al3sd/`
 
 Site de uma página só, com serviços, como funciona, materiais, trabalhos, perguntas frequentes e contato pelo WhatsApp.
