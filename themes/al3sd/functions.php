@@ -57,7 +57,7 @@ function al3sd_mailto_url() {
 function al3sd_meta_description() {
 	return apply_filters(
 		'al3sd_meta_description',
-		'Impressão 3D sob medida: protótipos, peças de reposição, miniaturas, personalizados e modelagem 3D. Peça um orçamento sem compromisso pelo WhatsApp.'
+		'Impressão 3D por medida em Portugal: protótipos, peças de substituição, miniaturas, personalizados e modelação 3D. Peça um orçamento sem compromisso pelo WhatsApp.'
 	);
 }
 
@@ -103,7 +103,7 @@ add_action(
 	'wp_head',
 	function () {
 		if ( ! has_site_icon() ) {
-			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) ) );
+			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/images/favicon.svg' ) ) );
 		}
 
 		$seo_plugin = defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'AIOSEO_VERSION' );

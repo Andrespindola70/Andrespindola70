@@ -3,13 +3,13 @@
  * Title: Trabalhos (galeria)
  * Slug: al3sd/gallery
  * Categories: al3sd, gallery
- * Description: Grade de imagens com exemplos de peças. Troque pelas fotos dos seus trabalhos.
+ * Description: Grelha de imagens com exemplos de peças. Troque pelas fotografias dos seus trabalhos.
  *
  * @package al3sd
  */
 
 $al3sd_items = array(
-	'engrenagem'     => 'Engrenagem de reposição',
+	'engrenagem'     => 'Engrenagem de substituição',
 	'vaso'           => 'Vaso decorativo',
 	'suporte'        => 'Suporte técnico',
 	'cavalo-xadrez'  => 'Peça de xadrez',
@@ -26,7 +26,7 @@ $al3sd_items = array(
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading">Algumas ideias do que dá para fazer</h2>
+		<h2 class="wp-block-heading">Algumas ideias do que é possível fazer</h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"al3sd-lead"} -->

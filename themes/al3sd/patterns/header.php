@@ -17,11 +17,11 @@
 		<!-- wp:group {"className":"al3sd-brand","style":{"spacing":{"blockGap":"0.6rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 		<div class="wp-block-group al3sd-brand">
 			<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"al3sd-brand__mark"} -->
-			<figure class="wp-block-image size-full al3sd-brand__mark"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-mark.svg' ) ); ?>" alt="AL3SD — página inicial"/></a></figure>
+			<figure class="wp-block-image size-full al3sd-brand__mark"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/al3sd-marca.svg' ) ); ?>" alt="AL3SD — página inicial"/></a></figure>
 			<!-- /wp:image -->
 
 			<!-- wp:paragraph {"className":"al3sd-brand__name"} -->
-			<p class="al3sd-brand__name"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">AL<mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-accent-color">3</mark>SD</a></p>
+			<p class="al3sd-brand__name"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">AL3SD</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

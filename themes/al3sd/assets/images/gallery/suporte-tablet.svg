@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t">
 <title id="t">Suporte para tablet impresso em 3D</title>
 <defs>
-  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D212B"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
+  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191C23"/><stop offset="1" stop-color="#0A0B0D"/></linearGradient>
   <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
   <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#000" fill-opacity=".09"/></pattern>
   <radialGradient id="spot" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>

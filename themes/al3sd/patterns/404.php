@@ -20,13 +20,13 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"align":"center","className":"al3sd-lead"} -->
-	<p class="has-text-align-center al3sd-lead">O endereço pode ter mudado ou sido digitado errado.</p>
+	<p class="has-text-align-center al3sd-lead">O endereço pode ter mudado ou ter sido escrito com um erro.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 	<div class="wp-block-buttons">
 		<!-- wp:button -->
-		<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>">Voltar para o início</a></div>
+		<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>">Voltar ao início</a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

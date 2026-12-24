@@ -18,7 +18,7 @@
 		<!-- /wp:paragraph -->
 
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading">Quatro passos, sem complicação</h2>
+		<h2 class="wp-block-heading">Quatro passos, sem complicações</h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->
@@ -34,7 +34,7 @@
 			<h3 class="wp-block-heading">Envie a sua ideia</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Mande o modelo 3D (STL, OBJ ou 3MF), uma foto, um desenho ou as medidas, pelo WhatsApp ou por e-mail.</p>
+			<p>Envie o modelo 3D (STL, OBJ ou 3MF), uma fotografia, um desenho ou as medidas, por WhatsApp ou por e-mail.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -62,7 +62,7 @@
 			<h3 class="wp-block-heading">Imprimimos a peça</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Acompanhamos a impressão e cuidamos do acabamento: remoção de suportes, lixa e montagem.</p>
+			<p>Acompanhamos a impressão e tratamos do acabamento: remoção de suportes, lixagem e montagem.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -76,7 +76,7 @@
 			<h3 class="wp-block-heading">Entrega</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Combine a entrega em mãos ou receba a peça por envio postal, bem embalada.</p>
+			<p>Combine a entrega em mão ou receba a peça pelos CTT, bem embalada.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

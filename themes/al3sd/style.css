@@ -40,12 +40,12 @@ h3,
 }
 
 :where(.has-ink-background-color) a:where(:not(.wp-element-button)) {
-	color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--accent-light);
 }
 
 ::selection {
 	background: var(--wp--preset--color--accent);
-	color: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--white);
 }
 
 /* ---------- Header ---------- */
@@ -83,16 +83,16 @@ header.wp-block-template-part {
 
 .al3sd-brand .al3sd-brand__mark img {
 	display: block;
-	width: 36px;
-	height: 36px;
+	width: auto;
+	height: 30px;
 }
 
 .al3sd-brand .al3sd-brand__name {
 	margin: 0;
-	font-family: var(--wp--preset--font-family--space-grotesk);
-	font-size: 1.5rem;
-	font-weight: 700;
-	letter-spacing: 0.02em;
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: 1.45rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
 	line-height: 1;
 	white-space: nowrap;
 }
@@ -100,10 +100,6 @@ header.wp-block-template-part {
 .al3sd-brand .al3sd-brand__name a {
 	color: inherit !important;
 	text-decoration: none;
-}
-
-.al3sd-brand mark {
-	background: transparent;
 }
 
 .al3sd-nav .wp-block-navigation-item__content {
@@ -217,7 +213,7 @@ header.wp-block-template-part {
 
 .has-ink-background-color .al3sd-eyebrow,
 .has-ink-2-background-color .al3sd-eyebrow {
-	color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--accent-light);
 }
 
 .al3sd-lead {
@@ -236,7 +232,7 @@ header.wp-block-template-part {
 	overflow: hidden;
 	padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
 	background-image:
-		radial-gradient(55% 60% at 78% 45%, rgba(255, 90, 31, 0.18), transparent 70%),
+		radial-gradient(55% 60% at 78% 45%, rgba(47, 91, 255, 0.18), transparent 70%),
 		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
 		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 	background-size: auto, 44px 44px, 44px 44px;
@@ -294,7 +290,7 @@ header.wp-block-template-part {
 	width: 20px;
 	height: 20px;
 	border-radius: 50%;
-	background: rgba(255, 90, 31, 0.16) url("assets/images/icons/check.svg") center / 13px no-repeat;
+	background: rgba(47, 91, 255, 0.16) url("assets/images/icons/check.svg") center / 13px no-repeat;
 }
 
 /* ---------- Botões ---------- */
@@ -334,8 +330,8 @@ header.wp-block-template-part {
 
 .al3sd-card:hover {
 	transform: translateY(-4px);
-	border-color: rgba(255, 90, 31, 0.45);
-	box-shadow: 0 22px 44px -24px rgba(15, 17, 21, 0.35);
+	border-color: rgba(47, 91, 255, 0.45);
+	box-shadow: 0 22px 44px -24px rgba(10, 11, 13, 0.35);
 }
 
 .al3sd-card h3 {
@@ -365,7 +361,7 @@ header.wp-block-template-part {
 	height: 54px;
 	margin-bottom: 1.4rem;
 	border-radius: 15px;
-	background: rgba(255, 90, 31, 0.1) center / 28px no-repeat;
+	background: rgba(47, 91, 255, 0.1) center / 28px no-repeat;
 }
 
 .al3sd-icon--prototipo::before { background-image: url("assets/images/icons/prototipo.svg"); }
@@ -383,7 +379,7 @@ header.wp-block-template-part {
 	font-size: 3rem;
 	font-weight: 700;
 	line-height: 1;
-	-webkit-text-stroke: 1.5px var(--wp--preset--color--accent);
+	-webkit-text-stroke: 1.5px var(--wp--preset--color--accent-light);
 }
 
 /* ---------- Materiais ---------- */
@@ -481,7 +477,7 @@ header.wp-block-template-part {
 	margin: 0;
 	padding: 0.4rem 0.85rem;
 	border-radius: 999px;
-	background: rgba(15, 17, 21, 0.78);
+	background: rgba(10, 11, 13, 0.78);
 	-webkit-backdrop-filter: blur(6px);
 	backdrop-filter: blur(6px);
 	color: #fff;
@@ -525,7 +521,7 @@ header.wp-block-template-part {
 	width: 34px;
 	height: 34px;
 	border-radius: 50%;
-	background: rgba(255, 90, 31, 0.1);
+	background: rgba(47, 91, 255, 0.1);
 	color: var(--wp--preset--color--accent-strong);
 	font-size: 1.4rem;
 	font-weight: 500;
@@ -546,7 +542,7 @@ header.wp-block-template-part {
 /* ---------- Chamada final ---------- */
 .al3sd-cta {
 	padding-block: clamp(3.75rem, 8vw, 6rem);
-	background-image: repeating-linear-gradient(0deg, rgba(15, 17, 21, 0.07) 0 2px, transparent 2px 11px);
+	background-image: repeating-linear-gradient(0deg, rgba(10, 11, 13, 0.07) 0 2px, transparent 2px 11px);
 }
 
 .al3sd-cta h2 {
@@ -575,6 +571,10 @@ header.wp-block-template-part {
 }
 
 /* ---------- Rodapé ---------- */
+.al3sd-nowrap {
+	white-space: nowrap;
+}
+
 .al3sd-footer {
 	padding-block: clamp(3.5rem, 7vw, 5rem) 1.75rem;
 }
@@ -614,7 +614,7 @@ header.wp-block-template-part {
 }
 
 .al3sd-footer a:where(:not(.wp-element-button):not(.al3sd-wa-float)):hover {
-	color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--accent-light);
 	opacity: 1;
 }
 

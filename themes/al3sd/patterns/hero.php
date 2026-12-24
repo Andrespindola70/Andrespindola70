@@ -16,7 +16,7 @@
 		<!-- wp:column {"verticalAlignment":"center","width":"54%"} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54%">
 			<!-- wp:paragraph {"className":"al3sd-eyebrow"} -->
-			<p class="al3sd-eyebrow">Impressão 3D sob medida</p>
+			<p class="al3sd-eyebrow">Impressão 3D por medida</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":1,"className":"al3sd-hero__title"} -->
@@ -24,7 +24,7 @@
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"al3sd-lead"} -->
-			<p class="al3sd-lead">Protótipos, peças de reposição, miniaturas e personalizados impressos em 3D, com acabamento cuidadoso. Envie o seu modelo — ou só a ideia — e receba um orçamento sem compromisso.</p>
+			<p class="al3sd-lead">Protótipos, peças de substituição, miniaturas e personalizados impressos em 3D, com acabamento cuidadoso. Envie o seu modelo — ou só a ideia — e receba um orçamento sem compromisso.</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->
@@ -45,7 +45,7 @@
 				<li>Orçamento rápido e sem compromisso</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li>Modelagem a partir de foto ou desenho</li>
+				<li>Modelação a partir de fotografia ou desenho</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li>Peças únicas ou pequenas séries</li>

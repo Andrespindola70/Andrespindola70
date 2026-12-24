@@ -3,6 +3,7 @@
 ## AL3SD (impressão 3D) — `al3sd/`
 
 Site de uma página só, com serviços, como funciona, materiais, trabalhos, perguntas frequentes e contato pelo WhatsApp.
+Usa a identidade da marca: logotipo oficial, preto e branco com o azul AL3SD (#2F5BFF), e textos em português de Portugal (os clientes estão em Portugal).
 Endereço previsto: **https://espindola.biz/al3sd/**
 
 O arquivo pronto para instalar é o **`dist/al3sd.zip`**.
@@ -13,7 +14,7 @@ O arquivo pronto para instalar é o **`dist/al3sd.zip`**.
    - Entre no painel da Homehost (cPanel) e abra o instalador de aplicativos (Softaculous ou "WordPress").
    - Clique em **Instalar** e escolha o domínio `espindola.biz`.
    - No campo **Diretório**, escreva `al3sd`. Atenção: alguns instaladores já vêm preenchidos com `wp`.
-   - Nome do site: `AL3SD`. Descrição: `Impressão 3D sob medida`.
+   - Nome do site: `AL3SD`. Descrição: `Impressão 3D por medida`.
    - Crie um usuário e uma senha fortes para o painel. Anote os dois.
 2. **Envie o tema.**
    - Acesse `https://espindola.biz/al3sd/wp-admin` e entre com o usuário criado.
@@ -33,7 +34,8 @@ Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
 
 - Contatos: e-mail **geral@espindola.biz** e WhatsApp **+351 924 786 464** (o mesmo da ALES; troque se o AL3SD tiver um número próprio).
 - Materiais listados: PLA, PETG, ABS e TPU. Remova os que você não usa.
-- Promessas a confirmar: orçamento rápido, peças pequenas prontas "em poucos dias" e envio por correio.
+- Promessas a confirmar: orçamento rápido, peças pequenas prontas "em poucos dias" e envio pelos CTT para todo o país.
+- Rodapé: NIF 516592998 (o do sistema AL3SD), link para o Livro de Reclamações (obrigatório em Portugal para quem vende ao consumidor) e as redes @al3sd_of (Instagram), @a.l.3.s.d (TikTok) e a página do Facebook.
 - As imagens da galeria são ilustrações. O ideal é trocá-las por fotos dos seus trabalhos.
 
 ### Detalhes técnicos

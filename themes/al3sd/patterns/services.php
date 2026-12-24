@@ -43,10 +43,10 @@
 		<!-- wp:group {"className":"al3sd-card al3sd-icon al3sd-icon--reposicao","layout":{"type":"default"}} -->
 		<div class="wp-block-group al3sd-card al3sd-icon al3sd-icon--reposicao">
 			<!-- wp:heading {"level":3} -->
-			<h3 class="wp-block-heading">Peças de reposição</h3>
+			<h3 class="wp-block-heading">Peças de substituição</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Quebrou e não se encontra à venda? Reproduzimos a peça a partir do original ou das medidas.</p>
+			<p>Partiu-se e já não se vende? Reproduzimos a peça a partir do original ou das medidas.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -54,10 +54,10 @@
 		<!-- wp:group {"className":"al3sd-card al3sd-icon al3sd-icon--miniatura","layout":{"type":"default"}} -->
 		<div class="wp-block-group al3sd-card al3sd-icon al3sd-icon--miniatura">
 			<!-- wp:heading {"level":3} -->
-			<h3 class="wp-block-heading">Miniaturas e maquetes</h3>
+			<h3 class="wp-block-heading">Miniaturas e maquetas</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Figuras, peças de jogos e maquetes com riqueza de detalhes, prontas para pintar.</p>
+			<p>Figuras, peças de jogos e maquetas com muito detalhe, prontas a pintar.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -68,7 +68,7 @@
 			<h3 class="wp-block-heading">Personalizados e brindes</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Presentes, placas, troféus e brindes com nome, logo ou a identidade da sua marca.</p>
+			<p>Presentes, placas, troféus e brindes com nome, logótipo ou a identidade da sua marca.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -76,10 +76,10 @@
 		<!-- wp:group {"className":"al3sd-card al3sd-icon al3sd-icon--modelagem","layout":{"type":"default"}} -->
 		<div class="wp-block-group al3sd-card al3sd-icon al3sd-icon--modelagem">
 			<!-- wp:heading {"level":3} -->
-			<h3 class="wp-block-heading">Modelagem 3D</h3>
+			<h3 class="wp-block-heading">Modelação 3D</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Não tem o modelo 3D? Criamos o projeto a partir de um desenho, de uma foto ou das medidas.</p>
+			<p>Não tem o modelo 3D? Criamos o projeto a partir de um desenho, de uma fotografia ou das medidas.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -90,7 +90,7 @@
 			<h3 class="wp-block-heading">Pequenas séries</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Dezenas de unidades para lojas, eventos e empresas, com qualidade constante do primeiro ao último.</p>
+			<p>Dezenas de unidades para lojas, eventos e empresas, com a mesma qualidade da primeira à última.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

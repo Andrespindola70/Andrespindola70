@@ -52,7 +52,7 @@
 			<h3 class="wp-block-heading">PETG</h3>
 			<!-- /wp:heading -->
 			<!-- wp:paragraph -->
-			<p>Resistente a impacto, água e sol. Para peças funcionais e de uso externo.</p>
+			<p>Resistente ao impacto, à água e ao sol. Para peças funcionais e de uso exterior.</p>
 			<!-- /wp:paragraph -->
 			<!-- wp:list {"className":"al3sd-tags"} -->
 			<ul class="wp-block-list al3sd-tags">
@@ -60,7 +60,7 @@
 				<li>Resistente</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li>Uso externo</li>
+				<li>Uso exterior</li>
 				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
@@ -112,7 +112,7 @@
 	<!-- /wp:group -->
 
 	<!-- wp:paragraph {"align":"center","className":"al3sd-note"} -->
-	<p class="has-text-align-center al3sd-note">Não sabe qual escolher? Conte para que serve a peça e indicamos o melhor material.</p>
+	<p class="has-text-align-center al3sd-note">Não sabe qual escolher? Diga-nos para que serve a peça e indicamos o melhor material.</p>
 	<!-- /wp:paragraph -->
 </section>
 <!-- /wp:group -->

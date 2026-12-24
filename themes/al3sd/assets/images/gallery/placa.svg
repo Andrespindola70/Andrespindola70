@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t">
 <title id="t">Placa personalizada impressa em 3D</title>
 <defs>
-  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D212B"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
+  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#191C23"/><stop offset="1" stop-color="#0A0B0D"/></linearGradient>
   <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
   <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#000" fill-opacity=".09"/></pattern>
   <radialGradient id="spot" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -11,21 +11,21 @@
 <rect width="600" height="450" fill="url(#grid)"/>
 <rect width="600" height="450" fill="url(#spot)"/>
 <ellipse cx="306" cy="380" rx="175" ry="16" fill="#000" opacity=".6" filter="url(#soft)"/>
-<path d="M172.1,178.8 H448.1 A22,22 0 0 1 470.1,200.8 V306.8 A22,22 0 0 1 448.1,328.8 H172.1 A22,22 0 0 1 150.1,306.8 V200.8 A22,22 0 0 1 172.1,178.8Z" fill="#7F2D0F" fill-rule="evenodd"/>
-<path d="M171.2,176.4 H447.2 A22,22 0 0 1 469.2,198.4 V304.4 A22,22 0 0 1 447.2,326.4 H171.2 A22,22 0 0 1 149.2,304.4 V198.4 A22,22 0 0 1 171.2,176.4Z" fill="#933411" fill-rule="evenodd"/>
-<path d="M170.4,174 H446.4 A22,22 0 0 1 468.4,196 V302 A22,22 0 0 1 446.4,324 H170.4 A22,22 0 0 1 148.4,302 V196 A22,22 0 0 1 170.4,174Z" fill="#7F2D0F" fill-rule="evenodd"/>
-<path d="M169.6,171.6 H445.6 A22,22 0 0 1 467.6,193.6 V299.6 A22,22 0 0 1 445.6,321.6 H169.6 A22,22 0 0 1 147.6,299.6 V193.6 A22,22 0 0 1 169.6,171.6Z" fill="#933411" fill-rule="evenodd"/>
-<path d="M168.7,169.2 H444.7 A22,22 0 0 1 466.7,191.2 V297.2 A22,22 0 0 1 444.7,319.2 H168.7 A22,22 0 0 1 146.7,297.2 V191.2 A22,22 0 0 1 168.7,169.2Z" fill="#7F2D0F" fill-rule="evenodd"/>
-<path d="M167.9,166.8 H443.9 A22,22 0 0 1 465.9,188.8 V294.8 A22,22 0 0 1 443.9,316.8 H167.9 A22,22 0 0 1 145.9,294.8 V188.8 A22,22 0 0 1 167.9,166.8Z" fill="#933411" fill-rule="evenodd"/>
-<path d="M167,164.4 H443 A22,22 0 0 1 465,186.4 V292.4 A22,22 0 0 1 443,314.4 H167 A22,22 0 0 1 145,292.4 V186.4 A22,22 0 0 1 167,164.4Z" fill="#7F2D0F" fill-rule="evenodd"/>
-<path d="M166.2,162 H442.2 A22,22 0 0 1 464.2,184 V290 A22,22 0 0 1 442.2,312 H166.2 A22,22 0 0 1 144.2,290 V184 A22,22 0 0 1 166.2,162Z" fill="#933411" fill-rule="evenodd"/>
-<path d="M165.4,159.6 H441.4 A22,22 0 0 1 463.4,181.6 V287.6 A22,22 0 0 1 441.4,309.6 H165.4 A22,22 0 0 1 143.4,287.6 V181.6 A22,22 0 0 1 165.4,159.6Z" fill="#7F2D0F" fill-rule="evenodd"/>
-<path d="M164.5,157.2 H440.5 A22,22 0 0 1 462.5,179.2 V285.2 A22,22 0 0 1 440.5,307.2 H164.5 A22,22 0 0 1 142.5,285.2 V179.2 A22,22 0 0 1 164.5,157.2Z" fill="#933411" fill-rule="evenodd"/>
-<path d="M163.7,154.8 H439.7 A22,22 0 0 1 461.7,176.8 V282.8 A22,22 0 0 1 439.7,304.8 H163.7 A22,22 0 0 1 141.7,282.8 V176.8 A22,22 0 0 1 163.7,154.8Z" fill="#7F2D0F" fill-rule="evenodd"/>
-<path d="M162.8,152.4 H438.8 A22,22 0 0 1 460.8,174.4 V280.4 A22,22 0 0 1 438.8,302.4 H162.8 A22,22 0 0 1 140.8,280.4 V174.4 A22,22 0 0 1 162.8,152.4Z" fill="#933411" fill-rule="evenodd"/>
-<path d="M162,150 H438 A22,22 0 0 1 460,172 V278 A22,22 0 0 1 438,300 H162 A22,22 0 0 1 140,278 V172 A22,22 0 0 1 162,150Z" fill="#FF5A1F" fill-rule="evenodd"/>
+<path d="M172.1,178.8 H448.1 A22,22 0 0 1 470.1,200.8 V306.8 A22,22 0 0 1 448.1,328.8 H172.1 A22,22 0 0 1 150.1,306.8 V200.8 A22,22 0 0 1 172.1,178.8Z" fill="#172D7F" fill-rule="evenodd"/>
+<path d="M171.2,176.4 H447.2 A22,22 0 0 1 469.2,198.4 V304.4 A22,22 0 0 1 447.2,326.4 H171.2 A22,22 0 0 1 149.2,304.4 V198.4 A22,22 0 0 1 171.2,176.4Z" fill="#1B3493" fill-rule="evenodd"/>
+<path d="M170.4,174 H446.4 A22,22 0 0 1 468.4,196 V302 A22,22 0 0 1 446.4,324 H170.4 A22,22 0 0 1 148.4,302 V196 A22,22 0 0 1 170.4,174Z" fill="#172D7F" fill-rule="evenodd"/>
+<path d="M169.6,171.6 H445.6 A22,22 0 0 1 467.6,193.6 V299.6 A22,22 0 0 1 445.6,321.6 H169.6 A22,22 0 0 1 147.6,299.6 V193.6 A22,22 0 0 1 169.6,171.6Z" fill="#1B3493" fill-rule="evenodd"/>
+<path d="M168.7,169.2 H444.7 A22,22 0 0 1 466.7,191.2 V297.2 A22,22 0 0 1 444.7,319.2 H168.7 A22,22 0 0 1 146.7,297.2 V191.2 A22,22 0 0 1 168.7,169.2Z" fill="#172D7F" fill-rule="evenodd"/>
+<path d="M167.9,166.8 H443.9 A22,22 0 0 1 465.9,188.8 V294.8 A22,22 0 0 1 443.9,316.8 H167.9 A22,22 0 0 1 145.9,294.8 V188.8 A22,22 0 0 1 167.9,166.8Z" fill="#1B3493" fill-rule="evenodd"/>
+<path d="M167,164.4 H443 A22,22 0 0 1 465,186.4 V292.4 A22,22 0 0 1 443,314.4 H167 A22,22 0 0 1 145,292.4 V186.4 A22,22 0 0 1 167,164.4Z" fill="#172D7F" fill-rule="evenodd"/>
+<path d="M166.2,162 H442.2 A22,22 0 0 1 464.2,184 V290 A22,22 0 0 1 442.2,312 H166.2 A22,22 0 0 1 144.2,290 V184 A22,22 0 0 1 166.2,162Z" fill="#1B3493" fill-rule="evenodd"/>
+<path d="M165.4,159.6 H441.4 A22,22 0 0 1 463.4,181.6 V287.6 A22,22 0 0 1 441.4,309.6 H165.4 A22,22 0 0 1 143.4,287.6 V181.6 A22,22 0 0 1 165.4,159.6Z" fill="#172D7F" fill-rule="evenodd"/>
+<path d="M164.5,157.2 H440.5 A22,22 0 0 1 462.5,179.2 V285.2 A22,22 0 0 1 440.5,307.2 H164.5 A22,22 0 0 1 142.5,285.2 V179.2 A22,22 0 0 1 164.5,157.2Z" fill="#1B3493" fill-rule="evenodd"/>
+<path d="M163.7,154.8 H439.7 A22,22 0 0 1 461.7,176.8 V282.8 A22,22 0 0 1 439.7,304.8 H163.7 A22,22 0 0 1 141.7,282.8 V176.8 A22,22 0 0 1 163.7,154.8Z" fill="#172D7F" fill-rule="evenodd"/>
+<path d="M162.8,152.4 H438.8 A22,22 0 0 1 460.8,174.4 V280.4 A22,22 0 0 1 438.8,302.4 H162.8 A22,22 0 0 1 140.8,280.4 V174.4 A22,22 0 0 1 162.8,152.4Z" fill="#1B3493" fill-rule="evenodd"/>
+<path d="M162,150 H438 A22,22 0 0 1 460,172 V278 A22,22 0 0 1 438,300 H162 A22,22 0 0 1 140,278 V172 A22,22 0 0 1 162,150Z" fill="#2F5BFF" fill-rule="evenodd"/>
 <path d="M162,150 H438 A22,22 0 0 1 460,172 V278 A22,22 0 0 1 438,300 H162 A22,22 0 0 1 140,278 V172 A22,22 0 0 1 162,150Z" fill="url(#lines)" fill-rule="evenodd"/>
 <path d="M162,150 H438 A22,22 0 0 1 460,172 V278 A22,22 0 0 1 438,300 H162 A22,22 0 0 1 140,278 V172 A22,22 0 0 1 162,150Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" transform="translate(300 225) scale(.9) translate(-300 -225)"/>
-<text x="301" y="241" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="40" letter-spacing="5" fill="#fff" fill-opacity=".35">SEU NOME</text>
-<text x="300" y="239" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="40" letter-spacing="5" fill="#C2410C">SEU NOME</text>
+<text x="301" y="241" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="29" letter-spacing="3" fill="#fff" fill-opacity=".35">O SEU NOME</text>
+<text x="300" y="239" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="29" letter-spacing="3" fill="#1E3FD1">O SEU NOME</text>
 </svg>

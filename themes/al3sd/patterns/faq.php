@@ -9,11 +9,11 @@
  */
 
 $al3sd_faq = array(
-	'Preciso ter o modelo 3D pronto?'      => 'Não. Se tiver o modelo (STL, OBJ ou 3MF), ótimo. Se não tiver, criamos a partir de uma foto, de um desenho ou das medidas da peça.',
+	'Preciso de ter o modelo 3D pronto?'   => 'Não. Se tiver o modelo (STL, OBJ ou 3MF), ótimo. Se não tiver, fazemos a modelação a partir de uma fotografia, de um desenho ou das medidas da peça.',
 	'Quanto custa uma impressão 3D?'       => 'Depende do tamanho, do material, do tempo de impressão e do acabamento. Envie a sua ideia e respondemos com o valor exato, sem compromisso.',
-	'Qual é o prazo?'                      => 'Peças pequenas costumam ficar prontas em poucos dias. O prazo exato vem junto com o orçamento.',
-	'Dá para imprimir peças grandes?'      => 'Sim. Peças maiores do que a área da impressora são divididas em partes, impressas e montadas com encaixes ou colagem.',
-	'Fazem envio?'                         => 'Sim. Enviamos por correio, bem embalado, e também é possível combinar a entrega em mãos.',
+	'Qual é o prazo?'                      => 'Peças pequenas costumam ficar prontas em poucos dias. O prazo exato segue com o orçamento.',
+	'É possível imprimir peças grandes?'   => 'Sim. Peças maiores do que a área da impressora são divididas em partes, impressas e montadas com encaixes ou colagem.',
+	'Fazem envios?'                        => 'Sim. Enviamos pelos CTT para todo o país, bem embalado, e também é possível combinar a entrega em mão.',
 );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"al3sd-section","backgroundColor":"white","layout":{"type":"constrained"}} -->
@@ -31,7 +31,7 @@ $al3sd_faq = array(
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"al3sd-lead"} -->
-			<p class="al3sd-lead">Não encontrou a sua dúvida? Fale com a gente pelo WhatsApp.</p>
+			<p class="al3sd-lead">Não encontrou a resposta? Fale connosco pelo WhatsApp.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
