@@ -24,7 +24,7 @@ if ( ! defined( 'AL3SD_PHONE_DISPLAY' ) ) {
 
 /** E-mail de contato. */
 if ( ! defined( 'AL3SD_EMAIL' ) ) {
-	define( 'AL3SD_EMAIL', 'contato@espindola.biz' );
+	define( 'AL3SD_EMAIL', 'geral@espindola.biz' );
 }
 
 /**

@@ -31,7 +31,7 @@ Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
 
 ### O que conferir antes de divulgar
 
-- O WhatsApp e o e-mail usados por enquanto são os da ALES: **+351 924 786 464** e **contato@espindola.biz**.
+- Contatos: e-mail **geral@espindola.biz** e WhatsApp **+351 924 786 464** (o mesmo da ALES; troque se o AL3SD tiver um número próprio).
 - Materiais listados: PLA, PETG, ABS e TPU. Remova os que você não usa.
 - Promessas a confirmar: orçamento rápido, peças pequenas prontas "em poucos dias" e envio por correio.
 - As imagens da galeria são ilustrações. O ideal é trocá-las por fotos dos seus trabalhos.
