@@ -112,7 +112,11 @@ add_action(
 		}
 
 		$description = al3sd_meta_description();
-		$title       = get_bloginfo( 'name' ) . ' — ' . get_bloginfo( 'description' );
+		$title       = get_bloginfo( 'name' );
+		$tagline     = get_bloginfo( 'description' );
+		if ( '' !== trim( $tagline ) ) {
+			$title .= ' — ' . $tagline;
+		}
 		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
 		printf( '<meta property="og:type" content="website">' . "\n" );
 		printf( '<meta property="og:title" content="%s">' . "\n", esc_attr( $title ) );
