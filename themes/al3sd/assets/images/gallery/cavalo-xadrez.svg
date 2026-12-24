@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t">
+<title id="t">Peça de xadrez impressa em 3D</title>
+<defs>
+  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D212B"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#000" fill-opacity=".09"/></pattern>
+  <radialGradient id="spot" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="600" height="450" fill="url(#tbg)"/>
+<rect width="600" height="450" fill="url(#grid)"/>
+<rect width="600" height="450" fill="url(#spot)"/>
+<ellipse cx="300" cy="384" rx="120" ry="16" fill="#000" opacity=".6" filter="url(#soft)"/>
+<rect x="206" y="348" width="188" height="30" rx="10" fill="#D8D0C2"/>
+<rect x="206" y="348" width="188" height="30" rx="10" fill="url(#lines)"/>
+<rect x="222" y="322" width="156" height="30" rx="9" fill="#E7E0D4"/>
+<rect x="222" y="322" width="156" height="30" rx="9" fill="url(#lines)"/>
+<rect x="242" y="298" width="118" height="28" rx="8" fill="#EFE9DF"/>
+<rect x="242" y="298" width="118" height="28" rx="8" fill="url(#lines)"/>
+<path d="M258,300 L264,252 L250,222 L236,198 L229,172 L214,160 L212,146 L224,136 L246,116 L270,99 L288,92 L294,74 L306,70 L310,86 L328,104 L344,132 L354,168 L358,210 L356,255 L352,300Z" fill="#F3EEE6"/>
+<path d="M318,92 L336,118 L350,150 L356,190 L356,240 L352,300 L322,300 L326,250 L322,200 L312,156 L300,120Z" fill="#D9D1C3"/>
+<path d="M258,300 L264,252 L250,222 L236,198 L229,172 L214,160 L212,146 L224,136 L246,116 L270,99 L288,92 L294,74 L306,70 L310,86 L328,104 L344,132 L354,168 L358,210 L356,255 L352,300Z" fill="url(#lines)"/>
+<circle cx="262" cy="128" r="5" fill="#2A2F3A"/>
+<path d="M232,176 Q248,180 258,170" fill="none" stroke="#B8AE9E" stroke-width="3" stroke-linecap="round"/>
+</svg>

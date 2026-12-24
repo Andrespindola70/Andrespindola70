@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t">
+<title id="t">Vaso decorativo impresso em 3D</title>
+<defs>
+  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D212B"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#000" fill-opacity=".09"/></pattern>
+  <radialGradient id="spot" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<linearGradient id="layer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A93508"/><stop offset=".3" stop-color="#FF5A1F"/><stop offset=".58" stop-color="#FF9466"/><stop offset="1" stop-color="#B83A0A"/></linearGradient></defs>
+<rect width="600" height="450" fill="url(#tbg)"/>
+<rect width="600" height="450" fill="url(#grid)"/>
+<rect width="600" height="450" fill="url(#spot)"/>
+<ellipse cx="300" cy="386" rx="150" ry="16" fill="#000" opacity=".6" filter="url(#soft)"/>
+<rect x="228.7" y="373.8" width="142.6" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="226.9" y="366.8" width="146.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="222.1" y="359.8" width="155.8" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="215.5" y="352.8" width="169.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="208.7" y="345.8" width="182.7" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="203.4" y="338.8" width="193.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="201.1" y="331.8" width="197.7" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="200.7" y="324.8" width="198.5" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="199.4" y="317.8" width="201.2" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="197.3" y="310.8" width="205.4" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="194.6" y="303.8" width="210.7" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="191.8" y="296.8" width="216.4" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="189.1" y="289.8" width="221.8" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="186.9" y="282.8" width="226.2" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="185.5" y="275.8" width="229.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="185" y="268.8" width="230" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="185.5" y="261.8" width="229" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="186.9" y="254.8" width="226.3" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="188.9" y="247.8" width="222.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="191.5" y="240.8" width="217.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="194.2" y="233.8" width="211.6" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="196.8" y="226.8" width="206.4" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="199" y="219.8" width="202.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="200.4" y="212.8" width="199.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="201.1" y="205.8" width="197.8" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="201.8" y="198.8" width="196.5" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="204.4" y="191.8" width="191.2" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="208.6" y="184.8" width="182.7" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="213.9" y="177.8" width="172.2" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="219.5" y="170.8" width="161" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="224.6" y="163.8" width="150.8" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="228.5" y="156.8" width="143" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="230.7" y="149.8" width="138.7" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="231.1" y="142.8" width="137.9" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="231.6" y="135.8" width="136.8" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="232.6" y="128.8" width="134.9" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="233.7" y="121.8" width="132.6" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="234.8" y="114.8" width="130.5" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="235.4" y="107.8" width="129.1" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="235.5" y="100.8" width="129" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="233.4" y="93.8" width="133.2" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="229.3" y="86.8" width="141.5" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="224.6" y="79.8" width="150.9" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="220.9" y="72.8" width="158.2" height="5.5" rx="2.8" fill="url(#layer)"/>
+<rect x="219.5" y="65.8" width="161" height="5.5" rx="2.8" fill="url(#layer)"/>
+</svg>

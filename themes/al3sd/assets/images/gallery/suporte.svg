@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t">
+<title id="t">Suporte técnico impresso em 3D</title>
+<defs>
+  <linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D212B"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+  <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1.2" fill="#000" fill-opacity=".09"/></pattern>
+  <radialGradient id="spot" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="600" height="450" fill="url(#tbg)"/>
+<rect width="600" height="450" fill="url(#grid)"/>
+<rect width="600" height="450" fill="url(#spot)"/>
+<ellipse cx="300" cy="392" rx="190" ry="16" fill="#000" opacity=".6" filter="url(#soft)"/>
+<g transform="translate(-10 52)"><polygon points="300,124 481.9,229 360.6,299 178.8,194" fill="#8DB8FF"/>
+<polygon points="178.8,220 360.6,325 360.6,299 178.8,194" fill="#3B82F6"/>
+<polygon points="481.9,255 360.6,325 360.6,299 481.9,229" fill="#2563EB"/>
+<polyline points="178.8,216 360.6,321 481.9,251" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="178.8,212 360.6,317 481.9,247" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="178.8,208 360.6,313 481.9,243" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="178.8,204 360.6,309 481.9,239" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="178.8,200 360.6,305 481.9,235" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="178.8,196 360.6,301 481.9,231" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polygon points="288.7,205.5 286.3,206.7 283.5,207.6 280.5,208.2 277.4,208.6 274.2,208.6 271,208.2 268,207.6 265.2,206.7 262.8,205.5 260.7,204.1 259.1,202.5 258,200.7 257.5,198.9 257.5,197.1 258,195.3 259.1,193.5 260.7,191.9 262.8,190.5 265.2,189.3 268,188.4 271,187.8 274.2,187.4 277.4,187.4 280.5,187.8 283.5,188.4 286.3,189.3 288.7,190.5 290.8,191.9 292.4,193.5 293.5,195.3 294.1,197.1 294.1,198.9 293.5,200.7 292.4,202.5 290.8,204.1" fill="#141821"/>
+<polygon points="366.7,250.5 364.2,251.7 361.5,252.6 358.4,253.2 355.3,253.6 352.1,253.6 348.9,253.2 345.9,252.6 343.2,251.7 340.7,250.5 338.6,249.1 337,247.5 335.9,245.7 335.4,243.9 335.4,242.1 335.9,240.3 337,238.5 338.6,236.9 340.7,235.5 343.2,234.3 345.9,233.4 348.9,232.8 352.1,232.4 355.3,232.4 358.4,232.8 361.5,233.4 364.2,234.3 366.7,235.5 368.7,236.9 370.3,238.5 371.4,240.3 372,242.1 372,243.9 371.4,245.7 370.3,247.5 368.7,249.1" fill="#141821"/>
+<polygon points="300,-26 481.9,79 457.6,93 275.8,-12" fill="#8DB8FF"/>
+<polygon points="275.8,138 457.6,243 457.6,93 275.8,-12" fill="#3B82F6"/>
+<polygon points="481.9,229 457.6,243 457.6,93 481.9,79" fill="#2563EB"/>
+<polyline points="275.8,134 457.6,239 481.9,225" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,130 457.6,235 481.9,221" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,126 457.6,231 481.9,217" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,122 457.6,227 481.9,213" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,118 457.6,223 481.9,209" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,114 457.6,219 481.9,205" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,110 457.6,215 481.9,201" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,106 457.6,211 481.9,197" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,102 457.6,207 481.9,193" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,98 457.6,203 481.9,189" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,94 457.6,199 481.9,185" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,90 457.6,195 481.9,181" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,86 457.6,191 481.9,177" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,82 457.6,187 481.9,173" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,78 457.6,183 481.9,169" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,74 457.6,179 481.9,165" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,70 457.6,175 481.9,161" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,66 457.6,171 481.9,157" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,62 457.6,167 481.9,153" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,58 457.6,163 481.9,149" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,54 457.6,159 481.9,145" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,50 457.6,155 481.9,141" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,46 457.6,151 481.9,137" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,42 457.6,147 481.9,133" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,38 457.6,143 481.9,129" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,34 457.6,139 481.9,125" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,30 457.6,135 481.9,121" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,26 457.6,131 481.9,117" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,22 457.6,127 481.9,113" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,18 457.6,123 481.9,109" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,14 457.6,119 481.9,105" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,10 457.6,115 481.9,101" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,6 457.6,111 481.9,97" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,2 457.6,107 481.9,93" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,-2 457.6,103 481.9,89" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,-6 457.6,99 481.9,85" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polyline points="275.8,-10 457.6,95 481.9,81" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+<polygon points="340.7,81.5 340.5,78.8 339.9,75.9 339,73 337.7,70.1 336.1,67.3 334.2,64.8 332.2,62.5 330,60.5 327.7,59 325.5,57.9 323.3,57.3 321.2,57.3 319.4,57.7 317.8,58.6 316.5,60 315.5,61.8 314.9,64 314.7,66.5 314.9,69.2 315.5,72.1 316.5,75 317.8,77.9 319.4,80.7 321.2,83.2 323.3,85.5 325.5,87.5 327.7,89 330,90.1 332.2,90.7 334.2,90.7 336.1,90.3 337.7,89.4 339,88 339.9,86.2 340.5,84" fill="#141821"/>
+<polygon points="418.6,126.5 418.4,123.8 417.9,120.9 416.9,118 415.6,115.1 414,112.3 412.1,109.8 410.1,107.5 407.9,105.5 405.7,104 403.4,102.9 401.2,102.3 399.2,102.3 397.3,102.7 395.7,103.6 394.4,105 393.4,106.8 392.9,109 392.7,111.5 392.9,114.2 393.4,117.1 394.4,120 395.7,122.9 397.3,125.7 399.2,128.2 401.2,130.5 403.4,132.5 405.7,134 407.9,135.1 410.1,135.7 412.1,135.7 414,135.3 415.6,134.4 416.9,133 417.9,131.2 418.4,129" fill="#141821"/>
+<polygon points="359.8,186.5 359.8,92.5 288.7,227.5" fill="#2F6FE0"/>
+<polygon points="373.6,194.5 373.6,100.5 302.6,235.5" fill="#5D9BFF"/>
+<polygon points="359.8,92.5 373.6,100.5 302.6,235.5 288.7,227.5" fill="#7FAEFF"/></g>
+</svg>

@@ -1,0 +1,44 @@
+# Temas WordPress — espindola.biz
+
+## AL3SD (impressão 3D) — `al3sd/`
+
+Site de uma página só, com serviços, como funciona, materiais, trabalhos, perguntas frequentes e contato pelo WhatsApp.
+Endereço previsto: **https://espindola.biz/al3sd/**
+
+O arquivo pronto para instalar é o **`dist/al3sd.zip`**.
+
+### Como colocar no ar (cerca de 10 minutos)
+
+1. **Instale um WordPress novo na pasta `al3sd`.** Isso não mexe no site principal.
+   - Entre no painel da Homehost (cPanel) e abra o instalador de aplicativos (Softaculous ou "WordPress").
+   - Clique em **Instalar** e escolha o domínio `espindola.biz`.
+   - No campo **Diretório**, escreva `al3sd`. Atenção: alguns instaladores já vêm preenchidos com `wp`.
+   - Nome do site: `AL3SD`. Descrição: `Impressão 3D sob medida`.
+   - Crie um usuário e uma senha fortes para o painel. Anote os dois.
+2. **Envie o tema.**
+   - Acesse `https://espindola.biz/al3sd/wp-admin` e entre com o usuário criado.
+   - Vá em **Aparência → Temas → Adicionar novo tema → Enviar tema**.
+   - Escolha o arquivo `al3sd.zip`, clique em **Instalar agora** e depois em **Ativar**.
+3. **Ajuste final (recomendado):** em **Configurações → Links permanentes**, escolha **Nome do post** e salve.
+
+Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
+
+### Como editar depois
+
+- **Textos e imagens:** **Aparência → Editor → Modelos → Página inicial**. Clique no texto que quer mudar e digite.
+- **Trocar as ilustrações da galeria por fotos reais:** clique na imagem → **Substituir** → envie a foto.
+- **WhatsApp e e-mail:** estão no começo do arquivo `functions.php`, nas constantes `AL3SD_WHATSAPP`, `AL3SD_PHONE_DISPLAY` e `AL3SD_EMAIL`. Se preferir, peça a alteração e o tema é gerado de novo.
+
+### O que conferir antes de divulgar
+
+- O WhatsApp e o e-mail usados por enquanto são os da ALES: **+351 924 786 464** e **contato@espindola.biz**.
+- Materiais listados: PLA, PETG, ABS e TPU. Remova os que você não usa.
+- Promessas a confirmar: orçamento rápido, peças pequenas prontas "em poucos dias" e envio por correio.
+- As imagens da galeria são ilustrações. O ideal é trocá-las por fotos dos seus trabalhos.
+
+### Detalhes técnicos
+
+- Tema de blocos (Editor do site), sem nenhum plugin obrigatório. Requer WordPress 6.6 ou superior.
+- Fontes Space Grotesk e Inter incluídas no tema (licença OFL), sem chamadas ao Google Fonts.
+- Inclui descrição para o Google e imagem de prévia para links compartilhados no WhatsApp e nas redes sociais. Se um plugin de SEO estiver ativo, o tema deixa essa parte com o plugin.
+- O ano do rodapé se atualiza sozinho.
