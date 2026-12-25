@@ -67,7 +67,7 @@ function al3sd_meta_description() {
  * As fotografias dos trabalhos ficam no servidor, não dentro do tema. Se o ficheiro não
  * existir devolve '' e quem chama não mostra a imagem: o site nunca fica com fotos partidas.
  *
- * @param string $file Nome do ficheiro (ex.: moedas-amarelas.webp).
+ * @param string $file Nome da foto (ex.: moedas-amarelas).
  * @return string
  */
 function al3sd_photo_url( $file ) {
@@ -82,13 +82,21 @@ function al3sd_photo_url( $file ) {
 /**
  * Caminho no disco de uma fotografia da galeria ('' se não existir).
  *
- * @param string $file Nome do ficheiro.
+ * @param string $file Nome da foto, com ou sem extensão. Sem ficheiro com o nome exato,
+ *                     procura o mesmo nome em .webp e depois em .jpg.
  * @return string
  */
 function al3sd_photo_path( $file ) {
 	$up   = wp_get_upload_dir();
-	$path = trailingslashit( $up['basedir'] ) . 'al3sd-galeria/' . basename( $file );
-	return is_file( $path ) ? $path : '';
+	$dir  = trailingslashit( $up['basedir'] ) . 'al3sd-galeria/';
+	$file = basename( $file );
+	$name = pathinfo( $file, PATHINFO_FILENAME );
+	foreach ( array( $file, $name . '.webp', $name . '.jpg' ) as $candidate ) {
+		if ( preg_match( '/\.(webp|jpg)$/', $candidate ) && is_file( $dir . $candidate ) ) {
+			return $dir . $candidate;
+		}
+	}
+	return '';
 }
 
 /**

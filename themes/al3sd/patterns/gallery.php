@@ -6,8 +6,9 @@
  * Description: Modelos que a AL3SD já faz, em dois grupos, com fotografias reais.
  *
  * As fotografias ficam no servidor, em wp-content/uploads/al3sd-galeria/ (não vão no tema).
- * Para trocar uma foto, envie outra com o mesmo nome para essa pasta. Uma foto que não
- * exista não aparece; sem nenhuma, a secção mostra as ilustrações do tema.
+ * Cada foto é um ficheiro .webp ou .jpg com o nome indicado abaixo. Para trocar uma foto,
+ * envie outra com o mesmo nome. Uma foto que não exista não aparece; sem nenhuma, a secção
+ * mostra as ilustrações do tema.
  *
  * @package al3sd
  */
@@ -17,28 +18,31 @@ $al3sd_groups = array(
 		'title' => 'Decoração e datas especiais',
 		'text'  => 'Natal, aniversários, casamentos e outras ocasiões: peças únicas, prontas a oferecer.',
 		'items' => array(
-			'luminaria-arvore.webp'  => array( 'Luminária árvore de Natal', 'Luminária em forma de árvore de Natal, com uma vela acesa atrás de uma aldeia recortada' ),
-			'coroa-natal.webp'       => array( 'Coroa de Natal em relevo', 'Coroa de Natal com casinha e bonecos de gengibre, laço vermelho e bengalas de doce' ),
-			'anjo.webp'              => array( 'Anjo rendado', 'Anjo decorativo dourado com padrão rendado, sobre uma base de madeira' ),
-			'vaso-pai-natal.webp'    => array( 'Vaso Pai Natal', 'Vaso em forma de calças do Pai Natal, com cinto dourado e botas pretas, cheio de enfeites' ),
-			'porta-velas.webp'       => array( 'Porta-velas de Natal', 'Três porta-velas iluminados com o trenó do Pai Natal recortado' ),
-			'porta-guardanapos.webp' => array( 'Porta-guardanapos Pai Natal', 'Porta-guardanapos com a cara sorridente do Pai Natal, em vermelho e branco' ),
-			'coracao-rosa.webp'      => array( 'Coração com rosa', 'Coração decorativo branco, entrelaçado, com uma rosa vermelha ao centro' ),
-			'cruz-pai-nosso.webp'    => array( 'Cruz com a oração Pai Nosso', 'Cruz preta formada pelas palavras da oração Pai Nosso, sobre uma base' ),
+			'luminaria-arvore'  => array( 'Árvore de Natal com luz LED', 'Decoração em forma de árvore de Natal, iluminada, com uma aldeia recortada' ),
+			'coroa-natal'       => array( 'Coroa de Natal em relevo', 'Coroa de Natal com casinha e bonecos de gengibre, laço vermelho e bengalas de doce' ),
+			'bola-natal'        => array( 'Bola de Natal iluminada', 'Bola iluminada com renas e o trenó do Pai Natal em silhueta' ),
+			'anjo'              => array( 'Anjo em efeito tricô', 'Anjo decorativo dourado com textura de tricô, sobre uma base de madeira' ),
+			'porta-velas'       => array( 'Porta-velas de Natal', 'Três porta-velas iluminados com o trenó do Pai Natal recortado' ),
+			'vaso-pai-natal'    => array( 'Pote Pai Natal para petiscos', 'Pote em forma de calças do Pai Natal, com cinto dourado e botas pretas, cheio de enfeites' ),
+			'porta-guardanapos' => array( 'Porta-guardanapos Pai Natal', 'Porta-guardanapos com a cara sorridente do Pai Natal, em vermelho e branco' ),
+			'aneis-guardanapo'  => array( 'Anéis de guardanapo de Natal', 'Seis guardanapos com anéis vermelhos de motivos de Natal' ),
+			'tigelas-arvore'    => array( 'Tigelas árvore de Natal', 'Três tigelas vermelhas em forma de árvore de Natal, com aperitivos' ),
+			'coracao-rosa'      => array( 'Coração com rosa', 'Coração decorativo branco, entrelaçado, com uma rosa vermelha ao centro' ),
+			'cruz-pai-nosso'    => array( 'Cruz com a oração Pai Nosso', 'Cruz preta formada pelas palavras da oração Pai Nosso, sobre uma base' ),
 		),
 	),
 	array(
 		'title' => 'Brindes e peças para empresas',
 		'text'  => 'Moedas para carrinho, porta-chaves e acessórios com o logótipo da sua marca, em pequenas ou grandes quantidades.',
 		'items' => array(
-			'moedas-amarelas.webp'    => array( 'Moedas para carrinho com logótipo', 'Moedas para carrinho de compras em amarelo e cinzento com o logótipo AL3SD' ),
-			'porta-chaves-iman.webp'  => array( 'Porta-chaves com moeda magnética', 'Porta-chaves redondo com moeda magnética removível e o logótipo AL3SD' ),
-			'porta-chaves-gota.webp'  => array( 'Porta-chaves com moeda encaixável', 'Porta-chaves em forma de gota com a moeda encaixada e desencaixada' ),
-			'porta-chaves-lote.webp'  => array( 'Porta-chaves em série com a sua marca', 'Dezenas de porta-chaves pretos com o logótipo AL3SD, prontos a entregar' ),
-			'moeda-frente-verso.webp' => array( 'Moeda personalizada frente e verso', 'Moeda para carrinho com um carrinho de compras na frente e o logótipo no verso' ),
-			'moedas-pretas.webp'      => array( 'Moedas em preto com logótipo', 'Moedas para carrinho pretas com o logótipo AL3SD em branco' ),
-			'suporte-moeda.webp'      => array( 'Suporte com moeda para carrinho', 'Suporte preto em forma de ferradura com a moeda para carrinho ao lado' ),
-			'organizador.webp'        => array( 'Organizador de secretária', 'Organizador de secretária vermelho, com três divisórias, em cima de uma mesa' ),
+			'moedas-amarelas'    => array( 'Moedas para carrinho com logótipo', 'Moedas para carrinho de compras em amarelo e cinzento com o logótipo AL3SD' ),
+			'porta-chaves-iman'  => array( 'Porta-chaves com moeda magnética', 'Porta-chaves redondo com moeda magnética removível e o logótipo AL3SD' ),
+			'porta-chaves-gota'  => array( 'Porta-chaves com moeda encaixável', 'Porta-chaves em forma de gota com a moeda encaixada e desencaixada' ),
+			'porta-chaves-lote'  => array( 'Porta-chaves em série com a sua marca', 'Dezenas de porta-chaves pretos com o logótipo AL3SD, prontos a entregar' ),
+			'moeda-frente-verso' => array( 'Moeda personalizada frente e verso', 'Moeda para carrinho com um carrinho de compras na frente e o logótipo no verso' ),
+			'moedas-pretas'      => array( 'Moedas pretas com logótipo', 'Moedas para carrinho pretas com o logótipo AL3SD em branco' ),
+			'suporte-moeda'      => array( 'Suporte de moeda para porta-chaves', 'Suporte preto em forma de ferradura com a moeda para carrinho ao lado' ),
+			'suporte-tablet'     => array( 'Suporte para tablet e portátil', 'Suporte vermelho com três ranhuras para tablet e computador portátil, em cima de uma mesa' ),
 		),
 	),
 );
@@ -79,11 +83,11 @@ $al3sd_drawings = array(
 
 		<?php if ( $al3sd_ready ) : ?>
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading">Modelos que já fazemos</h2>
+		<h2 class="wp-block-heading">Modelos que fazemos</h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"al3sd-lead"} -->
-		<p class="al3sd-lead">Alguns dos modelos que já saíram das nossas impressoras. Qualquer um pode ser feito à sua medida: noutra cor, noutro tamanho ou com o seu nome ou logótipo.</p>
+		<p class="al3sd-lead">Alguns dos modelos que fazemos. Qualquer um pode ser feito à sua medida: noutra cor, noutro tamanho ou com o seu nome ou logótipo.</p>
 		<!-- /wp:paragraph -->
 		<?php else : ?>
 		<!-- wp:heading -->

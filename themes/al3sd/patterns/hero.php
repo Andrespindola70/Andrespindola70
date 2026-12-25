@@ -11,10 +11,14 @@
  * @package al3sd
  */
 
+$al3sd_coins = al3sd_photo_path( 'moedas-amarelas' )
+	? array( 'moedas-amarelas', 'Moedas para carrinho de compras em amarelo e cinzento com o logótipo AL3SD', 'al3sd-hero__photo' )
+	: array( 'moedas-pretas', 'Moedas para carrinho de compras pretas com o logótipo AL3SD', 'al3sd-hero__photo' );
+
 $al3sd_hero_photos = array(
-	array( 'destaque-porta-chaves.webp', 'Porta-chaves AL3SD com moeda magnética para carrinho de compras, em cima de uma secretária', 'al3sd-hero__photo al3sd-hero__photo--main' ),
-	array( 'moedas-amarelas.webp', 'Moedas para carrinho de compras em amarelo e cinzento com o logótipo AL3SD', 'al3sd-hero__photo' ),
-	array( 'coracao-rosa.webp', 'Coração decorativo branco com uma rosa vermelha ao centro', 'al3sd-hero__photo' ),
+	array( 'destaque-porta-chaves', 'Porta-chaves AL3SD com moeda magnética para carrinho de compras, em cima de uma secretária', 'al3sd-hero__photo al3sd-hero__photo--main' ),
+	$al3sd_coins,
+	array( 'coracao-rosa', 'Coração decorativo branco com uma rosa vermelha ao centro', 'al3sd-hero__photo' ),
 );
 foreach ( $al3sd_hero_photos as $al3sd_i => $al3sd_photo ) {
 	$al3sd_hero_photos[ $al3sd_i ][0] = al3sd_photo_url( $al3sd_photo[0] );

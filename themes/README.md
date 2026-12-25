@@ -55,7 +55,7 @@ Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
 ### Como editar depois
 
 - **Textos e imagens:** **Aparência → Editor → Modelos → Página inicial**. Clique no texto que quer mudar e digite.
-- **Fotografias (destaque e galeria "Modelos que já fazemos"):** ficam no servidor, em `public_html/al3sd/wp-content/uploads/al3sd-galeria/`, e não dentro do tema (nem neste repositório, que é público). São ficheiros WebP de 640×640 (a foto grande do destaque tem 720×900). Para trocar uma foto, envie outra com o mesmo nome para essa pasta. A lista de fotos, os títulos e as descrições estão em `patterns/gallery.php` e `patterns/hero.php`.
+- **Fotografias (destaque e galeria "Modelos que fazemos"):** ficam no servidor, em `public_html/al3sd/wp-content/uploads/al3sd-galeria/`, e não dentro do tema (nem neste repositório, que é público). São ficheiros `.webp` ou `.jpg` de 640×640 (a foto grande do destaque tem 720×900); se houver os dois com o mesmo nome, vale o `.webp`. Para trocar uma foto, envie outra com o mesmo nome para essa pasta. A lista de fotos, os títulos e as descrições estão em `patterns/gallery.php` e `patterns/hero.php`.
 - Uma foto que não esteja no servidor simplesmente não aparece; sem nenhuma, o tema volta a mostrar as ilustrações (nunca fica uma imagem partida).
 - **WhatsApp e e-mail:** estão no começo do arquivo `functions.php`, nas constantes `AL3SD_WHATSAPP`, `AL3SD_PHONE_DISPLAY` e `AL3SD_EMAIL`. Se preferir, peça a alteração e o tema é gerado de novo.
 
