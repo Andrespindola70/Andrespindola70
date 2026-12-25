@@ -3,9 +3,9 @@
 ## ALES Personal Service (site principal) — `ales/`
 
 Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e branco, nas cores do logo, com o Tesla branco em destaque.
-**Situação: pronto e testado aqui; ainda não publicado (aguarda aprovação).**
+**No ar em https://espindola.biz/ (publicado em 25/12/2026, depois de aprovado).**
 
-- Páginas: Início, Serviços, Sobre nós e Contato. Termos de Uso e Política de Privacidade mantêm o texto atual.
+- Páginas: Início, Serviços, Sobre nós, Contato e Reservas (`templates/page-reservas.html`: Tesla branco e o mesmo formulário do Contato). Termos de Uso e Política de Privacidade mantêm o texto atual.
 - Contato: formulário de orçamento que abre o WhatsApp (ou o e-mail) com a mensagem já montada. Nada fica guardado no site.
 - Contatos num só lugar, no início do `functions.php`: WhatsApp, telefone, e-mail, Instagram e Facebook.
 - Fotos: usa as que já estão no servidor (o Tesla e as três fotos dos serviços); não ficam neste repositório.
@@ -18,7 +18,9 @@ Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e bran
 
 1. Enviar a pasta `ales` para `public_html/wp-content/themes/` (ou instalar o `dist/ales.zip` em Aparência → Temas).
 2. Ativar o tema. Nas páginas feitas com o Elementor, o modelo da página passa a "Padrão", senão o Elementor continua a desenhá-las.
-3. Para voltar atrás: ativar de novo o Hello Elementor. O conteúdo antigo continua guardado.
+3. Para voltar atrás: ativar de novo o Hello Elementor e repor o modelo das páginas. O estado anterior ficou guardado na opção `ales_backup_antes_tema` do WordPress, e o conteúdo antigo não foi apagado.
+
+Os plugins antigos (Elementor e complementos) continuam ativos, para ser possível voltar atrás. Quando o site novo estiver confirmado, podem ser desativados: hoje ainda carregam ficheiros que o tema não usa.
 
 ## AL3SD (impressão 3D) — `al3sd/`
 
