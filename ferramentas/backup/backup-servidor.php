@@ -6,8 +6,9 @@
  * chama-o por HTTPS e apaga-o no fim. Sem o código responde 404, e apaga-se
  * sozinho se alguém lhe tocar mais de 2 horas depois de enviado.
  *
- * Pedidos (?a=): info, bd (&d=pasta da instalação), zip (&p=site|uploads),
- * baixar (&p=site|uploads), limpar.
+ * Cada WordPress (o principal e os das subpastas) é um site com a sua própria cópia.
+ * Pedidos (?a=): info, bd (&d=pasta do site), zip (&d=...&p=site|uploads),
+ * baixar (&d=...&p=site|uploads), limpar. d vazio é o site principal.
  */
 
 ini_set( 'display_errors', '0' );
@@ -74,10 +75,18 @@ function instalacoes( $raiz ) {
 	return $r;
 }
 
-/** Ficheiros e pastas de uma parte: 'uploads' (imagens e anexos) ou 'site' (todo o resto). */
-function percorrer( $raiz, $parte ) {
-	$filtro = function ( $item ) use ( $raiz, $parte ) {
+/**
+ * Ficheiros e pastas de um site: parte 'uploads' (imagens e anexos) ou 'site' (todo o resto).
+ * $dir é a pasta do site ('' = principal). Os caminhos são relativos a public_html.
+ */
+function percorrer( $raiz, $dir, $parte ) {
+	// O site principal não leva as pastas dos outros sites.
+	$fora   = '' === $dir ? array_diff( instalacoes( $raiz ), array( '' ) ) : array();
+	$filtro = function ( $item ) use ( $raiz, $parte, $fora ) {
 		$rel = substr( $item->getPathname(), strlen( $raiz ) + 1 );
+		if ( in_array( $rel, $fora, true ) ) {
+			return false;
+		}
 		if ( $item->isLink() ) {
 			// Os atalhos não se seguem, mas ficam anotados para aparecerem no aviso.
 			if ( (bool) preg_match( '~(^|/)wp-content/uploads(/|$)~', $rel ) === ( 'uploads' === $parte ) ) {
@@ -93,8 +102,9 @@ function percorrer( $raiz, $parte ) {
 		}
 		return true;
 	};
-	$it = new RecursiveIteratorIterator(
-		new RecursiveCallbackFilterIterator( new RecursiveDirectoryIterator( $raiz, FilesystemIterator::SKIP_DOTS ), $filtro ),
+	$base = '' === $dir ? $raiz : $raiz . '/' . $dir;
+	$it   = new RecursiveIteratorIterator(
+		new RecursiveCallbackFilterIterator( new RecursiveDirectoryIterator( $base, FilesystemIterator::SKIP_DOTS ), $filtro ),
 		RecursiveIteratorIterator::SELF_FIRST,
 		RecursiveIteratorIterator::CATCH_GET_CHILD
 	);
@@ -107,29 +117,65 @@ function percorrer( $raiz, $parte ) {
 	}
 }
 
+/** Base de dados e prefixo das tabelas de um site, lidos do wp-config.php sem o correr. */
+function ligacao_de( $raiz, $dir ) {
+	$f = $raiz . ( '' === $dir ? '' : '/' . $dir ) . '/wp-config.php';
+	if ( ! is_file( $f ) ) {
+		$f = dirname( $raiz ) . '/wp-config.php';
+	}
+	$t = (string) @file_get_contents( $f );
+	if ( preg_match( '~define\(\s*[\'"]DB_NAME[\'"]\s*,\s*[\'"]([^\'"]+)[\'"]~', $t, $bd )
+		&& preg_match( '~^\s*\$table_prefix\s*=\s*[\'"]([^\'"]*)[\'"]~m', $t, $pre ) ) {
+		return array( $bd[1], $pre[1] );
+	}
+	return null;
+}
+
+/**
+ * Numa base de dados partilhada, cada tabela pertence ao site com o prefixo mais
+ * longo que lhe sirva; as que não servem a nenhum ficam com o site principal.
+ */
+function tabela_e_do_site( $tabela, $dir, $prefixo, $outros ) {
+	if ( ! $outros ) {
+		return true;
+	}
+	$meu = 0 === strncmp( $tabela, $prefixo, strlen( $prefixo ) ) ? strlen( $prefixo ) : -1;
+	$deles = -1;
+	foreach ( $outros as $o ) {
+		if ( 0 === strncmp( $tabela, $o, strlen( $o ) ) ) {
+			$deles = max( $deles, strlen( $o ) );
+		}
+	}
+	if ( $meu >= 0 ) {
+		return $meu >= $deles;
+	}
+	return '' === $dir && $deles < 0;
+}
+
 $acao = isset( $_GET['a'] ) ? (string) $_GET['a'] : '';
 $tmp  = pasta_temporaria( $raiz );
 
 if ( 'info' === $acao ) {
-	$partes = array();
-	foreach ( array( 'site', 'uploads' ) as $parte ) {
+	$sites = array();
+	foreach ( instalacoes( $raiz ) as $dir ) {
 		$n = 0;
 		$b = 0;
-		foreach ( percorrer( $raiz, $parte ) as $item ) {
-			if ( $item->isFile() ) {
-				++$n;
-				$b += $item->getSize();
+		foreach ( array( 'site', 'uploads' ) as $parte ) {
+			foreach ( percorrer( $raiz, $dir, $parte ) as $item ) {
+				if ( $item->isFile() ) {
+					++$n;
+					$b += $item->getSize();
+				}
 			}
 		}
-		$partes[ $parte ] = array( 'ficheiros' => $n, 'bytes' => $b );
+		$sites[] = array( 'dir' => $dir, 'ficheiros' => $n, 'bytes' => $b );
 	}
 	responder(
 		array(
-			'ok'          => class_exists( 'ZipArchive' ) && function_exists( 'deflate_init' ) && function_exists( 'mysqli_connect' ),
-			'php'         => PHP_VERSION,
-			'instalacoes' => instalacoes( $raiz ),
-			'partes'      => $partes,
-			'livre'       => (float) @disk_free_space( $tmp ),
+			'ok'    => class_exists( 'ZipArchive' ) && function_exists( 'deflate_init' ) && function_exists( 'mysqli_connect' ),
+			'php'   => PHP_VERSION,
+			'sites' => $sites,
+			'livre' => (float) @disk_free_space( $tmp ),
 		)
 	);
 }
@@ -140,9 +186,14 @@ if ( 'limpar' === $acao ) {
 	responder( array( 'ok' => ! is_file( __FILE__ ) ) );
 }
 
+$dir = isset( $_GET['d'] ) ? (string) $_GET['d'] : '';
+if ( in_array( $acao, array( 'zip', 'baixar', 'bd' ), true ) && ! in_array( $dir, instalacoes( $raiz ), true ) ) {
+	responder( array( 'ok' => false, 'erro' => 'site desconhecido' ), 404 );
+}
+
 if ( 'zip' === $acao || 'baixar' === $acao ) {
 	$parte = isset( $_GET['p'] ) && 'uploads' === $_GET['p'] ? 'uploads' : 'site';
-	$alvo  = $tmp . '/' . $marca . '-' . $parte . '.zip';
+	$alvo  = $tmp . '/' . $marca . '-' . ( '' === $dir ? 'principal' : $dir ) . '-' . $parte . '.zip';
 
 	if ( 'baixar' === $acao ) {
 		if ( ! is_file( $alvo ) ) {
@@ -165,7 +216,7 @@ if ( 'zip' === $acao || 'baixar' === $acao ) {
 	$n                  = 0;
 	$falhas             = array();
 	$GLOBALS['atalhos'] = array();
-	foreach ( percorrer( $raiz, $parte ) as $rel => $item ) {
+	foreach ( percorrer( $raiz, $dir, $parte ) as $rel => $item ) {
 		if ( $item->isDir() ) {
 			$z->addEmptyDir( $rel );
 		} elseif ( $item->isReadable() ) {
@@ -191,10 +242,6 @@ if ( 'zip' === $acao || 'baixar' === $acao ) {
 }
 
 if ( 'bd' === $acao ) {
-	$dir = isset( $_GET['d'] ) ? (string) $_GET['d'] : '';
-	if ( ! in_array( $dir, instalacoes( $raiz ), true ) ) {
-		responder( array( 'ok' => false, 'erro' => 'instalacao desconhecida' ), 404 );
-	}
 
 	// SHORTINIT: liga à base de dados sem carregar temas nem plugins.
 	define( 'SHORTINIT', true );
@@ -231,9 +278,22 @@ if ( 'bd' === $acao ) {
 	if ( ! $lista ) {
 		$parar( $db->error );
 	}
+	// Prefixos dos outros sites que usam esta mesma base de dados.
+	$outros = array();
+	foreach ( instalacoes( $raiz ) as $d ) {
+		$lig = $d === $dir ? null : ligacao_de( $raiz, $d );
+		if ( $lig && DB_NAME === $lig[0] ) {
+			$outros[] = $lig[1];
+		}
+	}
+	$prefixo = $GLOBALS['table_prefix'];
+
 	$tabelas = array();
 	$vistas  = array();
 	while ( $l = $lista->fetch_row() ) {
+		if ( ! tabela_e_do_site( $l[0], $dir, $prefixo, $outros ) ) {
+			continue;
+		}
 		if ( 'VIEW' === $l[1] ) {
 			$vistas[] = $l[0];
 		} else {

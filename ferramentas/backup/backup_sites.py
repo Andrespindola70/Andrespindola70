@@ -4,9 +4,11 @@
   python3 backup_sites.py             faz a cópia agora
   python3 backup_sites.py --se-falta  só faz se ainda não houver cópia este mês
 
-A cópia principal fica em ~/Documents/Sites-espindola. As cópias extra vão para as pastas
-listadas em ~/.espindola-site/destinos.txt (uma por linha). O acesso FTP é lido de
-~/.espindola-site/acesso.json. Nunca mostra senhas nem códigos.
+Cada site tem a sua pasta ("Site ALES", "Site AL3SD", ...), com um pacote por cópia. A principal
+fica em ~/Documents e as outras nos mesmos sítios onde a app AL3SD guarda as suas cópias:
+iCloud Drive, OneDrive e as pastas CLAUDE CODE (só onde essas pastas já existam). Para mudar
+os destinos, escrevê-los em ~/.espindola-site/destinos.txt, um por linha, com {nome} no lugar
+do nome da pasta. O acesso FTP é lido de ~/.espindola-site/acesso.json. Nunca mostra senhas.
 """
 import datetime
 import ftplib
@@ -29,8 +31,9 @@ import zlib
 
 ACESSO = os.path.expanduser(os.environ.get("BACKUP_ACESSO", "~/.espindola-site/acesso.json"))
 SITE = os.environ.get("BACKUP_SITE", "https://espindola.biz/")
-PRINCIPAL = os.path.expanduser(os.environ.get("BACKUP_PASTA", "~/Documents/Sites-espindola"))
+PRINCIPAL = os.path.expanduser(os.environ.get("BACKUP_PASTA", "~/Documents"))
 DESTINOS = os.path.expanduser(os.environ.get("BACKUP_DESTINOS", "~/.espindola-site/destinos.txt"))
+MARCA = os.path.expanduser(os.environ.get("BACKUP_MARCA", "~/.espindola-site/ultimo-backup.txt"))
 CODIGO = os.environ.get(
     "BACKUP_GITHUB",
     "https://codeload.github.com/Andrespindola70/Andrespindola70/zip/refs/heads/"
@@ -41,18 +44,32 @@ WEB = "public_html"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/18.0 Safari/605.1.15")
 
-LEIA_ME = """Cópia de segurança dos sites de espindola.biz, feita em {quando}.
+# Nome de cada site pela pasta em public_html ('' é o principal).
+NOMES = {"": "ALES", "al3sd": "AL3SD", "seguros": "Seguros"}
+
+# Os mesmos sítios das cópias da app AL3SD (servidor.py, destinos_nuvem).
+ICLOUD = "~/Library/Mobile Documents/com~apple~CloudDocs"
+ONEDRIVE = "~/Library/CloudStorage/OneDrive-*"
+DESTINOS_DO_MAC = [
+    ICLOUD + "/{nome}",
+    ONEDRIVE + "/Documentos/{nome}",
+    "~/Documents/CLAUDE CODE/{nome}",
+    ICLOUD + "/CLAUDE CODE/{nome}",
+    ONEDRIVE + "/CLAUDE CODE/{nome}",
+]
+
+LEIA_ME = """Cópia de segurança do site {nome} ({endereco}), feita em {quando}.
 
 O que está aqui dentro
-  site.zip          todos os ficheiros de public_html, menos as imagens enviadas e a cache
+  site.zip          os ficheiros do site, menos as imagens enviadas e a cache
   uploads.zip       as imagens e anexos (wp-content/uploads)
-  bd-*.sql.gz       as bases de dados ({bases})
+  base-de-dados.sql.gz   as tabelas deste site
   codigo-github.zip o código dos temas, como está no GitHub
 
 Para repor
   1. cPanel > Gestor de ficheiros: enviar site.zip e uploads.zip para public_html e extrair.
-  2. cPanel > phpMyAdmin: importar cada bd-*.sql.gz na base de dados indicada no
-     wp-config.php da respetiva pasta.
+  2. cPanel > phpMyAdmin: importar base-de-dados.sql.gz na base de dados indicada no
+     wp-config.php do site.
 
 Atenção: esta cópia tem as senhas da base de dados e os utilizadores do site.
 Não partilhar e nunca enviar para o GitHub.
@@ -118,7 +135,115 @@ def conferir_zip(caminho):
         raise SystemExit("ERRO: ficheiro danificado dentro do pacote: " + mau)
 
 
-def do_servidor(pasta):
+def soma_de(caminho):
+    soma = hashlib.sha256()
+    with open(caminho, "rb") as fh:
+        for bloco in iter(lambda: fh.read(1 << 20), b""):
+            soma.update(bloco)
+    return soma.hexdigest()
+
+
+def destinos():
+    if os.path.exists(DESTINOS):
+        with open(DESTINOS, encoding="utf-8") as fh:
+            return [x.strip() for x in fh if x.strip() and not x.startswith("#")]
+    return DESTINOS_DO_MAC
+
+
+def resolver(modelo, nome):
+    """Troca {nome} e o * (a primeira pasta que sirva, como na app AL3SD); None se não houver."""
+    caminho = os.path.expanduser(modelo.replace("{nome}", nome))
+    if "*" not in caminho:
+        return caminho
+    fim = caminho.find("/", caminho.index("*"))
+    achados = sorted(glob.glob(caminho[:fim]))
+    return achados[0] + caminho[fim:] if achados else None
+
+
+def copiar_para_destinos(origem, nome):
+    original = soma_de(origem)
+    for modelo in destinos():
+        pasta = resolver(modelo, nome)
+        # Como na app AL3SD, nunca se inventa um iCloud, um OneDrive ou uma pasta CLAUDE CODE.
+        if pasta is None or not os.path.isdir(os.path.dirname(pasta.rstrip("/"))):
+            dizer("  saltado (não existe neste Mac): " + modelo.replace("{nome}", nome))
+            continue
+        try:
+            os.makedirs(pasta, exist_ok=True)
+            alvo = os.path.join(pasta, os.path.basename(origem))
+            shutil.copyfile(origem, alvo + ".parcial")
+            os.chmod(alvo + ".parcial", 0o600)
+            if soma_de(alvo + ".parcial") != original:
+                raise OSError("a cópia ficou diferente do original")
+            os.replace(alvo + ".parcial", alvo)
+            dizer("  copiado para " + pasta)
+        except OSError as e:
+            dizer("  AVISO: não copiei para %s (%s)" % (pasta, e))
+
+
+def guardar_pacote(pasta, nome, agora):
+    """Junta o que está em pasta num só ficheiro, na pasta principal do site, e copia-o."""
+    nome_pasta = "Site " + nome
+    principal = os.path.join(PRINCIPAL, nome_pasta)
+    os.makedirs(principal, mode=0o700, exist_ok=True)
+    final = os.path.join(principal, "backup-site-%s-%s.zip" % (nome, agora.strftime("%Y-%m-%d")))
+    # Os ficheiros já vêm comprimidos: o pacote final só os junta.
+    with zipfile.ZipFile(final + ".parcial", "w", zipfile.ZIP_STORED) as z:
+        for ficheiro in sorted(os.listdir(pasta)):
+            z.write(os.path.join(pasta, ficheiro), ficheiro)
+    os.chmod(final + ".parcial", 0o600)
+    conferir_zip(final + ".parcial")
+    os.replace(final + ".parcial", final)
+    dizer("Cópia do %s: %s (%.0f MB)" % (nome_pasta, final, os.path.getsize(final) / 1e6))
+    copiar_para_destinos(final, nome_pasta)
+
+
+def codigo_do_github(pasta):
+    arq = os.path.join(pasta, "codigo-github.zip")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(CODIGO, headers={"User-Agent": UA}), timeout=120) as r:
+            with open(arq, "wb") as saida:
+                shutil.copyfileobj(r, saida)
+        conferir_zip(arq)
+        dizer("Código do GitHub: descarregado e conferido.")
+        return arq
+    except (OSError, zipfile.BadZipFile) as e:
+        dizer("AVISO: não consegui trazer o código do GitHub (%s)" % e)
+        return None
+
+
+def um_site(base, codigo, site, temporaria, codigo_github, agora):
+    dir_site = site["dir"]
+    nome = NOMES.get(dir_site, dir_site.capitalize())
+    dizer("%s: %d ficheiros, %.0f MB." % (nome, site["ficheiros"], site["bytes"] / 1e6))
+    pasta = os.path.join(temporaria, "site-" + (dir_site or "principal"))
+    os.makedirs(pasta)
+    d = "&d=" + urllib.parse.quote(dir_site)
+
+    arq = os.path.join(pasta, "base-de-dados.sql.gz")
+    chamar(base + "?a=bd" + d, codigo, arq)
+    dizer("  base de dados: " + conferir_sql(arq))
+
+    for parte in ("site", "uploads"):
+        r = chamar(base + "?a=zip&p=" + parte + d, codigo)
+        arq = os.path.join(pasta, parte + ".zip")
+        if chamar(base + "?a=baixar&p=" + parte + d, codigo, arq) != r["sha256"]:
+            raise SystemExit("ERRO: %s.zip chegou diferente do original." % parte)
+        conferir_zip(arq)
+        dizer("  %s.zip: %d ficheiros, %.0f MB, conferido" % (parte, r["ficheiros"], r["bytes"] / 1e6))
+        for x in r.get("falhas", []):
+            dizer("  AVISO: ficou de fora da cópia: " + x)
+
+    if codigo_github:
+        shutil.copyfile(codigo_github, os.path.join(pasta, "codigo-github.zip"))
+    with open(os.path.join(pasta, "LEIA-ME.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LEIA_ME.format(nome=nome, endereco=SITE + (dir_site + "/" if dir_site else ""),
+                                quando=agora.strftime("%d/%m/%Y %H:%M")))
+    guardar_pacote(pasta, nome, agora)
+    shutil.rmtree(pasta)
+
+
+def fazer_copia(temporaria, agora):
     with open(MODELO, encoding="utf-8") as fh:
         php = fh.read()
     codigo = secrets.token_urlsafe(32)
@@ -127,6 +252,7 @@ def do_servidor(pasta):
     php = php.replace("'__TOKEN__'", "'%s'" % codigo, 1)
     nome = "backup-%s.php" % secrets.token_hex(12)
     base = SITE + nome
+    codigo_github = codigo_do_github(temporaria)
 
     f = ligar()
     f.storbinary("STOR %s/%s" % (WEB, nome), io.BytesIO(php.encode("utf-8")))
@@ -135,28 +261,8 @@ def do_servidor(pasta):
         info = chamar(base + "?a=info", codigo)
         if not info.get("ok"):
             raise SystemExit("ERRO: o servidor não tem tudo o que a cópia precisa.")
-        tamanho = sum(p["bytes"] for p in info["partes"].values())
-        dizer("Servidor: %d instalações do WordPress, %d ficheiros, %.0f MB."
-              % (len(info["instalacoes"]), sum(p["ficheiros"] for p in info["partes"].values()), tamanho / 1e6))
-
-        bases = []
-        for inst in info["instalacoes"]:
-            rotulo = inst or "principal"
-            arq = os.path.join(pasta, "bd-%s.sql.gz" % rotulo)
-            chamar(base + "?a=bd&d=" + urllib.parse.quote(inst), codigo, arq)
-            dizer("  base de dados %-10s %s" % (rotulo, conferir_sql(arq)))
-            bases.append(rotulo)
-
-        for parte in ("site", "uploads"):
-            r = chamar(base + "?a=zip&p=" + parte, codigo)
-            arq = os.path.join(pasta, parte + ".zip")
-            if chamar(base + "?a=baixar&p=" + parte, codigo, arq) != r["sha256"]:
-                raise SystemExit("ERRO: %s.zip chegou diferente do original." % parte)
-            conferir_zip(arq)
-            dizer("  %-24s %d ficheiros, %.0f MB, conferido" % (parte + ".zip", r["ficheiros"], r["bytes"] / 1e6))
-            for x in r.get("falhas", []):
-                dizer("  AVISO: ficou de fora da cópia: " + x)
-        return bases
+        for site in info["sites"]:
+            um_site(base, codigo, site, temporaria, codigo_github, agora)
     finally:
         # Apaga o ficheiro do servidor, corra a cópia bem ou mal.
         try:
@@ -171,43 +277,14 @@ def do_servidor(pasta):
         dizer("Ficheiro de cópia retirado do servidor.")
 
 
-def soma_de(caminho):
-    soma = hashlib.sha256()
-    with open(caminho, "rb") as fh:
-        for bloco in iter(lambda: fh.read(1 << 20), b""):
-            soma.update(bloco)
-    return soma.hexdigest()
-
-
-def copiar_para_destinos(origem):
-    if not os.path.exists(DESTINOS):
-        return
-    original = soma_de(origem)
-    with open(DESTINOS, encoding="utf-8") as fh:
-        pastas = [x.strip() for x in fh if x.strip() and not x.startswith("#")]
-    for pasta in pastas:
-        pasta = os.path.expanduser(pasta)
-        try:
-            if not os.path.isdir(os.path.dirname(pasta.rstrip("/"))):
-                raise OSError("a pasta de cima não existe")
-            os.makedirs(pasta, exist_ok=True)
-            alvo = os.path.join(pasta, os.path.basename(origem))
-            shutil.copyfile(origem, alvo + ".parcial")
-            if soma_de(alvo + ".parcial") != original:
-                raise OSError("a cópia ficou diferente do original")
-            os.replace(alvo + ".parcial", alvo)
-            dizer("Copiado para " + pasta)
-        except OSError as e:
-            dizer("AVISO: não copiei para %s (%s)" % (pasta, e))
-
-
 def main():
     agora = datetime.datetime.now()
-    if "--se-falta" in sys.argv[1:]:
-        feitas = glob.glob(os.path.join(glob.escape(PRINCIPAL), "backup-sites-%s-*.zip" % agora.strftime("%Y-%m")))
-        if feitas:
-            dizer("A cópia deste mês já existe: " + sorted(feitas)[-1])
-            return
+    mes = agora.strftime("%Y-%m")
+    if "--se-falta" in sys.argv[1:] and os.path.exists(MARCA):
+        with open(MARCA) as fh:
+            if fh.read().strip() == mes:
+                dizer("A cópia deste mês já foi feita.")
+                return
     try:
         ligar(20).quit()
     except (OSError, ftplib.Error, EOFError):
@@ -215,36 +292,11 @@ def main():
               "(o Homehost bloqueia a rede de casa) e tente outra vez.")
         sys.exit(2)
 
-    os.makedirs(PRINCIPAL, mode=0o700, exist_ok=True)
-    final = os.path.join(PRINCIPAL, "backup-sites-%s.zip" % agora.strftime("%Y-%m-%d"))
-    with tempfile.TemporaryDirectory(prefix="backup-sites-") as pasta:
-        bases = do_servidor(pasta)
-
-        try:
-            arq = os.path.join(pasta, "codigo-github.zip")
-            with urllib.request.urlopen(urllib.request.Request(CODIGO, headers={"User-Agent": UA}), timeout=120) as r:
-                with open(arq, "wb") as saida:
-                    shutil.copyfileobj(r, saida)
-            conferir_zip(arq)
-            dizer("  codigo-github.zip        código do GitHub, conferido")
-        except (OSError, zipfile.BadZipFile) as e:
-            dizer("AVISO: não consegui trazer o código do GitHub (%s)" % e)
-            if os.path.exists(os.path.join(pasta, "codigo-github.zip")):
-                os.remove(os.path.join(pasta, "codigo-github.zip"))
-
-        with open(os.path.join(pasta, "LEIA-ME.txt"), "w", encoding="utf-8") as fh:
-            fh.write(LEIA_ME.format(quando=agora.strftime("%d/%m/%Y %H:%M"), bases=", ".join(bases)))
-
-        # Os ficheiros já vêm comprimidos: o pacote final só os junta.
-        with zipfile.ZipFile(final + ".parcial", "w", zipfile.ZIP_STORED) as z:
-            for nome in sorted(os.listdir(pasta)):
-                z.write(os.path.join(pasta, nome), nome)
-        os.chmod(final + ".parcial", 0o600)
-        conferir_zip(final + ".parcial")
-        os.replace(final + ".parcial", final)
-
-    dizer("Cópia completa: %s (%.0f MB)" % (final, os.path.getsize(final) / 1e6))
-    copiar_para_destinos(final)
+    with tempfile.TemporaryDirectory(prefix="backup-sites-") as temporaria:
+        fazer_copia(temporaria, agora)
+    with open(MARCA, "w") as fh:
+        fh.write(mes + "\n")
+    dizer("Cópia completa de todos os sites.")
 
 
 if __name__ == "__main__":
