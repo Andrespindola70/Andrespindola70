@@ -64,13 +64,14 @@ def ler_modelo(z, nome):
             tag = local(el.tag)
             if evento == 'start':
                 if tag == 'object':
-                    atual = {'v': [], 't': [], 'c': []}
+                    atual = {'v': [], 't': [], 'p': [], 'c': []}
                     objetos[el.get('id')] = atual
                 continue
             if tag == 'vertex':
                 atual['v'].append((float(el.get('x')), float(el.get('y')), float(el.get('z'))))
             elif tag == 'triangle':
                 atual['t'].append((int(el.get('v1')), int(el.get('v2')), int(el.get('v3'))))
+                atual['p'].append(el.get('paint_color'))
             elif tag == 'component':
                 atual['c'].append((atributo(el, 'path'), el.get('objectid'), matriz(el.get('transform'))))
             elif tag == 'item':
@@ -80,12 +81,22 @@ def ler_modelo(z, nome):
     return objetos, mesa
 
 
+def filamento_pintado(codigo):
+    """Triângulo inteiro pintado no Bambu/Orca: '4' = filamento 1, '8' = 2, '0C' = 3, '1C' = 4…"""
+    # shortcut: um triângulo pintado só em parte (código mais longo) fica na cor base.
+    if codigo in ('4', '8'):
+        return int(codigo) // 4
+    if codigo and len(codigo) == 2 and codigo[1] == 'C':
+        return 3 + int(codigo[0], 16)
+    return None
+
+
 def cores_bambu(z):
-    """{(objeto, parte): cor} a partir das definições que o Bambu Studio e o OrcaSlicer guardam."""
+    """Os filamentos e {(objeto, parte): cor}, das definições que o Bambu Studio e o OrcaSlicer guardam."""
     nomes = z.namelist()
     if 'Metadata/model_settings.config' not in nomes or 'Metadata/project_settings.config' not in nomes:
-        return {}
-    filamentos = json.loads(z.read('Metadata/project_settings.config')).get('filament_colour', [])
+        return [], {}
+    filamentos = [f[:7] for f in json.loads(z.read('Metadata/project_settings.config')).get('filament_colour', [])]
     cores = {}
 
     def cor_de(el):
@@ -93,22 +104,21 @@ def cores_bambu(z):
             if m.get('key') == 'extruder':
                 i = int(m.get('value')) - 1
                 if 0 <= i < len(filamentos):
-                    return filamentos[i][:7]
+                    return filamentos[i]
         return None
 
     for obj in ET.fromstring(z.read('Metadata/model_settings.config')).findall('object'):
         cores[(obj.get('id'), None)] = cor_de(obj)
         for parte in obj.findall('part'):
             cores[(obj.get('id'), parte.get('id'))] = cor_de(parte) or cores[(obj.get('id'), None)]
-    return cores
+    return filamentos, cores
 
 
 def ler_3mf(caminho, cor_pedida):
     """{cor: triângulos}, só com o que está na mesa de impressão."""
-    # shortcut: a pintura por triângulo do Bambu (paint_color) não é lida; essas zonas saem na cor base.
     partes = {}
     with zipfile.ZipFile(caminho) as z:
-        cores = cores_bambu(z)
+        filamentos, cores = cores_bambu(z)
         lidos = {}
 
         def modelo(nome):
@@ -123,8 +133,10 @@ def ler_3mf(caminho, cor_pedida):
                 pontos = obj['v']
                 for m in transformacoes:
                     pontos = [aplicar(m, p) for p in pontos]
-                partes.setdefault(cor_pedida or cor or COR, []).extend(
-                    (pontos[a], pontos[b], pontos[c]) for a, b, c in obj['t'])
+                for (a, b, c), pintura in zip(obj['t'], obj['p']):
+                    n = filamento_pintado(pintura)
+                    pintada = filamentos[n - 1] if n and n <= len(filamentos) else cor
+                    partes.setdefault(cor_pedida or pintada or COR, []).append((pontos[a], pontos[b], pontos[c]))
             for path, filho, m in obj['c']:
                 juntar(path or ficheiro, filho, [m] + transformacoes, cores.get((topo[0], filho)) or cor)
 
@@ -137,16 +149,17 @@ def ler_3mf(caminho, cor_pedida):
 
 
 def simplificar(partes):
-    """Junta os vértices que caem na mesma célula de uma grelha, até caber em MAX_TRIANGULOS."""
+    """Junta os vértices que caem na mesma célula de uma grelha, até caber em MAX_TRIANGULOS.
+    A grelha é a mesma para todas as cores, para não abrir fendas onde elas se tocam."""
     todos = [p for tris in partes.values() for t in tris for p in t]
     minimo = [min(p[i] for p in todos) for i in range(3)]
     tamanho = max(max(p[i] for p in todos) - minimo[i] for i in range(3))
     celulas = 220
     while True:
         lado = tamanho / celulas
-        saida, total = [], 0
+        indice, somas, escolhidos, vistos = {}, [], {}, set()
         for cor, tris in partes.items():
-            indice, somas, novos, vistos = {}, [], array('H'), set()
+            lista = escolhidos[cor] = []
             for t in tris:
                 ids = []
                 for p in t:
@@ -165,17 +178,24 @@ def simplificar(partes):
                 marca = tuple(sorted(ids))
                 if a != b and b != c and a != c and marca not in vistos:
                     vistos.add(marca)
-                    if len(somas) > 65535:
-                        break
-                    novos.extend(ids)
-            if len(somas) > 65535:
-                total = MAX_TRIANGULOS + 1
-                break
-            total += len(novos) // 3
-            saida.append((cor, [(s[0] / s[3], s[1] / s[3], s[2] / s[3]) for s in somas], novos))
-        if total <= MAX_TRIANGULOS:
-            return saida, minimo, tamanho
+                    lista.append(ids)
+        if sum(map(len, escolhidos.values())) <= MAX_TRIANGULOS and len(somas) <= 65535:
+            break
         celulas = int(celulas * 0.85)
+
+    saida = []
+    for cor, lista in escolhidos.items():
+        novo, pontos, indices = {}, [], array('H')
+        for ids in lista:
+            for i in ids:
+                if i not in novo:
+                    novo[i] = len(pontos)
+                    x, y, z, n = somas[i]
+                    pontos.append((x / n, y / n, z / n))
+                indices.append(novo[i])
+        if lista:
+            saida.append((cor, pontos, indices))
+    return saida, minimo, tamanho
 
 
 def converter(caminho, nome, cor=''):
@@ -200,14 +220,16 @@ def converter(caminho, nome, cor=''):
 
 
 def autoteste():
-    """Um 3MF como os do Bambu (duas partes, duas cores, deslocadas) e um STL: python3 converter_3d.py --teste"""
+    """Um 3MF como os do Bambu (duas partes com cores, uma pintura, uma deslocação) e um STL: python3 converter_3d.py --teste"""
     def malha(dz):
         v = [(0, 0, 0), (10, 0, 0), (0, 10, 0), (0, 0, 10)]
         t = [(0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)]
         return ''.join('<vertex x="%d" y="%d" z="%d"/>' % (x, y, z + dz) for x, y, z in v), ''.join('<triangle v1="%d" v2="%d" v3="%d"/>' % i for i in t)
 
     ns = 'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06"'
-    objetos = ''.join('<object id="%d"><mesh><vertices>%s</vertices><triangles>%s</triangles></mesh></object>' % ((i,) + malha(0)) for i in (1, 2))
+    v, t = malha(0)
+    pintado = t.replace('<triangle ', '<triangle paint_color="0C" ', 1)
+    objetos = ''.join('<object id="%d"><mesh><vertices>%s</vertices><triangles>%s</triangles></mesh></object>' % (i, v, tri) for i, tri in ((1, pintado), (2, t)))
     with tempfile.TemporaryDirectory() as pasta:
         f3 = os.path.join(pasta, 'a.3mf')
         with zipfile.ZipFile(f3, 'w') as z:
@@ -218,9 +240,9 @@ def autoteste():
                        '</components></object></resources><build><item objectid="3"/></build></model>' % ns)
             z.writestr('Metadata/model_settings.config', '<config><object id="3"><part id="1"><metadata key="extruder" value="1"/></part>'
                        '<part id="2"><metadata key="extruder" value="2"/></part></object></config>')
-            z.writestr('Metadata/project_settings.config', json.dumps({'filament_colour': ['#FFFFFF', '#D30F20']}))
-        r = converter(f3, 'duas cores')
-        assert sorted(p['cor'] for p in r['partes']) == ['#D30F20', '#FFFFFF'], r['partes']
+            z.writestr('Metadata/project_settings.config', json.dumps({'filament_colour': ['#FFFFFF', '#D30F20', '#00AA00']}))
+        r = converter(f3, 'três cores')
+        assert sorted(p['cor'] for p in r['partes']) == ['#00AA00', '#D30F20', '#FFFFFF'], r['partes']
         assert abs(r['passo'] * 65535 - 30) < 0.01, 'a segunda parte tem de ficar 20 acima: altura total 30'
         stl = os.path.join(pasta, 'b.stl')
         with open(stl, 'w') as f:
