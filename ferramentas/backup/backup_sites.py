@@ -3,6 +3,7 @@
 
   python3 backup_sites.py             faz a cópia agora
   python3 backup_sites.py --se-falta  só faz se ainda não houver cópia este mês
+  python3 backup_sites.py --libertar  deixa só na nuvem as cópias já enviadas (não ocupam o Mac)
 
 Cada site tem a sua pasta ("Site ALES", "Site AL3SD", ...), com um pacote por cópia, nos mesmos
 sítios onde a app AL3SD guarda as suas cópias: iCloud Drive, OneDrive e as pastas CLAUDE CODE (só
@@ -20,6 +21,7 @@ import json
 import os
 import secrets
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -184,6 +186,38 @@ def copiar_para_destinos(origem, nome):
     return feitas
 
 
+# Só liberta o que já foi enviado; o ficheiro continua na nuvem e volta a descer quando for aberto.
+LIBERTAR = r"""ObjC.import('Foundation');
+function run(ficheiros) {
+  return ficheiros.map(function (f) {
+    var url = $.NSURL.fileURLWithPath(f), v = Ref(), e = Ref();
+    url.getResourceValueForKeyError(v, $.NSURLUbiquitousItemIsUploadedKey, $());
+    if (!v[0] || !ObjC.unwrap(v[0])) return 'ainda a enviar: ' + f;
+    var ok = $.NSFileManager.defaultManager.evictUbiquitousItemAtURLError(url, e);
+    return (ok ? 'só na nuvem: ' : 'não consegui libertar: ') + f;
+  }).join('\n');
+}"""
+
+
+def copias_a_libertar():
+    """Pacotes no iCloud e no OneDrive que ainda ocupam espaço. As cópias em Documentos ficam."""
+    achados = set()
+    for modelo in destinos():
+        if "/Mobile Documents/" in modelo or "/CloudStorage/" in modelo:
+            pasta = os.path.expanduser(modelo.replace("{nome}", "Site *"))
+            achados.update(glob.glob(pasta + "/backup-site-*.zip"))
+    return sorted(f for f in achados if os.stat(f).st_blocks)
+
+
+def libertar_espaco():
+    ficheiros = copias_a_libertar()
+    if not ficheiros:
+        return dizer("Nada a libertar nas nuvens.")
+    r = subprocess.run(["osascript", "-l", "JavaScript", "-e", LIBERTAR] + ficheiros,
+                       capture_output=True, text=True)
+    dizer(r.stdout.strip() or "AVISO: não consegui libertar espaço (%s)" % r.stderr.strip())
+
+
 def guardar_pacote(pasta, nome, agora):
     """Junta o que está em pasta num só ficheiro e copia-o para os destinos; no Mac só fica se todos falharem."""
     nome_pasta = "Site " + nome
@@ -299,12 +333,24 @@ def autoteste():
             guardar_pacote(pasta, "T", datetime.datetime(2000, 1, 2))
             assert os.path.exists(os.path.join(PRINCIPAL, "Site T", zip_t)) == fica_no_mac
         assert os.path.exists(os.path.join(t, "nuvem", "Site T", zip_t))
+        # Só se libertam pacotes das pastas das nuvens; os de Documentos ficam no Mac.
+        modelos = [os.path.join(t, raiz, "{nome}") for raiz in ("Mobile Documents", "Documents")]
+        for modelo in modelos:
+            os.makedirs(modelo.replace("{nome}", "Site T"))
+            with open(os.path.join(modelo.replace("{nome}", "Site T"), zip_t), "wb") as fh:
+                fh.write(b"x" * 8192)
+        with open(DESTINOS, "w") as fh:
+            fh.write("\n".join(modelos) + "\n")
+        assert copias_a_libertar() == [os.path.join(t, "Mobile Documents", "Site T", zip_t)]
     print("autoteste OK")
 
 
 def main():
     if "--teste" in sys.argv[1:]:
         return autoteste()
+    libertar_espaco()  # as cópias dos meses anteriores já foram enviadas
+    if "--libertar" in sys.argv[1:]:
+        return
     agora = datetime.datetime.now()
     mes = agora.strftime("%Y-%m")
     if "--se-falta" in sys.argv[1:] and os.path.exists(MARCA):

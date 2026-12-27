@@ -29,7 +29,7 @@ Versão anterior (para voltar atrás): ALES commit `12eadb5`, AL3SD commit `b871
 
 ## Cópias de segurança
 - Tarefa agendada "Backup mensal dos sites": dia 2 de cada mês, 09:39 (Lisboa). Mac ligado, Claude aberto, compartilhamento do celular. Próxima: 02/01/2027.
-- `backup_sites.py` faz um pacote por site nas pastas `Site ALES` e `Site AL3SD` do iCloud, do OneDrive e das pastas CLAUDE CODE (Documentos, iCloud e OneDrive). O dono não quer cópias soltas em Documentos. As da pasta CLAUDE CODE ficam, para poderem ser usadas.
+- `backup_sites.py` faz um pacote por site nas pastas `Site ALES` e `Site AL3SD` do iCloud, do OneDrive e das pastas CLAUDE CODE (Documentos, iCloud e OneDrive). O dono não quer cópias soltas em Documentos. As da pasta CLAUDE CODE ficam, para poderem ser usadas. Depois de enviadas, as do iCloud e do OneDrive ficam só na nuvem (`backup_sites.py --libertar`), para não ocupar o Mac.
 - Primeira cópia completa em 27/12/2026: ALES 151 MB, AL3SD 53 MB.
 - Os pacotes têm senhas da base de dados: nunca partilhar nem enviar ao GitHub. No GitHub ficam só o código e este prompt.
 

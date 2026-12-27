@@ -6,6 +6,7 @@ no GitHub. Corre no Mac, uma vez por mês.
 ```
 python3 ~/.espindola-site/backup_sites.py             # faz a cópia agora
 python3 ~/.espindola-site/backup_sites.py --se-falta  # só se ainda não houver cópia este mês
+python3 ~/.espindola-site/backup_sites.py --libertar  # deixa só na nuvem as cópias já enviadas
 ```
 
 - **Onde fica:** uma pasta por site (`Site ALES`, `Site AL3SD`, e `Site Seguros` quando existir), com um
