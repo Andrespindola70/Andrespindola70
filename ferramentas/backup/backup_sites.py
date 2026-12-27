@@ -4,9 +4,9 @@
   python3 backup_sites.py             faz a cópia agora
   python3 backup_sites.py --se-falta  só faz se ainda não houver cópia este mês
 
-Cada site tem a sua pasta ("Site ALES", "Site AL3SD", ...), com um pacote por cópia. A principal
-fica em ~/Documents e as outras nos mesmos sítios onde a app AL3SD guarda as suas cópias:
-iCloud Drive, OneDrive e as pastas CLAUDE CODE (só onde essas pastas já existam). Para mudar
+Cada site tem a sua pasta ("Site ALES", "Site AL3SD", ...), com um pacote por cópia, nos mesmos
+sítios onde a app AL3SD guarda as suas cópias: iCloud Drive, OneDrive e as pastas CLAUDE CODE (só
+onde essas pastas já existam). Em ~/Documents/Site ... só fica se nenhuma cópia resultar. Para mudar
 os destinos, escrevê-los em ~/.espindola-site/destinos.txt, um por linha, com {nome} no lugar
 do nome da pasta. O acesso FTP é lido de ~/.espindola-site/acesso.json. Nunca mostra senhas.
 """
@@ -162,6 +162,7 @@ def resolver(modelo, nome):
 
 def copiar_para_destinos(origem, nome):
     original = soma_de(origem)
+    feitas = 0
     for modelo in destinos():
         pasta = resolver(modelo, nome)
         # Como na app AL3SD, nunca se inventa um iCloud, um OneDrive ou uma pasta CLAUDE CODE.
@@ -177,25 +178,30 @@ def copiar_para_destinos(origem, nome):
                 raise OSError("a cópia ficou diferente do original")
             os.replace(alvo + ".parcial", alvo)
             dizer("  copiado para " + pasta)
+            feitas += 1
         except OSError as e:
             dizer("  AVISO: não copiei para %s (%s)" % (pasta, e))
+    return feitas
 
 
 def guardar_pacote(pasta, nome, agora):
-    """Junta o que está em pasta num só ficheiro, na pasta principal do site, e copia-o."""
+    """Junta o que está em pasta num só ficheiro e copia-o para os destinos; no Mac só fica se todos falharem."""
     nome_pasta = "Site " + nome
-    principal = os.path.join(PRINCIPAL, nome_pasta)
-    os.makedirs(principal, mode=0o700, exist_ok=True)
-    final = os.path.join(principal, "backup-site-%s-%s.zip" % (nome, agora.strftime("%Y-%m-%d")))
-    # Os ficheiros já vêm comprimidos: o pacote final só os junta.
-    with zipfile.ZipFile(final + ".parcial", "w", zipfile.ZIP_STORED) as z:
-        for ficheiro in sorted(os.listdir(pasta)):
-            z.write(os.path.join(pasta, ficheiro), ficheiro)
-    os.chmod(final + ".parcial", 0o600)
-    conferir_zip(final + ".parcial")
-    os.replace(final + ".parcial", final)
-    dizer("Cópia do %s: %s (%.0f MB)" % (nome_pasta, final, os.path.getsize(final) / 1e6))
-    copiar_para_destinos(final, nome_pasta)
+    ficheiro_final = "backup-site-%s-%s.zip" % (nome, agora.strftime("%Y-%m-%d"))
+    with tempfile.TemporaryDirectory(prefix="pacote-site-") as obra:
+        final = os.path.join(obra, ficheiro_final)
+        # Os ficheiros já vêm comprimidos: o pacote final só os junta.
+        with zipfile.ZipFile(final, "w", zipfile.ZIP_STORED) as z:
+            for ficheiro in sorted(os.listdir(pasta)):
+                z.write(os.path.join(pasta, ficheiro), ficheiro)
+        os.chmod(final, 0o600)
+        conferir_zip(final)
+        dizer("Cópia do %s: %s (%.0f MB)" % (nome_pasta, ficheiro_final, os.path.getsize(final) / 1e6))
+        if not copiar_para_destinos(final, nome_pasta):
+            principal = os.path.join(PRINCIPAL, nome_pasta)
+            os.makedirs(principal, mode=0o700, exist_ok=True)
+            shutil.move(final, os.path.join(principal, ficheiro_final))
+            dizer("  AVISO: nenhum destino recebeu a cópia; ficou no Mac em " + principal)
 
 
 def codigo_do_github(pasta):
@@ -277,7 +283,28 @@ def fazer_copia(temporaria, agora):
         dizer("Ficheiro de cópia retirado do servidor.")
 
 
+def autoteste():
+    """python3 backup_sites.py --teste: a cópia vai para os destinos; nos Documentos só se nenhum servir."""
+    global PRINCIPAL, DESTINOS
+    zip_t = "backup-site-T-2000-01-02.zip"
+    with tempfile.TemporaryDirectory() as t:
+        pasta = os.path.join(t, "pasta")
+        os.makedirs(pasta)
+        os.makedirs(os.path.join(t, "nuvem"))
+        open(os.path.join(pasta, "a.txt"), "w").close()
+        PRINCIPAL, DESTINOS = os.path.join(t, "documentos"), os.path.join(t, "destinos.txt")
+        for destino, fica_no_mac in (("nuvem", False), ("nao-existe/x", True)):
+            with open(DESTINOS, "w") as fh:
+                fh.write(os.path.join(t, destino, "{nome}") + "\n")
+            guardar_pacote(pasta, "T", datetime.datetime(2000, 1, 2))
+            assert os.path.exists(os.path.join(PRINCIPAL, "Site T", zip_t)) == fica_no_mac
+        assert os.path.exists(os.path.join(t, "nuvem", "Site T", zip_t))
+    print("autoteste OK")
+
+
 def main():
+    if "--teste" in sys.argv[1:]:
+        return autoteste()
     agora = datetime.datetime.now()
     mes = agora.strftime("%Y-%m")
     if "--se-falta" in sys.argv[1:] and os.path.exists(MARCA):

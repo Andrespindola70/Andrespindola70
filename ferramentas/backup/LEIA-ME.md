@@ -9,9 +9,9 @@ python3 ~/.espindola-site/backup_sites.py --se-falta  # só se ainda não houver
 ```
 
 - **Onde fica:** uma pasta por site (`Site ALES`, `Site AL3SD`, e `Site Seguros` quando existir), com um
-  pacote por cópia. A principal é `~/Documents`; as outras são os sítios onde a app AL3SD guarda as suas:
-  iCloud Drive, `OneDrive/Documentos` e as pastas `CLAUDE CODE` (Documentos, iCloud e OneDrive), só onde
-  já existirem. Para mudar, `~/.espindola-site/destinos.txt`, um destino por linha, com `{nome}`.
+  pacote por cópia, nos sítios onde a app AL3SD guarda as suas: iCloud Drive, `OneDrive/Documentos` e as
+  pastas `CLAUDE CODE` (Documentos, iCloud e OneDrive), só onde já existirem. Em `~/Documents/Site …` só
+  fica se nenhuma dessas cópias resultar. Para mudar, `~/.espindola-site/destinos.txt`, um destino por linha, com `{nome}`.
 - **O que precisa:** o ficheiro `~/.espindola-site/acesso.json` (acesso FTP, só no Mac) e que o Mac
   chegue ao servidor. O Homehost bloqueia a rede de casa: usar o hotspot do iPhone.
 - **Como funciona:** envia `backup-servidor.php` por FTP com nome e código aleatórios, traz a cópia por
