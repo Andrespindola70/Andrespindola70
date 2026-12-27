@@ -6,6 +6,7 @@ Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e bran
 **No ar em https://espindola.biz/ (publicado em 25/12/2026, depois de aprovado).**
 
 - Páginas: Início, Serviços, Sobre nós, Contato e Reservas (`templates/page-reservas.html`: Tesla branco e o mesmo formulário do Contato). Termos de Uso e Política de Privacidade mantêm o texto atual.
+- 3D na página inicial: o Tesla em profundidade e o escolhedor de trajetos com mapa (destinos em `patterns/trajetos.php`). Sem 3D no navegador, o resto funciona igual.
 - Contato: formulário de orçamento que abre o WhatsApp (ou o e-mail) com a mensagem já montada. Nada fica guardado no site.
 - Contatos num só lugar, no início do `functions.php`: WhatsApp, telefone, e-mail, Instagram e Facebook.
 - Fotos: usa as que já estão no servidor (o Tesla e as três fotos dos serviços); não ficam neste repositório.
@@ -57,8 +58,9 @@ Pronto: `https://espindola.biz/al3sd/` já mostra o site novo.
 ### Como editar depois
 
 - **Textos e imagens:** **Aparência → Editor → Modelos → Página inicial**. Clique no texto que quer mudar e digite.
-- **Fotografias (destaque e galeria "Modelos que fazemos"):** ficam no servidor, em `public_html/al3sd/wp-content/uploads/al3sd-galeria/`, e não dentro do tema (nem neste repositório, que é público). São ficheiros `.webp` ou `.jpg` de 640×640 (a foto grande do destaque tem 720×900); se houver os dois com o mesmo nome, vale o `.webp`. Para trocar uma foto, envie outra com o mesmo nome para essa pasta. A lista de fotos, os títulos e as descrições estão em `patterns/gallery.php` e `patterns/hero.php`.
+- **Fotografias (destaque e galeria "Modelos que fazemos"):** ficam no servidor, em `public_html/al3sd/wp-content/uploads/al3sd-galeria/`, e não dentro do tema (nem neste repositório, que é público). São ficheiros `.webp` ou `.jpg` de 640×640 (a `destaque-porta-chaves` tem 720×900); se houver os dois com o mesmo nome, vale o `.webp`. Para trocar uma foto, envie outra com o mesmo nome para essa pasta. A lista de fotos, os títulos e as descrições estão em `patterns/gallery.php` e `patterns/hero.php`.
 - Uma foto que não esteja no servidor simplesmente não aparece; sem nenhuma, o tema volta a mostrar as ilustrações (nunca fica uma imagem partida).
+- **Peças verdadeiras na impressora 3D:** `python3 ferramentas/converter_3d.py SAÍDA "id|Nome|/caminho/peça.3mf"` cria uma versão leve de cada STL ou 3MF; envie os `.json` para `wp-content/uploads/al3sd-3d/`. Sem nenhum, a impressora faz desenhos de exemplo. **Só publique modelos seus ou com autorização para partilhar:** quem visita o site consegue descarregar essa versão leve.
 - **WhatsApp e e-mail:** estão no começo do arquivo `functions.php`, nas constantes `AL3SD_WHATSAPP`, `AL3SD_PHONE_DISPLAY` e `AL3SD_EMAIL`. Se preferir, peça a alteração e o tema é gerado de novo.
 
 ### O que conferir antes de divulgar

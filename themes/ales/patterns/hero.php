@@ -34,7 +34,7 @@ $ales_carro = ales_foto_carro();
 				<!-- /wp:button -->
 
 				<!-- wp:button {"className":"is-style-outline"} -->
-				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/servicos/' ) ); ?>">Ver serviços</a></div>
+				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#trajetos">Escolher trajeto</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
@@ -58,7 +58,16 @@ $ales_carro = ales_foto_carro();
 		<!-- wp:column {"verticalAlignment":"center","width":"54%","className":"ales-hero__visual"} -->
 		<div class="wp-block-column is-vertically-aligned-center ales-hero__visual" style="flex-basis:54%">
 			<!-- wp:html -->
-			<figure class="ales-car"><img src="<?php echo esc_url( $ales_carro['url'] ); ?>" width="<?php echo (int) $ales_carro['width']; ?>" height="<?php echo (int) $ales_carro['height']; ?>" alt="Tesla Model Y branco" fetchpriority="high" decoding="async"></figure>
+			<div class="ales-palco">
+				<div class="ales-palco__base" aria-hidden="true"><div class="ales-palco__chao"></div></div>
+				<div class="ales-palco__camadas">
+					<div class="ales-palco__nome" aria-hidden="true">ALES</div>
+					<figure class="ales-car"><img src="<?php echo esc_url( $ales_carro['url'] ); ?>" width="<?php echo (int) $ales_carro['width']; ?>" height="<?php echo (int) $ales_carro['height']; ?>" alt="Tesla Model Y branco" fetchpriority="high" decoding="async"></figure>
+					<span class="ales-chip ales-chip--aero" aria-hidden="true">Aeroportos</span>
+					<span class="ales-chip ales-chip--tour" aria-hidden="true">City Tour</span>
+					<span class="ales-chip ales-chip--driver" aria-hidden="true">Private Driver</span>
+				</div>
+			</div>
 			<!-- /wp:html -->
 		</div>
 		<!-- /wp:column -->

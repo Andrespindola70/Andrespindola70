@@ -155,6 +155,12 @@ add_action(
 	function () {
 		$versao = wp_get_theme()->get( 'Version' );
 		wp_enqueue_style( 'ales-style', get_stylesheet_uri(), array(), $versao );
+		if ( is_front_page() ) {
+			$adiar = array( 'in_footer' => true, 'strategy' => 'defer' );
+			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
+			wp_enqueue_script( 'ales-cenas3d', get_theme_file_uri( 'assets/js/cenas3d.js' ), array( 'ales-three' ), $versao, $adiar );
+			wp_enqueue_script( 'ales-trajetos', get_theme_file_uri( 'assets/js/trajetos.js' ), array( 'ales-cenas3d' ), $versao, $adiar );
+		}
 		if ( is_page( 'contatos' ) ) {
 			wp_enqueue_script( 'ales-reserva', get_theme_file_uri( 'assets/js/reserva.js' ), array(), $versao, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}

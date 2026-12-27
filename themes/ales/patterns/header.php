@@ -22,6 +22,7 @@
 		<div class="wp-block-group ales-header__right">
 			<!-- wp:navigation {"overlayBackgroundColor":"black","overlayTextColor":"white","className":"ales-nav","layout":{"type":"flex","justifyContent":"right"}} -->
 			<!-- wp:navigation-link {"label":"Início","url":"<?php echo esc_url( home_url( '/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+			<!-- wp:navigation-link {"label":"Trajetos","url":"<?php echo esc_url( home_url( '/#trajetos' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"Serviços","url":"<?php echo esc_url( home_url( '/servicos/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"Sobre nós","url":"<?php echo esc_url( home_url( '/sobre-nos/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"Contato","url":"<?php echo esc_url( home_url( '/contatos/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->

@@ -30,6 +30,7 @@
 		<div class="wp-block-group al3sd-header__right">
 			<!-- wp:navigation {"overlayBackgroundColor":"ink","overlayTextColor":"white","className":"al3sd-nav","layout":{"type":"flex","justifyContent":"right"}} -->
 			<!-- wp:navigation-link {"label":"Serviços","url":"<?php echo esc_url( home_url( '/#servicos' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+			<!-- wp:navigation-link {"label":"Personalizar","url":"<?php echo esc_url( home_url( '/#personalizar' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"Como funciona","url":"<?php echo esc_url( home_url( '/#como-funciona' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"Materiais","url":"<?php echo esc_url( home_url( '/#materiais' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"Trabalhos","url":"<?php echo esc_url( home_url( '/#trabalhos' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->

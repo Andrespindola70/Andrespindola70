@@ -6,7 +6,7 @@ Description: Tema do site da ALES Personal Service — transfers nos aeroportos,
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.0.1
+Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ales
@@ -320,22 +320,7 @@ img {
 }
 
 .ales-car {
-	position: relative;
-	isolation: isolate;
 	margin: 0;
-}
-
-/* Luz suave no chão, por baixo do carro. */
-.ales-car::before {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	left: -4%;
-	right: -8%;
-	bottom: -6%;
-	height: 50%;
-	background: radial-gradient(ellipse 50% 50% at 50% 58%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 55%, transparent 72%);
-	filter: blur(6px);
 }
 
 .ales-car img {
@@ -356,6 +341,267 @@ img {
 		opacity: 1;
 		transform: none;
 	}
+}
+
+/* Profundidade: chão, nome ao fundo, carro e etiquetas em camadas (o rato ou o dedo inclinam). */
+.ales-palco {
+	position: relative;
+	aspect-ratio: 69 / 54;
+	perspective: 1300px;
+}
+
+.ales-palco__base {
+	position: absolute;
+	inset: 46% -10% -22%;
+	transform: rotateX(70deg);
+	pointer-events: none;
+	-webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 98%);
+	mask-image: radial-gradient(closest-side, #000 30%, transparent 98%);
+}
+
+.ales-palco__chao {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(closest-side, rgba(255, 255, 255, 0.2), transparent 72%),
+		repeating-radial-gradient(circle, transparent 0 52px, rgba(255, 255, 255, 0.14) 52px 53px),
+		repeating-conic-gradient(rgba(255, 255, 255, 0.1) 0deg 0.35deg, transparent 0.35deg 15deg);
+}
+
+.ales-palco__camadas {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+}
+
+.ales-palco__nome {
+	position: absolute;
+	inset: 4% 0 auto;
+	font-size: clamp(5.5rem, 16vw, 12.5rem);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: 0.05em;
+	text-align: center;
+	color: transparent;
+	-webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
+	transform: translateZ(-190px) scale(1.14);
+}
+
+.ales-palco .ales-car {
+	position: absolute;
+	left: 2%;
+	top: 18%;
+	width: 95%;
+	transform: translateZ(46px);
+}
+
+.ales-chip {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.55rem 0.95rem;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+	background: rgba(20, 20, 22, 0.9);
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+	font-size: 0.82rem;
+	font-weight: 700;
+	white-space: nowrap;
+	transform: translateZ(110px);
+}
+
+.ales-chip::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.ales-chip--aero {
+	left: 4%;
+	top: 15%;
+}
+
+.ales-chip--tour {
+	right: 7%;
+	top: 21%;
+}
+
+.ales-chip--driver {
+	left: 11%;
+	bottom: 6%;
+	background: rgba(255, 255, 255, 0.95);
+	color: #0a0a0b;
+	transform: translateZ(130px);
+}
+
+/* ===== Trajetos e mapa em 3D ===== */
+.ales-trajetos {
+	border-top: 1px solid var(--ales-line-dark);
+	background: #101012;
+}
+
+.ales-rotas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.75rem;
+}
+
+.ales-rotas__painel {
+	flex: 1 1 20rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.6rem;
+	min-width: 0;
+}
+
+.ales-rotas__rotulo {
+	display: block;
+	margin-bottom: 0.75rem;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: #d4d4d8;
+}
+
+.ales-rotas__aeros,
+.ales-rotas__destinos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.ales-rotas__destinos[hidden] {
+	display: none;
+}
+
+.ales-rotas button {
+	min-height: 44px;
+	padding: 0 1.05rem;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 999px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.ales-rotas__aeros button {
+	flex: 1;
+	min-height: 48px;
+	border-radius: 12px;
+	font-weight: 800;
+}
+
+.ales-rotas button[aria-pressed="true"] {
+	border-color: #fff;
+	background: #fff;
+	color: #0a0a0b;
+}
+
+.ales-rotas__resumo {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	padding: 1.5rem;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 18px;
+	background: #18181b;
+}
+
+.ales-rotas__resumo > * {
+	margin: 0;
+}
+
+.ales-rotas__resumo p,
+.ales-rotas__resumo small,
+.ales-rotas__sobre {
+	font-size: 0.88rem;
+	color: #a1a1aa;
+}
+
+.ales-rotas__sobre {
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.ales-rotas__resumo .ales-rotas__titulo {
+	font-size: 1.5rem;
+	font-weight: 800;
+	line-height: 1.25;
+	color: #fff;
+}
+
+.ales-rotas a.ales-rotas__pedir {
+	padding: 0.95rem 1.25rem;
+	border-radius: 999px;
+	background: #fff;
+	color: #0a0a0b;
+	font-weight: 800;
+	text-align: center;
+	text-decoration: none;
+}
+
+.ales-rotas a.ales-rotas__pedir:hover {
+	background: #e4e4e7;
+}
+
+.ales-mapa {
+	position: relative;
+	flex: 1.8 1 32rem;
+	min-width: 0;
+	height: clamp(28rem, 130vw, 38.75rem);
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 22px;
+	background: radial-gradient(ellipse at 50% 40%, #1d1d21, #0a0a0b 75%);
+}
+
+.ales-mapa canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.ales-mapa [data-rotulo] {
+	position: absolute;
+	left: 0;
+	top: 0;
+	visibility: hidden;
+	transform: translate(-50%, 10px);
+	font-size: 0.82rem;
+	font-weight: 800;
+	white-space: nowrap;
+	text-shadow: 0 1px 4px #000;
+	pointer-events: none;
+}
+
+.ales-mapa [data-rotulo="destino"] {
+	padding: 0.35rem 0.75rem;
+	border-radius: 999px;
+	background: #fff;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+	color: #0a0a0b;
+	text-shadow: none;
+	transform: translate(-50%, -125%);
+}
+
+.ales-mapa__dica {
+	position: absolute;
+	left: 18px;
+	bottom: 14px;
+	font-size: 0.75rem;
+	color: #a1a1aa;
+	pointer-events: none;
+}
+
+.ales-rotas.sem-3d .ales-mapa {
+	display: none;
 }
 
 /* ===== Secções ===== */

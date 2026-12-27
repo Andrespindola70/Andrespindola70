@@ -6,7 +6,7 @@ Description: Tema do site AL3SD — impressão 3D sob medida. Página inicial co
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.1.0
+Version: 1.2.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: al3sd
@@ -254,75 +254,273 @@ header.wp-block-template-part {
 	margin-top: 2rem;
 }
 
-.al3sd-hero__art {
-	max-width: 560px;
-	margin: 0 auto;
+/* Peças que já fizemos: quatro fotografias pequenas */
+.al3sd-feitas {
+	margin-top: 2rem;
+	color: var(--wp--preset--color--muted-light);
+	font-size: 0.85rem;
+	font-weight: 600;
 }
 
-.al3sd-hero__art img {
+.al3sd-feitas__lista {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.65rem;
+	max-width: 430px;
+	margin-top: 0.65rem;
+}
+
+.al3sd-feitas__lista img {
 	display: block;
 	width: 100%;
-	height: auto;
-	aspect-ratio: 56 / 52;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: 12px;
 }
 
-/* Três fotografias: uma grande à esquerda, duas quadradas à direita */
-.al3sd-hero__photos {
-	display: grid;
-	grid-template-columns: 1.62fr 1fr;
-	grid-template-rows: repeat(2, minmax(0, 1fr));
-	gap: clamp(0.6rem, 1.4vw, 0.9rem);
-	width: 100%;
-	max-width: 560px;
-	aspect-ratio: 56 / 43;
-	margin: 0 auto;
+/* Impressora em 3D (sem WebGL mostra a ilustração) */
+.al3sd-impressora {
+	position: relative;
+	height: clamp(27.5rem, 118vw, 38.75rem);
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 24px;
+	background: radial-gradient(ellipse at 50% 55%, #232a42, #0f1116 68%);
 }
 
-.al3sd-hero__photos > * {
-	min-height: 0;
-	margin: 0 !important;
-}
-
-.al3sd-hero__photos > .al3sd-hero__photo--main {
-	grid-row: 1 / span 2;
-}
-
-.al3sd-hero__photos img {
+.al3sd-impressora > img,
+.al3sd-impressora canvas {
+	position: absolute;
+	inset: 0;
 	display: block;
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
-	border-radius: 18px;
-	outline: 1px solid rgba(255, 255, 255, 0.08);
-	outline-offset: -1px;
-	box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.75);
 }
 
-.al3sd-checks {
+.al3sd-impressora > img {
+	object-fit: contain;
+	padding: 1.5rem;
+	box-sizing: border-box;
+}
+
+.al3sd-impressora.tem-3d > img,
+.al3sd-impressora:not(.tem-3d) > :not(img) {
+	visibility: hidden;
+}
+
+.al3sd-impressora__estado {
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: 14px;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.7rem 1.6rem;
-	margin: 2.25rem 0 0;
-	padding: 0;
-	list-style: none;
-	color: var(--wp--preset--color--muted-light);
-	font-size: 0.92rem;
+	align-items: center;
+	gap: 0.5rem 1.1rem;
+	padding: 0.8rem 1.1rem;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 16px;
+	background: rgba(10, 11, 13, 0.84);
+	color: #c3c8d4;
+	line-height: 1.3;
+	pointer-events: none;
 }
 
-.al3sd-checks li {
-	display: inline-flex;
+.al3sd-impressora__estado b {
+	color: #fff;
+	font-family: var(--wp--preset--font-family--space-grotesk);
+	font-size: 1.05rem;
+}
+
+.al3sd-impressora__estado small {
+	font-size: 0.75rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.al3sd-impressora__fase {
+	display: flex;
 	align-items: center;
-	gap: 0.55rem;
+	gap: 0.5rem;
+	color: #a3aab8;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.al3sd-impressora__fase::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #3ddc84;
+}
+
+.al3sd-impressora__barra {
+	flex: 1 1 90px;
+	height: 4px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.al3sd-impressora__barra > span {
+	display: block;
+	width: 2%;
+	height: 4px;
+	background: var(--wp--preset--color--accent-light);
+}
+
+.al3sd-impressora__dica {
+	position: absolute;
+	right: 18px;
+	top: 14px;
+	color: #a3aab8;
+	font-size: 0.75rem;
+	pointer-events: none;
+}
+
+/* ---------- Porta-chaves personalizável ---------- */
+.al3sd-atelier {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.75rem;
+}
+
+.al3sd-atelier__peca {
+	position: relative;
+	flex: 1.4 1 32rem;
+	min-width: 0;
+	height: clamp(27rem, 118vw, 40rem);
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 24px;
+	background: radial-gradient(ellipse at 50% 40%, #fff, #e6e9ef 90%);
+}
+
+.al3sd-atelier__peca canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.al3sd-atelier.sem-3d .al3sd-atelier__peca {
+	display: none;
+}
+
+.al3sd-atelier__painel {
+	display: flex;
+	flex: 1 1 21rem;
+	flex-direction: column;
+	gap: 1.35rem;
+	min-width: 0;
+	box-sizing: border-box;
+	padding: 1.75rem;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 24px;
+	background: #fff;
+}
+
+.al3sd-atelier__painel > * {
 	margin: 0;
 }
 
-.al3sd-checks li::before {
-	content: "";
-	flex: none;
-	width: 20px;
-	height: 20px;
+.al3sd-atelier__rotulo {
+	display: block;
+	margin-bottom: 0.6rem;
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.al3sd-atelier__rotulo span {
+	color: var(--wp--preset--color--muted);
+	font-weight: 500;
+}
+
+.al3sd-atelier input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 50px;
+	padding: 0 1rem;
+	border: 1px solid #8a92a3;
+	border-radius: 12px;
+	background: #fff;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	font-size: 1.1rem;
+}
+
+.al3sd-atelier__formatos {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.al3sd-atelier__formatos button {
+	flex: 1;
+	min-height: 48px;
+	border: 1px solid #c6cbd6;
+	border-radius: 12px;
+	background: #fff;
+	color: var(--wp--preset--color--ink);
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.al3sd-atelier__formatos button[aria-pressed="true"] {
+	border-color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--ink);
+	color: #fff;
+}
+
+.al3sd-atelier__cores {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	padding: 5px;
+	margin: -5px;
+}
+
+.al3sd-atelier__cores button {
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid rgba(10, 11, 13, 0.25);
 	border-radius: 50%;
-	background: rgba(47, 91, 255, 0.16) url("assets/images/icons/check.svg") center / 13px no-repeat;
+	background: var(--cor);
+	cursor: pointer;
+}
+
+.al3sd-atelier__cores button[aria-pressed="true"] {
+	box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--wp--preset--color--accent);
+}
+
+.al3sd-atelier__painel .al3sd-atelier__pedido {
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	margin-top: auto;
+}
+
+.al3sd-atelier a.al3sd-atelier__pedir {
+	padding: 1rem 1.25rem;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent);
+	color: #fff;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+}
+
+.al3sd-atelier a.al3sd-atelier__pedir:hover {
+	background: var(--wp--preset--color--accent-strong);
+}
+
+.al3sd-atelier__pedido small {
+	color: var(--wp--preset--color--muted);
+	font-size: 0.82rem;
+	line-height: 1.5;
 }
 
 /* ---------- Botões ---------- */
