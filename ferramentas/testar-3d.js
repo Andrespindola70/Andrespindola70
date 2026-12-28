@@ -33,19 +33,13 @@ async function ales(browser, url, semWebgl) {
 	await p.close();
 }
 
-// Os desenhos 3D: cada contorno tem de ter números válidos e pelo menos três pontos.
-function icones() {
-	global.window = {};
-	require('../themes/ales/assets/js/icones.js');
-	const { ICONES, contornos } = global.window.AlesIcones;
-	for (const [nome, pecas] of Object.entries(ICONES)) {
-		for (const peca of pecas) {
-			const cs = contornos(peca);
-			assert(cs.length && cs.every((c) => c.length >= 3 && c.every((ponto) => ponto.every((v) => Number.isFinite(v) && v >= -1 && v <= 25))), 'ícone inválido: ' + nome);
-		}
-	}
-	delete global.window;
-}
+// Todas as imagens 3D têm de abrir (uma imagem partida faz o decode() falhar).
+const imagens = (p) => p.evaluate(async () => {
+	const todas = [...document.querySelectorAll('.al-portal img, .al-seg img')];
+	todas.forEach((i) => { i.loading = 'eager'; });
+	await Promise.all(todas.map((i) => i.decode().catch(() => { throw new Error('imagem partida: ' + i.src); })));
+	return todas.length;
+});
 
 async function portal(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
@@ -53,6 +47,14 @@ async function portal(browser, url, semWebgl) {
 	assert.deepStrictEqual(portas, ['al3sd', 'transfer', 'seguros']);
 	assert.match(await p.locator('.al-webmail').getAttribute('href'), /\/webmail\/$/);
 	assert.strictEqual(await p.locator('.al-logo.al-com-3d').count(), semWebgl ? 0 : 1, 'logo 3D');
+	await imagens(p);
+	const botoes = () => p.locator('.al-porta__cena img').evaluateAll((l) => l.map((i) => i.currentSrc.split('/').pop()));
+	assert.deepStrictEqual(await botoes(), ['impressora-anim.webp', 'carro-anim.webp', 'escudo-anim.webp']);
+	// quem pede menos movimento vê os desenhos parados.
+	await p.emulateMedia({ reducedMotion: 'reduce' });
+	await p.reload({ waitUntil: 'load' });
+	assert.deepStrictEqual(await botoes(), ['impressora-botao.webp', 'carro-botao.webp', 'escudo-botao.webp']);
+	await imagens(p);
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }
@@ -62,9 +64,14 @@ async function seguros(browser, url, semWebgl) {
 	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 15, 'seguros para si');
 	await p.getByRole('button', { name: 'Para empresas' }).click();
 	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 10, 'seguros para empresas');
-	const destinos = await p.locator('.al-cartao a, .al-acoes a, .al-seg__topo .al-btn').evaluateAll((l) => [...new Set(l.map((a) => a.href))]);
-	assert.deepStrictEqual(destinos, ['https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola']);
-	assert.strictEqual(await p.locator('.al-svg').count(), semWebgl ? 26 : 0, 'ícones 3D');
+	// só há dois destinos: a simulação do agente e o WhatsApp.
+	const destinos = await p.locator('.al-cartao a, .al-acoes a, .al-seg__topo .al-btn').evaluateAll((l) => l.map((a) => a.href));
+	assert(destinos.length >= 50 && destinos.every((d) => d === 'https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola' || d.startsWith('https://wa.me/351924786464?text=')), 'destino inesperado');
+	// sem publicidade à seguradora no que se lê.
+	const lido = await p.evaluate(() => [document.title, document.body.textContent, ...[...document.querySelectorAll('meta, img')].map((e) => e.content || e.alt)].join(' '));
+	assert.doesNotMatch(lido, /tranquilidade|generali/i);
+	assert.strictEqual(await imagens(p), 36, 'imagens 3D');
+	assert.strictEqual(await p.locator('.al-orbita--pronta').count(), 1, 'ícones à volta do escudo');
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }
@@ -85,7 +92,6 @@ async function al3sd(browser, url, semWebgl) {
 (async () => {
 	const [urlAles, urlAl3sd] = process.argv.slice(2);
 	assert(urlAles && urlAl3sd, 'uso: node ferramentas/testar-3d.js <url-ales> <url-al3sd>');
-	icones();
 	const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 	try {
 		for (const semWebgl of [false, true]) {

@@ -5,10 +5,10 @@ Atualizado em 28/12/2026. Para retomar o trabalho, entregue este texto a uma nov
 ## O que existe
 - **ALES** — https://espindola.biz/ — transfers, city tour e motorista particular. Tom de texto brasileiro ("conosco", "Planejar"). Tema `ales` 1.1.0. E-mail do site: contato@espindola.biz.
 - **AL3SD** — https://espindola.biz/al3sd/ — impressão 3D. Texto em português de Portugal. Tema `al3sd` 1.2.0. E-mail do site: geral@espindola.biz.
-- **Versão 1.2.0 da ALES (pronta, não publicada):** `/` vira página principal (logo 3D, botões AL3SD / Transfers / Seguros e webmail), transfers em `/transfer/`, seguros em `/seguros/`. Modelo enviado ao dono; publicar só depois de aprovar.
+- **Versão 1.2.0 da ALES (pronta, não publicada):** `/` vira página principal (logo 3D, botões AL3SD / Transfers / Seguros e webmail), transfers em `/transfer/`, seguros em `/seguros/`. O dono pediu: nada a divulgar a seguradora, só os seguros que estão no site dela com resumo curto, e contacto por WhatsApp ou pela simulação. Modelo enviado ao dono; publicar só depois de aprovar.
 
 ## Onde está cada coisa
-- Código: GitHub `Andrespindola70/Andrespindola70` (**público**), ramo `claude/server-access-site-improvements-cbq7p7`: `themes/`, `dist/` (o que se publica), `ferramentas/`. Detalhes em `themes/README.md`.
+- Código: GitHub `Andrespindola70/Andrespindola70` (**público**), ramo `claude/server-access-site-improvements-cbq7p7`: `themes/`, `dist/` (o que se publica), `ferramentas/` (os desenhos 3D saem de `renderizar_icones.py`, com o Blender). Detalhes em `themes/README.md`.
 - Alojamento: Homehost (cPanel, LiteSpeed), WordPress. AL3SD em `public_html/al3sd`, mesma base de dados com prefixo `al3sd_`.
 - No Mac, em `~/.espindola-site/`: `acesso.json` (senha do FTP: nunca mostrar nem copiar), `publicar_ales.py` (`verificar | enviar | ver | voltar`), `atualizar_al3sd.py` (`tema <sha256> | verificar`), `backup_sites.py`, `backup-servidor.php`, `ales-plugins.php`.
 
@@ -45,6 +45,6 @@ Desativados (não apagados) em 27/12/2026: Elementor, ElementsKit Lite, MetForm,
 
 ## Pendente
 - Ficheiros 3D próprios (porta-chaves e outros) para a impressora mostrar peças verdadeiras.
-- Seguros: n.º da ASF (`ALES_ASF`), confirmar a lista (o site oficial não abre daqui; veio de pesquisa) e a autorização da Tranquilidade para a publicidade.
+- Seguros: n.º da ASF (`ALES_ASF`) e conferir a lista e os resumos com o site oficial (ainda vieram de pesquisa).
 - Decidir se o logo novo também vai para o cabeçalho do site dos transfers.
 - A confirmar: NIF no rodapé, página /crm vazia, Facebook da ALES, foto interior do Tesla, foto das moedas amarelas.

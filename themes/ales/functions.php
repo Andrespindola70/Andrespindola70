@@ -152,7 +152,7 @@ function ales_meta_description() {
 	if ( is_front_page() ) {
 		$texto = 'ALES: transfers em Portugal, impressão 3D (AL3SD) e seguros para particulares e empresas.';
 	} elseif ( is_page( 'seguros' ) ) {
-		$texto = 'Seguros Generali Tranquilidade para particulares e empresas, com o acompanhamento de um agente. Simule ou peça contacto.';
+		$texto = 'Seguros para particulares e empresas. Fale pelo WhatsApp ou faça a sua simulação.';
 	} elseif ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		if ( isset( $textos[ $slug ] ) ) {
@@ -176,11 +176,14 @@ add_action(
 		wp_enqueue_style( 'ales-style', get_stylesheet_uri(), array(), $versao );
 		$adiar = array( 'in_footer' => true, 'strategy' => 'defer' );
 		if ( is_front_page() || is_page( 'seguros' ) ) {
-			$pagina = is_front_page() ? 'portal' : 'seguros';
 			wp_enqueue_style( 'ales-portal', get_theme_file_uri( 'assets/css/portal.css' ), array( 'ales-style' ), $versao );
-			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
-			wp_enqueue_script( 'ales-icones', get_theme_file_uri( 'assets/js/icones.js' ), array( 'ales-three' ), $versao, $adiar );
-			wp_enqueue_script( 'ales-' . $pagina, get_theme_file_uri( 'assets/js/' . $pagina . '.js' ), array( 'ales-icones' ), $versao, $adiar );
+			$precisa = array();
+			if ( is_front_page() ) {
+				// o three.js só faz falta para montar o logo.
+				wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
+				$precisa[] = 'ales-three';
+			}
+			wp_enqueue_script( 'ales-portal', get_theme_file_uri( 'assets/js/portal.js' ), $precisa, $versao, $adiar );
 		}
 		if ( is_page( 'transfer' ) ) {
 			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );

@@ -5,47 +5,49 @@
  * Categories: ales
  * Inserter: no
  *
- * Resumos escritos por nós (não copiados da seguradora) e sem o logótipo dela.
+ * Só a lista dos seguros com um resumo curto e o contacto; sem publicidade nem logótipo da seguradora.
  *
  * @package ales
  */
 
-$logo   = get_theme_file_uri( 'assets/images/logo-ales-3d.svg' );
-$agente = ALES_SEGUROS_AGENTE;
-$grupos = array(
+$logo     = get_theme_file_uri( 'assets/images/logo-ales-3d.svg' );
+$imagem   = get_theme_file_uri( 'assets/images/3d/' );
+$agente   = ALES_SEGUROS_AGENTE;
+$whatsapp = ales_whatsapp_url( 'Olá! Gostaria de mais informações sobre seguros.' );
+$grupos   = array(
 	'particulares' => array(
 		'Para si',
 		array(
-			array( 'carro', 'Automóvel', 'A responsabilidade civil obrigatória e, se quiser, danos próprios, roubo, vidros e assistência em viagem.' ),
-			array( 'moto', 'Moto', 'Para motos e scooters: a cobertura obrigatória e proteções extra para o condutor e o veículo.' ),
-			array( 'classico', 'Clássicos', 'Para automóveis e motos de coleção, com proteção a terceiros ou ao próprio veículo e assistência.' ),
-			array( 'bicicleta', 'Bicicleta e Trotinete', 'Danos a terceiros, roubo e assistência, também para bicicletas e trotinetes elétricas.' ),
-			array( 'casa', 'Casa', 'Protege a habitação e o recheio de incêndio, água, furto e outros imprevistos, com a responsabilidade civil da família.' ),
-			array( 'condominio', 'Condomínio', 'Seguro do prédio e das partes comuns, com o incêndio obrigatório e a responsabilidade civil do edifício.' ),
-			array( 'saude', 'Saúde', 'Consultas, exames e internamento numa rede de prestadores privados, com planos à medida.' ),
-			array( 'vida', 'Vida', 'Apoio financeiro à família em caso de morte ou invalidez, muito usado no crédito à habitação.' ),
-			array( 'acidentes', 'Acidentes Pessoais', 'Indemnização e despesas de tratamento após um acidente, no dia a dia ou no desporto.' ),
-			array( 'trabalho', 'Acidentes de Trabalho', 'Obrigatório para trabalhadores independentes e para quem tem serviço doméstico.' ),
-			array( 'animais', 'Cães e Gatos', 'Planos para cuidar do seu animal, com despesas veterinárias e responsabilidade civil.' ),
-			array( 'viagem', 'Viagem', 'Despesas médicas, bagagem e assistência em férias ou em trabalho.' ),
-			array( 'barco', 'Embarcações de Recreio', 'Responsabilidade civil, danos na embarcação e assistência para quem navega por lazer.' ),
-			array( 'caca', 'Caça', 'A responsabilidade civil obrigatória do caçador, com opções para armas, cães e assistência.' ),
-			array( 'poupanca', 'Poupança e PPR', 'Soluções de poupança e reforma para preparar o futuro, com possíveis benefícios fiscais.' ),
+			array( 'carro', 'Automóvel', 'Responsabilidade civil obrigatória e, se quiser, danos próprios, roubo, vidros e assistência em viagem.' ),
+			array( 'moto', 'Moto', 'Cobertura obrigatória para motos e scooters, com proteções extra para o condutor e o veículo.' ),
+			array( 'classico', 'Clássicos', 'Para veículos de coleção: proteção a terceiros ou ao próprio veículo e assistência.' ),
+			array( 'bicicleta', 'Bicicleta e Trotinete', 'Danos a terceiros, roubo e assistência, também para as elétricas.' ),
+			array( 'casa', 'Casa', 'Habitação e recheio: incêndio, água, furto e responsabilidade civil da família.' ),
+			array( 'condominio', 'Condomínio', 'Prédio e partes comuns, com o seguro de incêndio obrigatório.' ),
+			array( 'saude', 'Saúde', 'Consultas, exames e internamento numa rede de prestadores privados.' ),
+			array( 'vida', 'Vida', 'Apoio à família em caso de morte ou invalidez.' ),
+			array( 'acidentes', 'Acidentes Pessoais', 'Indemnização e despesas de tratamento após um acidente.' ),
+			array( 'trabalho', 'Acidentes de Trabalho', 'Para trabalhadores independentes e serviço doméstico.' ),
+			array( 'animais', 'Cães e Gatos', 'Despesas veterinárias e responsabilidade civil.' ),
+			array( 'viagem', 'Viagem', 'Despesas médicas, bagagem e assistência fora de casa.' ),
+			array( 'barco', 'Embarcações de Recreio', 'Responsabilidade civil, danos na embarcação e assistência.' ),
+			array( 'caca', 'Caça', 'Responsabilidade civil obrigatória do caçador, com opções para armas e cães.' ),
+			array( 'poupanca', 'Poupança e PPR', 'Soluções de poupança e reforma.' ),
 		),
 	),
 	'empresas'     => array(
 		'Para empresas',
 		array(
-			array( 'trabalho', 'Acidentes de Trabalho', 'Obrigatório para quem tem colaboradores: tratamentos e indemnizações por acidentes no trabalho.' ),
-			array( 'empresa', 'Multirriscos', 'Protege instalações, mercadorias, máquinas e mobiliário, incluindo riscos cibernéticos.' ),
-			array( 'rc', 'Responsabilidade Civil', 'Danos causados a clientes ou a terceiros no exercício da atividade.' ),
-			array( 'frota', 'Automóvel e Frotas', 'As viaturas da empresa protegidas, com os condutores e os ocupantes.' ),
-			array( 'saude', 'Saúde', 'Um plano de saúde para a equipa: um benefício que os colaboradores valorizam.' ),
-			array( 'grupo', 'Vida', 'Proteção financeira para os colaboradores e as suas famílias.' ),
-			array( 'caixa', 'Transporte de Mercadorias', 'Os bens transportados por estrada protegidos contra perdas, danos ou roubo.' ),
-			array( 'engrenagem', 'Avaria de Máquinas', 'Avarias internas das máquinas, por erro de operação, picos de corrente ou defeito.' ),
-			array( 'portatil', 'Equipamento Eletrónico', 'Computadores e outros equipamentos contra incêndio, inundação, furto e avarias.' ),
-			array( 'pasta', 'Pacotes por Setor', 'Soluções já combinadas para atividades como cafés, restauração ou comércio.' ),
+			array( 'trabalho', 'Acidentes de Trabalho', 'Obrigatório para quem tem colaboradores.' ),
+			array( 'empresa', 'Multirriscos', 'Instalações, mercadorias, máquinas e mobiliário.' ),
+			array( 'rc', 'Responsabilidade Civil', 'Danos causados a terceiros no exercício da atividade.' ),
+			array( 'frota', 'Automóvel e Frotas', 'As viaturas da empresa, os condutores e os ocupantes.' ),
+			array( 'saude', 'Saúde', 'Plano de saúde para os colaboradores.' ),
+			array( 'grupo', 'Vida', 'Proteção para os colaboradores e as suas famílias.' ),
+			array( 'caixa', 'Transporte de Mercadorias', 'Perdas, danos ou roubo dos bens transportados.' ),
+			array( 'engrenagem', 'Avaria de Máquinas', 'Avarias internas, erros de operação e picos de corrente.' ),
+			array( 'portatil', 'Equipamento Eletrónico', 'Computadores e outros equipamentos: incêndio, água, furto e avarias.' ),
+			array( 'pasta', 'Pacotes por Setor', 'Soluções combinadas para atividades como restauração ou comércio.' ),
 		),
 	),
 );
@@ -55,25 +57,30 @@ $grupos = array(
 	<header class="al-seg__topo">
 		<a class="al-seg__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( $logo ); ?>" alt="ALES — página principal" width="815" height="678"></a>
 		<span class="al-seg__nome">Seguros</span>
+		<a class="al-btn" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener">WhatsApp</a>
 		<a class="al-btn al-btn--claro" href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular</a>
 	</header>
 	<main>
 		<section class="al-heroi">
 			<img class="al-marca" src="<?php echo esc_url( $logo ); ?>" alt="">
 			<div class="al-heroi__texto">
-				<p class="al-sobre">Generali Tranquilidade</p>
-				<h1>Seguros para o que mais importa</h1>
-				<p class="al-intro">Para si, para a sua família e para o seu negócio, com o acompanhamento de <?php echo esc_html( ALES_MEDIADOR ); ?>, agente de seguros.</p>
+				<h1>Seguros</h1>
+				<p class="al-intro">Para saber mais sobre qualquer um deles, fale comigo pelo WhatsApp ou faça a simulação.</p>
 				<p class="al-acoes">
 					<a class="al-btn al-btn--claro" href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular seguro</a>
-					<a class="al-btn" href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Falar com o agente</a>
+					<a class="al-btn" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
 				</p>
 			</div>
-			<div class="al-heroi__cena"><canvas data-al-seguros aria-hidden="true"></canvas></div>
+			<div class="al-heroi__cena al-orbita" aria-hidden="true">
+				<img class="al-orbita__centro" src="<?php echo esc_url( $imagem . 'escudo.webp' ); ?>" alt="" width="720" height="720">
+				<?php foreach ( array( 'carro', 'casa', 'saude', 'vida', 'animais', 'viagem', 'moto', 'poupanca' ) as $nome ) : ?>
+				<img class="al-orbita__item" src="<?php echo esc_url( $imagem . $nome . '.webp' ); ?>" alt="" width="400" height="400">
+				<?php endforeach; ?>
+			</div>
 		</section>
 
 		<section class="al-lista" aria-labelledby="al-lista-titulo">
-			<h2 id="al-lista-titulo">Todos os seguros</h2>
+			<h2 id="al-lista-titulo">Que seguro procura?</h2>
 			<div class="al-filtro" role="group" aria-label="Mostrar seguros">
 				<button type="button" data-al-filtro="particulares" aria-pressed="true">Para si</button>
 				<button type="button" data-al-filtro="empresas" aria-pressed="false">Para empresas</button>
@@ -84,31 +91,32 @@ $grupos = array(
 				<ul class="al-grelha">
 					<?php foreach ( $grupo[1] as $seguro ) : ?>
 					<li class="al-cartao">
-						<canvas class="al-cartao__icone" data-icone="<?php echo esc_attr( $seguro[0] ); ?>" aria-hidden="true"></canvas>
+						<img class="al-cartao__icone" src="<?php echo esc_url( $imagem . $seguro[0] . '.webp' ); ?>" alt="" width="400" height="400" loading="lazy" decoding="async">
 						<h4><?php echo esc_html( $seguro[1] ); ?></h4>
 						<p><?php echo esc_html( $seguro[2] ); ?></p>
-						<a href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular<span class="screen-reader-text">: <?php echo esc_html( $seguro[1] ); ?></span></a>
+						<div class="al-cartao__acoes">
+							<a href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular<span class="screen-reader-text">: <?php echo esc_html( $seguro[1] ); ?></span></a>
+							<a href="<?php echo esc_url( ales_whatsapp_url( 'Olá! Gostaria de mais informações sobre o seguro: ' . $seguro[1] . ' (' . $grupo[0] . ').' ) ); ?>" target="_blank" rel="noopener">WhatsApp<span class="screen-reader-text">: <?php echo esc_html( $seguro[1] ); ?></span></a>
+						</div>
 					</li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 			<?php endforeach; ?>
-			<p class="al-nota">Resumos informativos. Coberturas, exclusões e preços dependem do plano escolhido e das condições da apólice.</p>
+			<p class="al-nota">Informação resumida. Não dispensa a consulta da informação pré-contratual e contratual.</p>
 		</section>
 
 		<section class="al-cta">
-			<h2>Quer algo mais detalhado?</h2>
-			<p>Conte o que precisa e receba uma proposta explicada, sem compromisso.</p>
+			<h2>Quer mais informações?</h2>
 			<p class="al-acoes">
-				<a class="al-btn al-btn--claro" href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Entrar em contacto</a>
+				<a class="al-btn al-btn--claro" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
 				<a class="al-btn" href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular seguro</a>
 			</p>
 		</section>
 	</main>
 	<footer class="al-seg__rodape">
-		<p>Informação resumida e de natureza publicitária. Não dispensa a consulta da informação pré-contratual e contratual legalmente exigida.</p>
-		<p>Seguros da Generali Seguros, S.A. (Generali Tranquilidade). Mediador: <?php echo esc_html( ALES_MEDIADOR ); ?>, agente de seguros inscrito na ASF com o n.º
-			<?php echo '' !== ALES_ASF ? esc_html( ALES_ASF ) : '<mark class="al-falta">falta preencher</mark>'; ?>.</p>
+		<p><?php echo esc_html( ALES_MEDIADOR ); ?>, mediador de seguros · Registo ASF n.º
+			<?php echo '' !== ALES_ASF ? esc_html( ALES_ASF ) : '<mark class="al-falta">falta preencher</mark>'; ?></p>
 		<p>
 			<a href="https://www.asf.com.pt/" target="_blank" rel="noreferrer noopener">ASF</a> ·
 			<a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noreferrer noopener">Livro de Reclamações</a> ·

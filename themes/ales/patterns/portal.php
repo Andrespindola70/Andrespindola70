@@ -9,6 +9,7 @@
  */
 
 $logo   = get_theme_file_uri( 'assets/images/logo-ales-3d.svg' );
+$imagem = get_theme_file_uri( 'assets/images/3d/' );
 $portas = array(
 	array( 'impressora', home_url( '/al3sd/' ), 'AL3SD', 'Impressão 3D' ),
 	array( 'carro', home_url( '/transfer/' ), 'Transfers', 'Aeroportos, city tour e motorista' ),
@@ -32,7 +33,10 @@ $portas = array(
 		<nav class="al-portas" aria-label="Escolha o que procura">
 			<?php foreach ( $portas as $porta ) : ?>
 			<a class="al-porta" href="<?php echo esc_url( $porta[1] ); ?>">
-				<canvas class="al-porta__cena" data-icone="<?php echo esc_attr( $porta[0] ); ?>" data-cena="<?php echo esc_attr( $porta[0] ); ?>" aria-hidden="true"></canvas>
+				<picture class="al-porta__cena">
+					<source media="(prefers-reduced-motion: reduce)" srcset="<?php echo esc_url( $imagem . $porta[0] . '-botao.webp' ); ?>">
+					<img src="<?php echo esc_url( $imagem . $porta[0] . '-anim.webp' ); ?>" alt="" width="520" height="360" decoding="async">
+				</picture>
 				<span class="al-porta__nome"><?php echo esc_html( $porta[2] ); ?></span>
 				<span class="al-porta__sub"><?php echo esc_html( $porta[3] ); ?></span>
 			</a>
