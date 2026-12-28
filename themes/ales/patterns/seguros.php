@@ -11,7 +11,6 @@
  */
 
 $logo     = get_theme_file_uri( 'assets/images/logo-ales-3d.svg' );
-$imagem   = get_theme_file_uri( 'assets/images/3d/' );
 $agente   = ALES_SEGUROS_AGENTE;
 $whatsapp = ales_whatsapp_url( 'Olá! Gostaria de mais informações sobre seguros.' );
 // Categorias, seguros e resumos tirados do site oficial da seguradora (lido em 28/12/2026).
@@ -210,8 +209,10 @@ $grupos   = array(
 					<a class="al-btn" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
 				</p>
 			</div>
-			<div class="al-heroi__cena" aria-hidden="true" data-al-3d="seguros:escudo" data-al-orbita="carro,casa,saude,vida,animais,viagem,moto,poupanca">
-				<img src="<?php echo esc_url( $imagem . 'escudo.webp' ); ?>" alt="" width="720" height="720">
+			<div class="al-heroi__cena" aria-hidden="true" data-al-3d data-al-orbita>
+				<?php foreach ( array( 'escudo', 'carro', 'casa', 'saude', 'vida', 'animais', 'viagem', 'moto', 'poupanca' ) as $nome ) : ?>
+				<img src="<?php echo esc_url( ales_icone( $nome ) ); ?>" alt="" decoding="async">
+				<?php endforeach; ?>
 			</div>
 		</section>
 
@@ -230,9 +231,9 @@ $grupos   = array(
 						list( $categoria, $icones, $seguros ) = $cartao;
 						?>
 					<li class="al-cartao">
-						<div class="al-cartao__arte" aria-hidden="true" data-al-3d="seguros:<?php echo esc_attr( implode( ',', $icones ) ); ?>">
+						<div class="al-cartao__arte" aria-hidden="true" data-al-3d>
 							<?php foreach ( $icones as $n => $icone ) : ?>
-							<img class="<?php echo 0 === $n ? 'al-cartao__icone' : 'al-cartao__extra'; ?>" src="<?php echo esc_url( $imagem . $icone . '.webp' ); ?>" alt="" width="400" height="400" loading="lazy" decoding="async">
+							<img class="<?php echo 0 === $n ? 'al-cartao__icone' : 'al-cartao__extra'; ?>" src="<?php echo esc_url( ales_icone( $icone ) ); ?>" alt="" loading="lazy" decoding="async">
 							<?php endforeach; ?>
 						</div>
 						<h4><?php echo esc_html( $categoria ); ?></h4>

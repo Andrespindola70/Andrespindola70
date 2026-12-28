@@ -138,6 +138,26 @@ function ales_foto_carro() {
 }
 
 /**
+ * Imagem de um ícone em 3D: a fotografia que estiver em wp-content/uploads/ales-icones/ (as
+ * fotografias não se guardam no Git), senão, para o carro, a do Tesla que o site já tem e,
+ * para o resto, a imagem do tema.
+ */
+function ales_icone( $nome ) {
+	$up   = wp_get_upload_dir();
+	$foto = '/ales-icones/' . $nome . '.webp';
+	if ( file_exists( $up['basedir'] . $foto ) ) {
+		return $up['baseurl'] . $foto;
+	}
+	if ( 'carro' === $nome || 'carro-botao' === $nome ) {
+		if ( file_exists( trailingslashit( $up['basedir'] ) . ALES_FOTO_CARRO ) ) {
+			$carro = ales_foto_carro();
+			return $carro['url'];
+		}
+	}
+	return get_theme_file_uri( 'assets/images/3d/' . $nome . '.webp' );
+}
+
+/**
  * Descrição curta de cada página (Google e prévias do WhatsApp).
  *
  * @return string
@@ -179,9 +199,7 @@ add_action(
 			wp_enqueue_style( 'ales-portal', get_theme_file_uri( 'assets/css/portal.css' ), array( 'ales-style' ), $versao );
 			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
 			wp_enqueue_script( 'ales-portal', get_theme_file_uri( 'assets/js/portal.js' ), array( 'ales-three' ), $versao, $adiar );
-			$modelos = is_front_page() ? 'portas' : 'seguros';
-			wp_enqueue_script( 'ales-modelos', get_theme_file_uri( 'assets/models/' . $modelos . '.js' ), array(), $versao, $adiar );
-			wp_enqueue_script( 'ales-icones3d', get_theme_file_uri( 'assets/js/icones3d.js' ), array( 'ales-three', 'ales-modelos' ), $versao, $adiar );
+			wp_enqueue_script( 'ales-icones3d', get_theme_file_uri( 'assets/js/icones3d.js' ), array( 'ales-three' ), $versao, $adiar );
 		}
 		if ( is_page( 'transfer' ) ) {
 			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );

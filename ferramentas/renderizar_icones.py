@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""Os modelos 3D do site da ALES (Blender como módulo Python: pip install bpy pillow).
+"""Desenhos dos ícones do site da ALES (Blender como módulo Python: pip install bpy pillow).
 
-    python ferramentas/renderizar_icones.py themes/ales/assets/models --modelos
     python ferramentas/renderizar_icones.py themes/ales/assets/images/3d [nome ...] [--rapido]
 
-O primeiro grava os modelos que o navegador desenha em 3D (portas.js e seguros.js). O segundo
-desenha um .webp parado por peça, para onde não houver 3D. --rapido serve para conferir a forma.
+São as imagens usadas enquanto não houver fotografia (ver fotos_icones.py). --rapido serve para
+conferir a forma.
 """
-import array
-import base64
 import bisect
-import json
 import math
 import os
 import sys
@@ -1152,87 +1148,11 @@ def estatico(nome, saida, rapido):
 SEM_CHAO = {'viagem', 'vida', 'saude', 'engrenagem', 'escudo', 'caca', 'animais', 'escudo-botao'}
 
 
-# ---------------------------------------------------------------- modelos para o navegador
-def dados_material(mat):
-    b = mat.node_tree.nodes.get('Principled BSDF')
-
-    def v(nome):
-        return b.inputs[nome].default_value
-    return [round(c, 4) for c in (*v('Base Color')[:3], v('Roughness'), v('Metallic'), v('Coat Weight'),
-                                  *v('Emission Color')[:3], v('Emission Strength'))]
-
-
-def partes(materiais_, chaves):
-    """A cena atual em triângulos, por parte e material, com os eixos do three.js (y para cima)."""
-    deps = bpy.context.evaluated_depsgraph_get()
-    grupos, pivos = {}, {}
-    for o in bpy.context.scene.objects:
-        if o.type not in {'MESH', 'CURVE', 'FONT'}:
-            continue
-        parte, pivo = o.get('parte', ''), Vector(o.get('pivo', (0, 0, 0)))
-        pivos[parte] = pivo
-        ev = o.evaluated_get(deps)
-        me = ev.to_mesh()
-        mw = ev.matrix_world
-        mn = mw.to_3x3().inverted_safe().transposed()
-        normais = me.corner_normals
-        me.calc_loop_triangles()
-        for tri in me.loop_triangles:
-            dados = tuple(dados_material(me.materials[tri.material_index]))
-            if dados not in chaves:
-                chaves[dados] = len(materiais_)
-                materiais_.append(dados)
-            vistos, pos, nor, ind = grupos.setdefault((parte, chaves[dados]), ({}, array.array('h'), array.array('b'), array.array('H')))
-            cantos = [(mw @ me.vertices[me.loops[li].vertex_index].co - pivo, (mn @ normais[li].vector).normalized()) for li in tri.loops]
-            (a, na), (b, nb), (c, nc) = cantos
-            if (b - a).cross(c - a).dot(na + nb + nc) < 0:
-                cantos.reverse()
-            for p, q in cantos:
-                chave = (round(p.x * 4096), round(p.z * 4096), round(-p.y * 4096), round(q.x * 127), round(q.z * 127), round(-q.y * 127))
-                if chave not in vistos:
-                    vistos[chave] = len(vistos)
-                    pos.extend(chave[:3])
-                    nor.extend(chave[3:])
-                ind.append(vistos[chave])
-        ev.to_mesh_clear()
-    texto_ = lambda a: base64.b64encode(a.tobytes()).decode()
-    saida = {}
-    for (parte, m), (_, pos, nor, ind) in grupos.items():
-        p = pivos[parte]
-        saida.setdefault(parte, {'n': parte, 'o': [round(p.x, 4), round(p.z, 4), round(-p.y, 4)], 'g': []})['g'].append([m, texto_(pos), texto_(nor), texto_(ind)])
-    return list(saida.values())
-
-
-def exportar(destino):
-    global DETALHE
-    DETALHE = 0.34
-    pacotes = {
-        'portas': {'impressora': (lambda: botao_impressora(36), (-26, 16), True), 'carro': (botao_transfer, (-36, 16), True),
-                   'escudo': (lambda: botao_seguros(True), (-12, 12), False)},
-        'seguros': {nome: (fn, VISTAS.get(nome, (-28, 16)), nome not in SEM_CHAO) for nome, fn in ESTATICOS.items()},
-    }
-    os.makedirs(destino, exist_ok=True)
-    for ficheiro, modelos in pacotes.items():
-        lista, chaves, saida = [], {}, {}
-        for nome, (fn, vista, chao) in modelos.items():
-            preparar()
-            fn()
-            bpy.context.view_layer.update()
-            saida[nome] = {'v': vista, 'c': int(chao), 'p': partes(lista, chaves)}
-            print('modelo', nome, sum(len(g[3]) for p in saida[nome]['p'] for g in p['g']) * 3 // 4 // 6, 'triângulos', flush=True)
-        with open(os.path.join(destino, ficheiro + '.js'), 'w', encoding='utf-8') as f:
-            f.write('/* Modelos 3D gerados por ferramentas/renderizar_icones.py --modelos. Não editar à mão. */\n')
-            f.write('(window.ALES3D = window.ALES3D || []).push(%s);\n' % json.dumps({'n': ficheiro, 'm': lista, 'o': saida}, separators=(',', ':')))
-
-
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         sys.exit(__doc__)
     saida, nomes = args[0], args[1:]
-    if '--modelos' in sys.argv:
-        exportar(saida)
-        sys.exit()
     os.makedirs(saida, exist_ok=True)
     for nome in nomes or [*ESTATICOS, *BOTOES]:
         estatico(nome, saida, '--rapido' in sys.argv)

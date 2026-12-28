@@ -8,7 +8,7 @@ Atualizado em 28/12/2026. Para retomar o trabalho, entregue este texto a uma nov
 - **Versão 1.2.0 da ALES (pronta, não publicada):** `/` vira página principal (logo 3D, botões AL3SD / Transfers / Seguros e webmail), transfers em `/transfer/`, seguros em `/seguros/`. O dono pediu: nada a divulgar a seguradora, só os seguros que estão no site dela com resumo curto, e contacto por WhatsApp ou pela simulação. Modelo enviado ao dono; publicar só depois de aprovar.
 
 ## Onde está cada coisa
-- Código: GitHub `Andrespindola70/Andrespindola70` (**público**), ramo `claude/server-access-site-improvements-cbq7p7`: `themes/`, `dist/` (o que se publica), `ferramentas/` (os modelos 3D dos ícones e as imagens de reserva saem de `renderizar_icones.py`, com o Blender; o navegador desenha-os com `assets/js/icones3d.js`). Detalhes em `themes/README.md`.
+- Código: GitHub `Andrespindola70/Andrespindola70` (**público**), ramo `claude/server-access-site-improvements-cbq7p7`: `themes/`, `dist/` (o que se publica), `ferramentas/` (`fotos_icones.py` recorta as fotografias dos ícones, que ficam fora do Git e vão para `uploads/ales-icones/`; o navegador dá-lhes relevo com `assets/js/icones3d.js`). Detalhes em `themes/README.md`.
 - Alojamento: Homehost (cPanel, LiteSpeed), WordPress. AL3SD em `public_html/al3sd`, mesma base de dados com prefixo `al3sd_`.
 - No Mac, em `~/.espindola-site/`: `acesso.json` (senha do FTP: nunca mostrar nem copiar), `publicar_ales.py` (`verificar | enviar | ver | voltar`), `atualizar_al3sd.py` (`tema <sha256> | verificar`), `backup_sites.py`, `backup-servidor.php`, `ales-plugins.php`.
 
@@ -40,7 +40,7 @@ Desativados (não apagados) em 27/12/2026: Elementor, ElementsKit Lite, MetForm,
 ## Regras
 - Responder curto, em português do Brasil e linguagem simples (o dono não é programador).
 - Publicar ou mudar o site no ar só com aprovação. Nunca automatizar o login do wp-admin. Nunca pedir senhas no chat.
-- GitHub é público: nada de senhas, cópias dos sites, bases de dados, fotos nem ficheiros 3D de produtos ou de outras pessoas (os modelos dos ícones em `themes/ales/assets/models` são gerados pelo script e podem estar).
+- GitHub é público: nada de senhas, cópias dos sites, bases de dados, fotos nem ficheiros 3D.
 - Não alterar a pasta da app AL3SD: ela tem o próprio `CLAUDE.md` e o próprio prompt.
 
 ## Pendente

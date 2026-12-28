@@ -112,7 +112,7 @@ async function seguros(browser, url, semWebgl) {
 	// sem publicidade à seguradora no que se lê.
 	const lido = await p.evaluate(() => [document.title, document.body.textContent, ...[...document.querySelectorAll('meta, img')].map((e) => e.content || e.alt)].join(' '));
 	assert.doesNotMatch(lido, /tranquilidade|generali/i);
-	assert.strictEqual(await imagens(p), 29, 'imagens paradas');
+	assert.strictEqual(await imagens(p), 37, 'imagens');
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }

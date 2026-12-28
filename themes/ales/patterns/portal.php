@@ -9,11 +9,11 @@
  */
 
 $logo   = get_theme_file_uri( 'assets/images/logo-ales-3d.svg' );
-$imagem = get_theme_file_uri( 'assets/images/3d/' );
+// imagem principal e, nos seguros, as que giram à volta do escudo.
 $portas = array(
-	array( 'impressora', home_url( '/al3sd/' ), 'AL3SD', 'Impressão 3D' ),
-	array( 'carro', home_url( '/transfer/' ), 'Transfers', 'Aeroportos, city tour e motorista' ),
-	array( 'escudo', home_url( '/seguros/' ), 'Seguros', 'Para si e para o seu negócio' ),
+	array( array( 'impressora-botao' ), home_url( '/al3sd/' ), 'AL3SD', 'Impressão 3D' ),
+	array( array( 'carro-botao' ), home_url( '/transfer/' ), 'Transfers', 'Aeroportos, city tour e motorista' ),
+	array( array( 'escudo', 'carro', 'casa', 'vida' ), home_url( '/seguros/' ), 'Seguros', 'Para si e para o seu negócio' ),
 );
 ?>
 <!-- wp:html -->
@@ -33,8 +33,10 @@ $portas = array(
 		<nav class="al-portas" aria-label="Escolha o que procura">
 			<?php foreach ( $portas as $porta ) : ?>
 			<a class="al-porta" href="<?php echo esc_url( $porta[1] ); ?>">
-				<span class="al-porta__cena" data-al-3d="portas:<?php echo esc_attr( $porta[0] ); ?>">
-					<img src="<?php echo esc_url( $imagem . $porta[0] . '-botao.webp' ); ?>" alt="" width="520" height="360" decoding="async">
+				<span class="al-porta__cena" data-al-3d<?php echo count( $porta[0] ) > 1 ? ' data-al-orbita' : ''; ?>>
+					<?php foreach ( $porta[0] as $nome ) : ?>
+					<img src="<?php echo esc_url( ales_icone( $nome ) ); ?>" alt="" decoding="async">
+					<?php endforeach; ?>
 				</span>
 				<span class="al-porta__nome"><?php echo esc_html( $porta[2] ); ?></span>
 				<span class="al-porta__sub"><?php echo esc_html( $porta[3] ); ?></span>
