@@ -1,4 +1,4 @@
-// Testa as páginas iniciais com 3D, num telemóvel, com e sem WebGL. Serve antes e depois de publicar:
+// Testa as páginas com 3D, num telemóvel, com e sem WebGL. Serve antes e depois de publicar:
 //   NODE_PATH=$(npm root -g) node ferramentas/testar-3d.js https://espindola.biz/ https://espindola.biz/al3sd/
 const assert = require('assert');
 const { chromium } = require('playwright');
@@ -33,6 +33,42 @@ async function ales(browser, url, semWebgl) {
 	await p.close();
 }
 
+// Os desenhos 3D: cada contorno tem de ter números válidos e pelo menos três pontos.
+function icones() {
+	global.window = {};
+	require('../themes/ales/assets/js/icones.js');
+	const { ICONES, contornos } = global.window.AlesIcones;
+	for (const [nome, pecas] of Object.entries(ICONES)) {
+		for (const peca of pecas) {
+			const cs = contornos(peca);
+			assert(cs.length && cs.every((c) => c.length >= 3 && c.every((ponto) => ponto.every((v) => Number.isFinite(v) && v >= -1 && v <= 25))), 'ícone inválido: ' + nome);
+		}
+	}
+	delete global.window;
+}
+
+async function portal(browser, url, semWebgl) {
+	const { p, erros } = await abrir(browser, url, semWebgl);
+	const portas = await p.locator('.al-porta').evaluateAll((l) => l.map((a) => new URL(a.href).pathname.split('/').filter(Boolean).pop()));
+	assert.deepStrictEqual(portas, ['al3sd', 'transfer', 'seguros']);
+	assert.match(await p.locator('.al-webmail').getAttribute('href'), /\/webmail\/$/);
+	assert.strictEqual(await p.locator('.al-logo.al-com-3d').count(), semWebgl ? 0 : 1, 'logo 3D');
+	assert.deepStrictEqual(erros, []);
+	await p.close();
+}
+
+async function seguros(browser, url, semWebgl) {
+	const { p, erros } = await abrir(browser, url, semWebgl);
+	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 15, 'seguros para si');
+	await p.getByRole('button', { name: 'Para empresas' }).click();
+	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 10, 'seguros para empresas');
+	const destinos = await p.locator('.al-cartao a, .al-acoes a, .al-seg__topo .al-btn').evaluateAll((l) => [...new Set(l.map((a) => a.href))]);
+	assert.deepStrictEqual(destinos, ['https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola']);
+	assert.strictEqual(await p.locator('.al-svg').count(), semWebgl ? 26 : 0, 'ícones 3D');
+	assert.deepStrictEqual(erros, []);
+	await p.close();
+}
+
 async function al3sd(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
 	await p.locator('#al3sd-texto').fill('Joana');
@@ -49,10 +85,13 @@ async function al3sd(browser, url, semWebgl) {
 (async () => {
 	const [urlAles, urlAl3sd] = process.argv.slice(2);
 	assert(urlAles && urlAl3sd, 'uso: node ferramentas/testar-3d.js <url-ales> <url-al3sd>');
+	icones();
 	const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 	try {
 		for (const semWebgl of [false, true]) {
-			await ales(browser, urlAles, semWebgl);
+			await portal(browser, urlAles, semWebgl);
+			await ales(browser, new URL('transfer/', urlAles).href, semWebgl);
+			await seguros(browser, new URL('seguros/', urlAles).href, semWebgl);
 			await al3sd(browser, urlAl3sd, semWebgl);
 			console.log('OK', semWebgl ? 'sem WebGL' : 'com 3D');
 		}

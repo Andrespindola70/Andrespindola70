@@ -1,11 +1,11 @@
 # PROMPT — sites espindola.biz (ALES e AL3SD)
 
-Atualizado em 27/12/2026. Para retomar o trabalho, entregue este texto a uma nova conversa do Claude Code.
+Atualizado em 28/12/2026. Para retomar o trabalho, entregue este texto a uma nova conversa do Claude Code.
 
 ## O que existe
 - **ALES** — https://espindola.biz/ — transfers, city tour e motorista particular. Tom de texto brasileiro ("conosco", "Planejar"). Tema `ales` 1.1.0. E-mail do site: contato@espindola.biz.
 - **AL3SD** — https://espindola.biz/al3sd/ — impressão 3D. Texto em português de Portugal. Tema `al3sd` 1.2.0. E-mail do site: geral@espindola.biz.
-- **Seguros** (/seguros) — por fazer; falta o conteúdo.
+- **Versão 1.2.0 da ALES (pronta, não publicada):** `/` vira página principal (logo 3D, botões AL3SD / Transfers / Seguros e webmail), transfers em `/transfer/`, seguros em `/seguros/`. Modelo enviado ao dono; publicar só depois de aprovar.
 
 ## Onde está cada coisa
 - Código: GitHub `Andrespindola70/Andrespindola70` (**público**), ramo `claude/server-access-site-improvements-cbq7p7`: `themes/`, `dist/` (o que se publica), `ferramentas/`. Detalhes em `themes/README.md`.
@@ -17,7 +17,7 @@ Atualizado em 27/12/2026. Para retomar o trabalho, entregue este texto a uma nov
 2. Mostrar ao dono e esperar a aprovação.
 3. Nos programas do Mac, apontar `ZIP_URL` para o commit novo (na ALES, também `ZIP_SHA256`).
 4. Mac no compartilhamento do celular (a Homehost bloqueou a rede de casa) e enviar. Se o modo automático bloquear, o dono muda o modo para "Accept edits" e aprova.
-5. Conferir: `node ferramentas/testar-3d.js https://espindola.biz/ https://espindola.biz/al3sd/`
+5. Conferir: `node ferramentas/testar-3d.js https://espindola.biz/ https://espindola.biz/al3sd/` (já testa as páginas da 1.2.0).
 
 No ar desde 27/12/2026: commit `3a7b5f2`. SHA-256: ALES `06ce093b95ff1adace3ee3b9ee3c011ee07161b344fb6ad07778d1337f8a1a21`, AL3SD `de9e2af2995ad636621999ff19af1def08c21ac59df70d65dcbce8a1aca8be9d`.
 Versão anterior (para voltar atrás): ALES commit `12eadb5`, AL3SD commit `b871d63`.
@@ -45,5 +45,6 @@ Desativados (não apagados) em 27/12/2026: Elementor, ElementsKit Lite, MetForm,
 
 ## Pendente
 - Ficheiros 3D próprios (porta-chaves e outros) para a impressora mostrar peças verdadeiras.
-- Conteúdo do /seguros.
+- Seguros: n.º da ASF (`ALES_ASF`), confirmar a lista (o site oficial não abre daqui; veio de pesquisa) e a autorização da Tranquilidade para a publicidade.
+- Decidir se o logo novo também vai para o cabeçalho do site dos transfers.
 - A confirmar: NIF no rodapé, página /crm vazia, Facebook da ALES, foto interior do Tesla, foto das moedas amarelas.

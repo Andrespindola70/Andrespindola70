@@ -42,6 +42,21 @@ if ( ! defined( 'ALES_FOTO_CARRO' ) ) {
 	define( 'ALES_FOTO_CARRO', '2024/07/20190824_173625000_iOS.png' );
 }
 
+/** Página do agente de seguros (simular e pedir contacto). */
+if ( ! defined( 'ALES_SEGUROS_AGENTE' ) ) {
+	define( 'ALES_SEGUROS_AGENTE', 'https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola' );
+}
+
+/** Nome do mediador de seguros, como está registado. */
+if ( ! defined( 'ALES_MEDIADOR' ) ) {
+	define( 'ALES_MEDIADOR', 'André Espíndola' );
+}
+
+/** Número do mediador na ASF (obrigatório antes de publicar a página de seguros). */
+if ( ! defined( 'ALES_ASF' ) ) {
+	define( 'ALES_ASF', '' );
+}
+
 /**
  * Link do WhatsApp com mensagem pronta.
  *
@@ -134,7 +149,11 @@ function ales_meta_description() {
 		'contatos'  => 'Fale com a ALES Personal Service pelo WhatsApp, telefone ou e-mail e peça o orçamento do seu transfer, city tour ou motorista particular.',
 	);
 	$texto = 'Transfers nos aeroportos, city tours e motorista particular em Portugal, com conforto, segurança e atendimento personalizado. Reserve pelo WhatsApp.';
-	if ( is_page() ) {
+	if ( is_front_page() ) {
+		$texto = 'ALES: transfers em Portugal, impressão 3D (AL3SD) e seguros para particulares e empresas.';
+	} elseif ( is_page( 'seguros' ) ) {
+		$texto = 'Seguros Generali Tranquilidade para particulares e empresas, com o acompanhamento de um agente. Simule ou peça contacto.';
+	} elseif ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		if ( isset( $textos[ $slug ] ) ) {
 			$texto = $textos[ $slug ];
@@ -155,8 +174,15 @@ add_action(
 	function () {
 		$versao = wp_get_theme()->get( 'Version' );
 		wp_enqueue_style( 'ales-style', get_stylesheet_uri(), array(), $versao );
-		if ( is_front_page() ) {
-			$adiar = array( 'in_footer' => true, 'strategy' => 'defer' );
+		$adiar = array( 'in_footer' => true, 'strategy' => 'defer' );
+		if ( is_front_page() || is_page( 'seguros' ) ) {
+			$pagina = is_front_page() ? 'portal' : 'seguros';
+			wp_enqueue_style( 'ales-portal', get_theme_file_uri( 'assets/css/portal.css' ), array( 'ales-style' ), $versao );
+			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
+			wp_enqueue_script( 'ales-icones', get_theme_file_uri( 'assets/js/icones.js' ), array( 'ales-three' ), $versao, $adiar );
+			wp_enqueue_script( 'ales-' . $pagina, get_theme_file_uri( 'assets/js/' . $pagina . '.js' ), array( 'ales-icones' ), $versao, $adiar );
+		}
+		if ( is_page( 'transfer' ) ) {
 			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
 			wp_enqueue_script( 'ales-cenas3d', get_theme_file_uri( 'assets/js/cenas3d.js' ), array( 'ales-three' ), $versao, $adiar );
 			wp_enqueue_script( 'ales-trajetos', get_theme_file_uri( 'assets/js/trajetos.js' ), array( 'ales-cenas3d' ), $versao, $adiar );
@@ -213,7 +239,7 @@ add_action(
 			return;
 		}
 		$description = ales_meta_description();
-		$title       = is_front_page() ? 'ALES Personal Service — Facilitando sua vida' : wp_get_document_title();
+		$title       = is_front_page() ? 'ALES — Transfers, impressão 3D e seguros' : wp_get_document_title();
 		$url         = is_singular() ? get_permalink() : home_url( '/' );
 		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $description ) );
 		printf( '<meta property="og:type" content="website">' . "\n" );
@@ -231,13 +257,50 @@ add_action(
 );
 
 /**
- * Botão flutuante do WhatsApp em todas as páginas.
+ * Cria as páginas /transfer e /seguros quando o tema é atualizado (sem entrar no wp-admin).
+ */
+add_action(
+	'init',
+	function () {
+		if ( '1' === get_option( 'ales_paginas_novas' ) ) {
+			return;
+		}
+		foreach ( array( 'transfer' => 'Transfers', 'seguros' => 'Seguros' ) as $slug => $titulo ) {
+			if ( ! get_page_by_path( $slug ) ) {
+				wp_insert_post(
+					array(
+						'post_type'   => 'page',
+						'post_status' => 'publish',
+						'post_name'   => $slug,
+						'post_title'  => $titulo,
+					)
+				);
+			}
+		}
+		update_option( 'ales_paginas_novas', '1' );
+	},
+	20
+);
+
+/** Fundo escuro na página principal e na de seguros. */
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( is_front_page() || is_page( 'seguros' ) ) {
+			$classes[] = 'al-escuro';
+		}
+		return $classes;
+	}
+);
+
+/**
+ * Botão flutuante do WhatsApp dos transfers (fica de fora da página principal e da de seguros).
  * Para remover: add_filter( 'ales_show_whatsapp_button', '__return_false' );
  */
 add_action(
 	'wp_footer',
 	function () {
-		if ( ! apply_filters( 'ales_show_whatsapp_button', true ) ) {
+		if ( ! apply_filters( 'ales_show_whatsapp_button', ! is_front_page() && ! is_page( 'seguros' ) ) ) {
 			return;
 		}
 		printf(

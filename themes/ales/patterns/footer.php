@@ -39,7 +39,7 @@
 			<!-- wp:list {"className":"ales-footer__list"} -->
 			<ul class="wp-block-list ales-footer__list">
 				<!-- wp:list-item -->
-				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Início</a></li>
+				<li><a href="<?php echo esc_url( home_url( '/transfer/' ) ); ?>">Início</a></li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li><a href="<?php echo esc_url( home_url( '/servicos/' ) ); ?>">Serviços</a></li>

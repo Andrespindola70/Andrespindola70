@@ -5,6 +5,14 @@
 Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e branco, nas cores do logo, com o Tesla branco em destaque.
 **No ar em https://espindola.biz/ (publicado em 25/12/2026, depois de aprovado).**
 
+### Versão 1.2.0 (pronta, à espera de aprovação para publicar)
+
+- `/` passa a ser a página principal: logo ALES em 3D a montar-se, marca de água, três botões em 3D (AL3SD, Transfers, Seguros) e botão do webmail (`patterns/portal.php`).
+- O site dos transfers passa para `/transfer/`, sem mudanças no conteúdo.
+- `/seguros/` é nova: resumos escritos por nós, botões de simulação e contacto para a página do agente, sem o logótipo da seguradora (`patterns/seguros.php`).
+- O tema cria as páginas `/transfer` e `/seguros` sozinho; não é preciso entrar no wp-admin.
+- Antes de publicar: preencher o n.º da ASF (`ALES_ASF` no `functions.php`) e confirmar a lista de seguros.
+
 - Páginas: Início, Serviços, Sobre nós, Contato e Reservas (`templates/page-reservas.html`: Tesla branco e o mesmo formulário do Contato). Termos de Uso e Política de Privacidade mantêm o texto atual.
 - 3D na página inicial: o Tesla em profundidade e o escolhedor de trajetos com mapa (destinos em `patterns/trajetos.php`). Sem 3D no navegador, o resto funciona igual.
 - Contato: formulário de orçamento que abre o WhatsApp (ou o e-mail) com a mensagem já montada. Nada fica guardado no site.
