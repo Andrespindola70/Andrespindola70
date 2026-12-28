@@ -45,9 +45,9 @@ $portas = array(
 		</nav>
 	</main>
 	<footer class="al-portal__rodape">
+		<p class="al-livro"><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noreferrer noopener">Livro de Reclamações</a></p>
 		© <?php echo esc_html( wp_date( 'Y' ) ); ?> ALES ·
-		<a href="<?php echo esc_url( home_url( '/politica-de-privacidade/' ) ); ?>">Privacidade</a> ·
-		<a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noreferrer noopener">Livro de Reclamações</a>
+		<a href="<?php echo esc_url( home_url( '/politica-de-privacidade/' ) ); ?>">Privacidade</a>
 	</footer>
 </div>
 <!-- /wp:html -->

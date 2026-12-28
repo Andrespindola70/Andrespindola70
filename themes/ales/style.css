@@ -6,7 +6,7 @@ Description: Tema do site da ALES — página principal (transfers, AL3SD e segu
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Version: 1.2.0
+Version: 1.2.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ales
@@ -1208,7 +1208,8 @@ img {
 
 /* ===== Rodapé ===== */
 .ales-footer {
-	padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+	/* o espaço de baixo livra o botão flutuante do WhatsApp: senão tapa o Livro de Reclamações */
+	padding-block: clamp(3.5rem, 7vw, 5.5rem) 6rem;
 	box-shadow: inset 0 1px 0 var(--ales-line-dark);
 }
 

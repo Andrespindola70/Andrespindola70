@@ -24,6 +24,23 @@ async function abrir(browser, url, semWebgl) {
 
 const pedido = async (p, seletor) => decodeURIComponent(await p.locator(seletor).getAttribute('href'));
 
+// O Livro de Reclamações tem de se ver no fim da página, sem nada por cima (a lei pede-o visível).
+async function reclamacoes(p) {
+	for (const width of [360, 1024, 390]) { // acaba na largura do teste
+		await p.setViewportSize({ width, height: 844 });
+		for (let i = 0; i < 2; i++) {
+			await p.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+			await p.waitForTimeout(400);
+		}
+		const livre = await p.locator('a[href*="livroreclamacoes.pt"]').first().evaluate((a) => {
+			const botao = document.querySelector('.ales-wa-float'), f = botao && botao.getBoundingClientRect();
+			return [...a.getClientRects()].every((r) => a.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+				&& !(f && Math.hypot(Math.max(f.left - r.right, r.left - f.right, 0), Math.max(f.top - r.bottom, r.top - f.bottom, 0)) < 8));
+		});
+		assert(livre, p.url() + ' (' + width + ' px): Livro de Reclamações tapado ou fora da vista');
+	}
+}
+
 async function ales(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
 	await p.getByRole('button', { name: 'Porto', exact: true }).click();
@@ -31,6 +48,7 @@ async function ales(browser, url, semWebgl) {
 	await p.getByRole('button', { name: 'Douro (Pinhão)' }).click();
 	assert.match(await pedido(p, '.ales-rotas__pedir'), /Aeroporto do Porto → Douro \(Pinhão\)\./);
 	assert.strictEqual(await p.locator('.ales-mapa').isVisible(), !semWebgl, 'mapa');
+	await reclamacoes(p);
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }
@@ -66,6 +84,7 @@ async function portal(browser, url, semWebgl) {
 	assert.match(await p.locator('.al-webmail').getAttribute('href'), /\/webmail\/$/);
 	assert.strictEqual(await p.locator('.al-logo.al-com-3d').count(), semWebgl ? 0 : 1, 'logo 3D');
 	await imagens(p);
+	await reclamacoes(p);
 	const carro = p.locator('.al-porta__cena').nth(1);
 	if (semWebgl) {
 		assert.strictEqual(await p.locator('.al-3d__tela').count(), 0);
@@ -115,12 +134,14 @@ async function seguros(browser, url, semWebgl) {
 	const lido = await p.evaluate(() => [document.title, document.body.textContent, ...[...document.querySelectorAll('meta, img')].map((e) => e.content || e.alt)].join(' '));
 	assert.doesNotMatch(lido, /tranquilidade|generali/i);
 	assert.strictEqual(await imagens(p), 37, 'imagens');
+	await reclamacoes(p);
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }
 
 async function al3sd(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
+	await p.waitForLoadState('networkidle'); // as imagens tardias empurram os botões
 	await p.locator('#al3sd-texto').fill('Joana');
 	await p.getByRole('button', { name: 'Gota' }).click();
 	await p.locator('[data-cor="branco"]').click();
