@@ -200,11 +200,13 @@ body.al-escuro { background: #0a0a0b; color: #f4f4f2; }
 .al-heroi__cena { height: min(540px, 62svh); min-height: 320px; }
 
 /* Ícones à volta do escudo. */
-.al-orbita { position: relative; }
-.al-orbita img { position: absolute; left: 50%; top: 50%; height: auto; transform: translate(-50%, -50%); }
-.al-orbita__centro { z-index: 2; width: min(66%, 420px); }
-.al-orbita__item { width: min(25%, 150px); opacity: 0; }
-.al-orbita--pronta .al-orbita__item { opacity: 1; }
+/* Áreas em 3D (icones3d.js): sem 3D fica a imagem parada. */
+[data-al-3d] { position: relative; }
+.al-3d__tela { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: pan-y; }
+.al-3d__tela:active { cursor: grabbing; }
+.al-3d--pronto .al-3d__tela { opacity: 1; }
+.al-3d--pronto img { visibility: hidden; }
+.al-heroi__cena img { display: block; width: min(70%, 420px); height: 100%; margin: 0 auto; object-fit: contain; }
 
 .al-lista { padding: clamp(44px, 7vw, 84px) clamp(16px, 4vw, 40px); background: #f4f4f5; color: #0a0a0b; }
 .al-lista > h2 { margin: 0 0 24px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); text-align: center; }
@@ -264,9 +266,8 @@ body.al-escuro { background: #0a0a0b; color: #f4f4f2; }
 	transition: transform 0.18s ease-out;
 }
 
-.al-cartao__icone { display: block; width: 168px; max-width: 100%; height: 168px; margin: -2px auto 0; object-fit: contain; transition: transform 0.3s ease-out; }
-.al-cartao:hover .al-cartao__icone { transform: translateZ(40px) translateY(-6px) scale(1.08); }
-.al-cartao__arte { position: relative; }
+.al-cartao__icone { display: block; width: 168px; max-width: 100%; height: 168px; margin: -2px auto 0; object-fit: contain; }
+.al-cartao__arte { height: 166px; }
 .al-cartao__extra { position: absolute; bottom: 0; width: 100px; height: 100px; object-fit: contain; }
 .al-cartao__extra:nth-child(2) { left: 0; }
 .al-cartao__extra:nth-child(3) { right: 0; }
@@ -320,5 +321,5 @@ body.al-escuro { background: #0a0a0b; color: #f4f4f2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.al-btn, .al-porta, .al-cartao, .al-cartao__icone { transition: none; }
+	.al-btn, .al-porta, .al-cartao { transition: none; }
 }

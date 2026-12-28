@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Desenha os ícones 3D do site da ALES (Blender como módulo Python: pip install bpy pillow).
+"""Os modelos 3D do site da ALES (Blender como módulo Python: pip install bpy pillow).
 
-    python ferramentas/renderizar_icones.py PASTA_SAIDA [nome ...] [--rapido]
+    python ferramentas/renderizar_icones.py themes/ales/assets/models --modelos
+    python ferramentas/renderizar_icones.py themes/ales/assets/images/3d [nome ...] [--rapido]
 
-Sai um .webp com transparência por ícone. Os três botões da página principal saem também
-animados (-anim.webp). Sem nomes, desenha todos. --rapido serve para conferir a forma.
+O primeiro grava os modelos que o navegador desenha em 3D (portas.js e seguros.js). O segundo
+desenha um .webp parado por peça, para onde não houver 3D. --rapido serve para conferir a forma.
 """
+import array
+import base64
+import bisect
+import json
 import math
 import os
 import sys
@@ -17,6 +22,16 @@ from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw, ImageFilter
 
 PI = math.pi
+DETALHE = 1.0  # baixa para os modelos que o navegador desenha
+
+
+def n_(k, minimo=3):
+    return max(minimo, round(k * DETALHE))
+
+
+def miudo(raio, ref=0.25):
+    """Nos modelos para o navegador, as peças pequenas levam menos triângulos."""
+    return 1.0 if DETALHE >= 1 else min(1.0, max(0.3, (raio / ref) ** 0.5))
 
 
 # ---------------------------------------------------------------- materiais
@@ -41,12 +56,13 @@ def materiais():
     M.branco = material((0.80, 0.80, 0.79), 0.24, 0.0, 0.6)
     M.prata = material((0.66, 0.68, 0.72), 0.2, 1.0)
     M.grafite = material((0.022, 0.023, 0.028), 0.22, 0.25, 0.7)
-    M.vidro = material((0.012, 0.02, 0.034), 0.03, 0.55, 1.0)
+    M.vidro = material((0.012, 0.02, 0.034), 0.12, 0.4, 0.7)
     M.borracha = material((0.009, 0.009, 0.01), 0.5)
     M.azul = material((0.03, 0.11, 0.95), 0.26, 0.0, 0.5)
     M.vermelho = material((0.5, 0.006, 0.006), 0.18, 0.0, 0.8, luz=(1, 0.02, 0.02), forca=0.35)
     M.farol = material((1, 0.95, 0.82), 0.2, 0.0, 0.0, luz=(1, 0.93, 0.75), forca=3.5)
     M.janela = material((0.9, 0.7, 0.4), 0.2, 0.0, 0.5, luz=(1, 0.72, 0.38), forca=0.9)
+    M.lente = material((0.82, 0.86, 0.92), 0.06, 0.4, 1.0, luz=(0.85, 0.9, 1.0), forca=0.55)
     M.ecra = material((0.004, 0.012, 0.05), 0.04, 0.0, 1.0, luz=(0.12, 0.3, 1.0), forca=0.4)
 
 
@@ -64,6 +80,7 @@ def suavizar(o):
 
 
 def bisel(o, raio, seg=5, angulo=None):
+    seg = n_(seg, 2)
     mod = o.modifiers.new('bisel', 'BEVEL')
     mod.width = raio
     mod.segments = seg
@@ -115,7 +132,8 @@ def chato(contornos, meia, raio, mat, pos=(0, 0, 0), rot=(0, 0, 0), res=6):
     """Forma desenhada em (x, z) com bordas bem redondas. O 1.º contorno é o de fora, os outros são furos."""
     cu = bpy.data.curves.new('forma', 'CURVE')
     cu.dimensions, cu.fill_mode = '2D', 'BOTH'
-    cu.extrude, cu.bevel_depth, cu.bevel_resolution, cu.offset = meia, raio, res, -raio
+    cu.extrude, cu.bevel_depth, cu.bevel_resolution, cu.offset = meia, raio, n_(res, 1), -raio
+    cu.resolution_u = n_(12, 4)
     for pontos in contornos:
         s = cu.splines.new('POLY')
         s.points.add(len(pontos) - 1)
@@ -128,7 +146,7 @@ def chato(contornos, meia, raio, mat, pos=(0, 0, 0), rot=(0, 0, 0), res=6):
 
 
 def bola(raio, pos, mat, escala=(1, 1, 1), rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=raio, location=pos, rotation=rot)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=n_(64 * miudo(raio * max(escala), 0.3), 8), ring_count=n_(32 * miudo(raio * max(escala), 0.3), 6), radius=raio, location=pos, rotation=rot)
     o = bpy.context.object
     o.scale = escala
     o.data.materials.append(mat)
@@ -139,9 +157,9 @@ def bola(raio, pos, mat, escala=(1, 1, 1), rot=(0, 0, 0)):
 def cilindro(raio, alt, pos, mat, eixo='Z', borda=0.02, raio2=None):
     rot = {'X': (0, PI / 2, 0), 'Y': (PI / 2, 0, 0), 'Z': (0, 0, 0)}[eixo]
     if raio2 is None:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=raio, depth=alt, location=pos, rotation=rot)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=n_(64 * miudo(raio), 10), radius=raio, depth=alt, location=pos, rotation=rot)
     else:
-        bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=raio, radius2=raio2, depth=alt, location=pos, rotation=rot)
+        bpy.ops.mesh.primitive_cone_add(vertices=n_(64 * miudo(raio), 10), radius1=raio, radius2=raio2, depth=alt, location=pos, rotation=rot)
     o = bpy.context.object
     o.data.materials.append(mat)
     suavizar(o)
@@ -152,8 +170,8 @@ def cilindro(raio, alt, pos, mat, eixo='Z', borda=0.02, raio2=None):
 
 def anel(raio, grossura, pos, mat, eixo='Z', escala=(1, 1, 1)):
     rot = {'X': (0, PI / 2, 0), 'Y': (PI / 2, 0, 0), 'Z': (0, 0, 0)}[eixo]
-    bpy.ops.mesh.primitive_torus_add(major_radius=raio, minor_radius=grossura, major_segments=96,
-                                     minor_segments=32, location=pos, rotation=rot)
+    bpy.ops.mesh.primitive_torus_add(major_radius=raio, minor_radius=grossura, major_segments=n_(96 * miudo(raio, 0.5), 16),
+                                     minor_segments=n_(32 * miudo(grossura, 0.1), 6), location=pos, rotation=rot)
     o = bpy.context.object
     o.scale = escala
     o.data.materials.append(mat)
@@ -163,7 +181,8 @@ def anel(raio, grossura, pos, mat, eixo='Z', escala=(1, 1, 1)):
 
 def tubo(pontos, raio, mat, curvo=False, pontas=True):
     cu = bpy.data.curves.new('tubo', 'CURVE')
-    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = '3D', raio, 8, True
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = '3D', raio, n_(8 * miudo(raio, 0.06), 1), True
+    cu.resolution_u = n_(12, 4)
     if curvo:
         s = cu.splines.new('BEZIER')
         s.bezier_points.add(len(pontos) - 1)
@@ -184,6 +203,7 @@ def tubo(pontos, raio, mat, curvo=False, pontas=True):
 
 
 def torneado(perfil_xr, mat, eixo='Z', pos=(0, 0, 0), lados=64):
+    lados = n_(lados, 16)
     """Peça de torno: lista de (altura, raio) rodada à volta do eixo."""
     v, f = [], []
     for h, r in perfil_xr:
@@ -217,6 +237,7 @@ def texto(letra, tam, mat, pos, esp=0.02):
     cu = bpy.data.curves.new('letra', 'FONT')
     cu.body, cu.size, cu.extrude, cu.bevel_depth = letra, tam, esp, 0.006
     cu.align_x, cu.align_y = 'CENTER', 'CENTER'
+    cu.resolution_u = n_(12, 3)
     o = ligar(bpy.data.objects.new('letra', cu), mat)
     o.location, o.rotation_euler = pos, (PI / 2, 0, 0)
     return o
@@ -270,36 +291,219 @@ def arco(x, z, r, n=14):
     return [(x + r * math.cos(PI * i / n), z + r * math.sin(PI * i / n)) for i in range(n + 1)]
 
 
-L = 1.15  # comprimento do carro
+# ---------------------------------------------------------------- carro (sedã elétrico branco)
+def curva(pontos):
+    """Função suave (sem ondular) que passa pelos pontos (x, valor)."""
+    xs, ys = [p[0] for p in pontos], [p[1] for p in pontos]
+    d = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(len(xs) - 1)]
+    m = [d[0], *(0 if d[i - 1] * d[i] <= 0 else 2 / (1 / d[i - 1] + 1 / d[i]) for i in range(1, len(d))), d[-1]]
+
+    def f(x):
+        x = min(max(x, xs[0]), xs[-1])
+        i = max(0, bisect.bisect_left(xs, x) - 1)
+        h = xs[i + 1] - xs[i]
+        t = (x - xs[i]) / h
+        return ((2 * t ** 3 - 3 * t ** 2 + 1) * ys[i] + (t ** 3 - 2 * t ** 2 + t) * h * m[i]
+                + (-2 * t ** 3 + 3 * t ** 2) * ys[i + 1] + (t ** 3 - t ** 2) * h * m[i + 1])
+    return f
 
 
-def carro(giro=0.0):
-    chao = 0.25
-    corpo = bez((-1.38, 0.34), (-1.42, 0.60), (-1.22, 0.68), (-0.82, 0.76), 14)
-    corpo += bez((-0.82, 0.76), (-0.2, 0.85), (0.7, 0.86), (1.20, 0.87), 14)[1:]
-    corpo += bez((1.20, 0.87), (1.38, 0.86), (1.40, 0.62), (1.38, 0.40), 8)[1:]
-    corpo = [(x * L, z) for x, z in corpo]
-    corpo += [(1.32 * L, chao)] + arco(0.86 * L, chao, 0.35) + arco(-0.86 * L, chao, 0.35) + [(-1.30 * L, chao)]
-    perfil(corpo, 1.14, M.branco, 0.13)
-    vidros = bez((-0.78, 0.80), (-0.42, 1.10), (-0.14, 1.26), (0.30, 1.26), 16)
-    vidros += bez((0.30, 1.26), (0.74, 1.24), (1.00, 1.06), (1.20, 0.84), 16)[1:]
-    vidros = [(x * L, z) for x, z in vidros]
-    perfil(vidros + [(1.10 * L, 0.78), (-0.70 * L, 0.78)], 0.98, M.vidro, 0.17)
-    for y in (-0.47, 0.47):
-        tubo([(x * 0.995, y * 0.93, z + 0.008) for x, z in vidros], 0.024, M.branco, pontas=False)
-        tubo([(0.22 * L, y * 1.055, 0.83), (0.20 * L, y * 0.98, 1.22)], 0.028, M.grafite, pontas=False)
-        caixa((0.16, 0.13, 0.09), (-0.62 * L, y * 1.40, 0.90), M.branco, 0.04)
-        caixa((0.05, 0.1, 0.03), (-0.62 * L, y * 1.24, 0.86), M.grafite, 0.012)
-        for x in (-0.12, 0.62):
-            caixa((0.16, 0.02, 0.028), (x * L, y * 1.215, 0.71), M.prata, 0.01)
-    caixa((0.98 * L, 1.17, 0.11), (0, 0, chao + 0.02), M.grafite, 0.045)
-    for x in (-0.86 * L, 0.86 * L):
-        for y in (-0.52, 0.52):
-            roda(x, 0.28, y, 0.29, giro)
-    for y in (-0.36, 0.36):
-        caixa((0.06, 0.32, 0.05), (-1.362 * L, y, 0.575), M.farol, 0.022, (0, math.radians(20), math.radians(-10 if y > 0 else 10)))
-        caixa((0.06, 0.30, 0.055), (1.372 * L, y * 1.05, 0.73), M.vermelho, 0.022)
-    caixa((0.07, 0.66, 0.10), (-1.36 * L, 0, 0.38), M.grafite, 0.03)
+def catmull(p0, p1, p2, p3, n):
+    """n pontos da curva entre p1 e p2."""
+    t1 = max(1e-6, math.dist(p0, p1)) ** 0.5
+    t2 = t1 + max(1e-6, math.dist(p1, p2)) ** 0.5
+    t3 = t2 + max(1e-6, math.dist(p2, p3)) ** 0.5
+
+    def entre(a, b, ta, tb, t):
+        return tuple(((tb - t) * x + (t - ta) * y) / (tb - ta) for x, y in zip(a, b))
+    saida = []
+    for k in range(n):
+        t = t1 + (t2 - t1) * k / n
+        a, b, c = entre(p0, p1, 0, t1, t), entre(p1, p2, t1, t2, t), entre(p2, p3, t2, t3, t)
+        saida.append(entre(entre(a, b, 0, t2, t), entre(b, c, t1, t3, t), t1, t2, t))
+    return saida
+
+
+# comprimento de -1.6 (frente) a 1.6, chão em z = 0
+RODA_R, EIXOS, ARCO = 0.235, (-1.03, 0.95), 0.27
+TOPO = curva([(-1.60, 0.40), (-1.56, 0.47), (-1.45, 0.535), (-1.20, 0.59), (-0.80, 0.66), (-0.48, 0.83), (-0.14, 0.96),
+              (0.18, 0.99), (0.50, 0.955), (0.85, 0.865), (1.10, 0.785), (1.36, 0.75), (1.50, 0.73), (1.57, 0.66), (1.60, 0.54)])
+CINTA = curva([(-1.60, 0.36), (-1.45, 0.49), (-1.00, 0.595), (-0.72, 0.64), (0.0, 0.67), (0.60, 0.71), (1.00, 0.74),
+               (1.36, 0.70), (1.50, 0.66), (1.60, 0.48)])
+FUNDO = curva([(-1.60, 0.23), (-1.52, 0.13), (-1.35, 0.11), (0.0, 0.105), (1.20, 0.115), (1.45, 0.17), (1.60, 0.29)])
+LARGO = curva([(-1.60, 0.30), (-1.56, 0.45), (-1.45, 0.55), (-1.22, 0.61), (-0.75, 0.635), (0.50, 0.64), (1.10, 0.625),
+               (1.40, 0.585), (1.54, 0.50), (1.60, 0.36)])
+AMOSTRAS = (2, 2, 3, 3, 2, 3, 3, 2, 5)  # pontos em cada troço do corte
+
+
+def fundo(x):
+    z = FUNDO(x)
+    for e in EIXOS:
+        if abs(x - e) < ARCO:
+            z = max(z, RODA_R + math.sqrt(ARCO ** 2 - (x - e) ** 2))
+    return z
+
+
+def seccao(x):
+    """Meio corte do carro em x: pontos (y, z) de baixo até ao meio do teto."""
+    w, zb, c = LARGO(x), fundo(x), CINTA(x)
+    h = max(0.004, TOPO(x) - c)
+    zm = min(c - 0.03, max(zb + 0.05, min(0.40, c - 0.09)))
+    yc = 0.90 * w
+    yr = max(0.2 * w, yc - 0.56 * h)  # os vidros inclinam para dentro
+    p = [(0, zb), (0.80 * w, zb), (0.97 * w, min(zb + 0.055, zm - 0.004)), (w, zm), (0.975 * w, min(c - 0.008, max(zm + 0.008, c - 0.045))),
+         (yc, c), (yc - 0.46 * (yc - yr), c + 0.52 * h), (yr, c + 0.84 * h), (0.87 * yr, c + 0.955 * h), (0, c + h)]
+    pts = [(-p[1][0], p[1][1]), *p, (-p[8][0], p[8][1])]
+    saida = []
+    for i, n in enumerate(AMOSTRAS):
+        saida += catmull(*pts[i:i + 4], n)
+    return saida + [p[-1]]
+
+
+def lado_em(x, z):
+    """Onde fica a chapa (distância ao meio) à altura z."""
+    pts = seccao(x)[4:13]
+    return min(pts, key=lambda p: abs(p[1] - z))[0]
+
+
+def decalque(xs, meias, de, ate, baixo, cima, mat, folga=0.004, nx=28, nv=6):
+    """Forma desenhada sobre a chapa, dos dois lados: entre as curvas baixo(x) e cima(x), medidas em troços do corte."""
+    def ponto(x, v):
+        i = min(max(bisect.bisect_right(xs, x) - 1, 0), len(xs) - 2)
+        t = min(max((x - xs[i]) / (xs[i + 1] - xs[i]), 0), 1)
+        k = min(max(int(v), 0), len(AMOSTRAS) - 1)
+        a = min(max(sum(AMOSTRAS[:k]) + (v - k) * AMOSTRAS[k], 0), sum(AMOSTRAS))
+        j = min(int(a), sum(AMOSTRAS) - 1)
+        u = a - j
+        def em(m):
+            return tuple(m[j][c] * (1 - u) + m[j + 1][c] * u for c in (0, 1))
+        (y0, z0), (y1, z1) = em(meias[i]), em(meias[i + 1])
+        return Vector((x, y0 * (1 - t) + y1 * t, z0 * (1 - t) + z1 * t))
+
+    verts, faces = [], []
+    for i in range(nx + 1):
+        x = de + (ate - de) * i / nx
+        a, b = baixo(x), cima(x)
+        for j in range(nv + 1):
+            v = a + (b - a) * j / nv
+            n = (ponto(x, v + 0.08) - ponto(x, v - 0.08)).cross(ponto(x + 0.012, v) - ponto(x - 0.012, v))
+            n = n.normalized() if n.length > 1e-9 else Vector((0, 1, 0))
+            if n.y < 0 and v < 7:
+                n = -n
+            verts.append(ponto(x, v) + n * folga)
+    for i in range(nx):
+        for j in range(nv):
+            a = i * (nv + 1) + j
+            faces.append((a, a + nv + 1, a + nv + 2, a + 1))
+    for lado in (1, -1):
+        malha('decalque', [(p.x, lado * p.y, p.z) for p in verts], [f[::-lado] for f in faces], mat)
+
+
+def tinta(troco, x):
+    if troco <= 1:
+        return M.grafite
+    if troco == 4 and -0.76 < x < 0.90:
+        return M.grafite
+    if troco in (5, 6) and -0.77 < x < 0.86:
+        return M.grafite if 0.07 < x < 0.12 else M.vidro
+    if troco == 8 and -0.79 < x < 1.09 and not (-0.15 < x < -0.09 or 0.54 < x < 0.59):
+        return M.vidro
+    return M.branco
+
+
+def carroceria():
+    passo = 0.028 if DETALHE >= 1 else 0.05
+    xs = {round(-1.6 + i * passo, 4) for i in range(int(3.2 / passo) + 1)} | {1.6}
+    xs |= {-1.59, -1.575, -1.56, -1.54, 1.54, 1.56, 1.575, 1.59, -0.77, -0.76, 0.86, 0.90, 0.07, 0.12, -0.15, -0.09, 0.54, 0.59, -1.39, 1.47}
+    for e in EIXOS:
+        xs |= {round(e + s * ARCO * k, 4) for s in (-1, 1) for k in (1.0, 0.99, 0.95, 0.88)}
+    xs = sorted(xs)
+    meio = sum(AMOSTRAS)
+    trocos = [i for i, n in enumerate(AMOSTRAS) for _ in range(n)]
+    me = bpy.data.meshes.new('carro')
+    usados = []
+
+    def indice(mat):
+        if mat not in usados:
+            usados.append(mat)
+            me.materials.append(mat)
+        return usados.index(mat)
+
+    bm = bmesh.new()
+    aneis, meias = [], [seccao(x) for x in xs]
+    for x, metade in zip(xs, meias):
+        anel_ = [(y, z) for y, z in metade] + [(-y, z) for y, z in metade[-2:0:-1]]
+        aneis.append([bm.verts.new((x, y, z)) for y, z in anel_])
+    n = len(aneis[0])
+    for i in range(len(xs) - 1):
+        x = (xs[i] + xs[i + 1]) / 2
+        for j in range(n):
+            troco = trocos[j] if j < meio else trocos[n - 1 - j]
+            quad = (aneis[i][j], aneis[i][(j + 1) % n], aneis[i + 1][(j + 1) % n], aneis[i + 1][j])
+            f = bm.faces.new(quad)
+            f.material_index = indice(tinta(troco, x))
+    for anel_, x, fora in ((aneis[0], xs[0], -0.028), (aneis[-1], xs[-1], 0.022)):
+        z = anel_[4].co.z  # a divisão entre o preto e o branco fica direita
+        centro = bm.verts.new((x + fora, 0, z))
+        fiadas = [anel_] + [[bm.verts.new((x + fora * (1 - k * k), v.co.y * k, z + (v.co.z - z) * k)) for v in anel_] for k in (0.82, 0.55, 0.28)]
+        for j in range(n):
+            mat = indice(M.grafite if j < 4 or j >= n - 4 else M.branco)
+            for a, b in zip(fiadas, fiadas[1:]):
+                bm.faces.new((a[j], a[(j + 1) % n], b[(j + 1) % n], b[j])).material_index = mat
+            bm.faces.new((fiadas[-1][j], fiadas[-1][(j + 1) % n], centro)).material_index = mat
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        f.smooth = True
+    bm.to_mesh(me)
+    bm.free()
+    ligar(bpy.data.objects.new('carro', me))
+
+    def d(de, ate, baixo, cima, mat, folga=0.004):
+        decalque(xs, meias, de, ate, curva(baixo), curva(cima), mat, folga, n_(32, 14), n_(6, 3))
+    # faróis: caixa escura com o fio de luz
+    d(-1.575, -1.20, [(-1.575, 4.3), (-1.50, 3.7), (-1.36, 3.95), (-1.20, 4.6)],
+      [(-1.575, 4.7), (-1.50, 5.35), (-1.36, 5.2), (-1.20, 4.64)], M.vidro)
+    d(-1.56, -1.29, [(-1.56, 4.35), (-1.48, 4.05), (-1.29, 4.5)], [(-1.56, 4.6), (-1.48, 4.55), (-1.29, 4.6)], M.lente, 0.008)
+    # farolins
+    d(1.34, 1.585, [(1.34, 4.5), (1.45, 4.15), (1.585, 3.9)], [(1.34, 4.6), (1.45, 4.95), (1.585, 4.9)], M.vermelho)
+    # entrada de ar em baixo, à frente, e difusor atrás
+    d(-1.598, -1.38, [(-1.598, 1.0), (-1.38, 1.0)], [(-1.598, 2.0), (-1.53, 2.5), (-1.46, 2.0), (-1.38, 1.05)], M.grafite)
+    d(1.42, 1.598, [(1.42, 1.0), (1.598, 1.0)], [(1.42, 1.05), (1.50, 2.3), (1.598, 2.4)], M.grafite)
+
+
+def roda_aero(x, y, parte=None):
+    lado, r = (1 if y > 0 else -1), RODA_R
+    antes = set(bpy.context.scene.objects)
+    pneu = torneado([(-0.082, 0.15), (-0.09, 0.19), (-0.084, 0.217), (-0.062, r), (0.062, r), (0.084, 0.217), (0.09, 0.19), (0.082, 0.15)],
+                    M.borracha, 'Z', (x, y, r))
+    pneu.rotation_euler.x = PI / 2
+    face = y + lado * 0.09
+    cilindro(0.170, 0.022, (x, face - lado * 0.004, r), M.prata, 'Y', 0.008)
+    for k in range(5):
+        a = k * 2 * PI / 5 + PI / 2
+        pts = [(x + raio * math.cos(a + d), r + raio * math.sin(a + d)) for raio, d in ((0.052, -0.22), (0.142, -0.40), (0.150, 0), (0.142, 0.40), (0.052, 0.22))]
+        perfil(pts, 0.008, M.grafite, 0, face + lado * 0.009)
+    cilindro(0.033, 0.016, (x, face + lado * 0.012, r), M.prata, 'Y', 0.006)
+    if parte:
+        for o in set(bpy.context.scene.objects) - antes:
+            o['parte'], o['pivo'] = parte, (x, y, r)
+
+
+def carro(partes=False):
+    carroceria()
+    for e in EIXOS:
+        caixa((ARCO * 1.88, 1.02, ARCO * 0.96), (e, 0, RODA_R + ARCO * 0.48), M.borracha, 0.02)
+    for x in (-0.20, 0.44):
+        z = CINTA(x) - 0.085
+        for lado in (-1, 1):
+            caixa((0.13, 0.016, 0.022), (x, lado * lado_em(x, z), z), M.prata, 0.006)
+    for lado in (-1, 1):
+        z, w = CINTA(-0.66) + 0.05, LARGO(-0.66)
+        bola(0.062, (-0.66, lado * (0.90 * w + 0.095), z), M.branco, (0.72, 1.28, 0.6))
+        caixa((0.05, 0.12, 0.025), (-0.65, lado * (0.90 * w + 0.035), z - 0.035), M.grafite, 0.008)
+    for i, (x, y) in enumerate((x, y) for x in EIXOS for y in (-0.555, 0.555)):
+        roda_aero(x, y, 'roda%d' % i if partes else None)
 
 
 def classico():
@@ -429,7 +633,7 @@ def saude():
 
 
 def coracao(k, prof, mat, pos, rot=(0, 0, 0)):
-    n, m = 96, 36
+    n, m = n_(96, 56), n_(36, 22)
     v, f = [], []
     for j in range(m + 1):
         phi = -PI / 2 + PI * j / m
@@ -741,8 +945,13 @@ VISTAS = {'carro': (-38, 14), 'classico': (-32, 12), 'moto': (-14, 10), 'bicicle
           'poupanca': (-42, 14), 'caixa': (-28, 24), 'grupo': (-18, 14), 'rc': (-18, 14)}
 
 
-# ---------------------------------------------------------------- os três botões (animados)
-def botao_impressora(n):
+# ---------------------------------------------------------------- os três botões
+def marcar(o, parte, pivo=(0, 0, 0)):
+    o['parte'], o['pivo'] = parte, pivo
+    return o
+
+
+def botao_impressora(camadas=27):
     caixa((2.15, 1.70, 0.28), (0, 0, 0.14), M.grafite, 0.09)
     caixa((0.46, 0.03, 0.12), (-0.62, -0.855, 0.14), M.ecra, 0.012)
     cilindro(0.07, 0.07, (0.68, -0.87, 0.14), M.prata, 'Y', 0.02)
@@ -756,93 +965,58 @@ def botao_impressora(n):
     def raio(u):
         return 0.27 + 0.17 * math.sin(u * 4.3 + 0.55) - 0.05 * u
 
-    carro_x = caixa((2.0, 0.09, 0.09), (0, 0.33, 1.0), M.prata, 0.03)
-    braco = caixa((0.09, 0.34, 0.07), (0, 0.16, 1.0), M.grafite, 0.02)
-    cabeca = caixa((0.30, 0.24, 0.28), (0, -0.04, 1.0), M.grafite, 0.05)
-    tampa = caixa((0.20, 0.03, 0.07), (0, -0.17, 1.04), M.azul, 0.012)
-    bico = cilindro(0.015, 0.10, (0, -0.04, 0.82), M.prata, 'Z', 0.0, 0.075)
-    ponta = bola(0.024, (0, -0.04, 0.77), M.farol)
-    pecas = []
-
-    def quadro(i):
-        for o in pecas:
-            bpy.data.objects.remove(o, do_unlink=True)
-        pecas.clear()
-        p = min(1.0, 0.12 + 0.88 * i / (n * 0.82))
-        camadas = max(2, int(p * 36))
-        perfil_vaso = []
-        for c in range(camadas + 1):
-            u = c / 36
-            r = raio(u)
-            perfil_vaso += [(base + u * alto, r), (base + u * alto + 0.022, r + 0.009)]
-        pecas.append(torneado(perfil_vaso, M.azul, 'Z', (0, -0.04, 0)))
-        topo = base + camadas / 36 * alto
-        a = 2 * PI * i * 3 / n
-        r = raio(camadas / 36)
-        x, y = math.cos(a) * r * 0.9, -0.04 + math.sin(a) * r * 0.6
-        if i > n * 0.82:
-            x, y, topo = 0.55, -0.04, topo + 0.18
-        z = topo + 0.11
-        cabeca.location = (x, y, z + 0.19)
-        tampa.location = (x, y - 0.13, z + 0.23)
-        bico.location = (x, y, z + 0.01)
-        ponta.location = (x, y, z - 0.045)
-        braco.location = (x, (y + 0.33) / 2, z + 0.22)
-        braco.scale = (1, max(0.2, (0.33 - y) / 0.34), 1)
-        carro_x.location = (0, 0.33, z + 0.22)
-
-    return quadro, (-26, 16), 7
+    for c in range(camadas):
+        u0, u1 = c / 36, (c + 1) / 36
+        marcar(torneado([(base + u0 * alto, raio(u0)), (base + u0 * alto + 0.022, raio(u0) + 0.009), (base + u1 * alto, raio(u1))],
+                        M.azul, 'Z', (0, -0.04, 0)), 'camada%d' % c)
+    z = base + camadas / 36 * alto + 0.11
+    x = raio(camadas / 36) * 0.9
+    marcar(caixa((2.0, 0.09, 0.09), (0, 0.33, z + 0.22), M.prata, 0.03), 'portico', (0, 0.33, z + 0.22))
+    pivo = (x, -0.04, z)
+    for o in (caixa((0.09, 0.34, 0.07), (x, 0.15, z + 0.22), M.grafite, 0.02),
+              caixa((0.30, 0.24, 0.28), (x, -0.04, z + 0.19), M.grafite, 0.05),
+              caixa((0.20, 0.03, 0.07), (x, -0.17, z + 0.23), M.azul, 0.012),
+              cilindro(0.015, 0.10, (x, -0.04, z + 0.01), M.prata, 'Z', 0.0, 0.075),
+              bola(0.024, (x, -0.04, z - 0.045), M.farol)):
+        marcar(o, 'cabeca', pivo)
 
 
-def botao_transfer(n):
-    pecas = novos(carro, 0.0)
-    corpo = agrupar(pecas, (0, 0, 0.06))
-    caixa((3.7, 1.95, 0.10), (0, 0, -0.01), M.grafite, 0.05)
-    riscos = [caixa((0.34, 0.07, 0.015), (0, -0.80, 0.045), M.branco, 0.006) for _ in range(4)]
-    rodas = [o for o in pecas if o.name.startswith('caixa') and o.dimensions.z < 0.13 and abs(o.location.z - 0.28) < 0.11 and abs(abs(o.location.x) - 0.86 * L) < 0.11]
-    origem = [(o, o.location.copy()) for o in rodas]
-
-    def quadro(i):
-        f = i / n
-        for k, r in enumerate(riscos):
-            r.location.x = ((k + f) % 4) * 0.9 - 1.6
-        corpo.location.z = 0.06 + 0.012 * math.sin(2 * PI * f * 2)
-        giro = f * 2 * PI / 5 * 2
-        for o, p in origem:
-            cx = 0.86 * L if p.x > 0 else -0.86 * L
-            rel = Vector((p.x - cx, 0, p.z - 0.28))
-            novo = Matrix.Rotation(giro, 3, 'Y') @ rel
-            o.location = (cx + novo.x, p.y, 0.28 + novo.z)
-            o.rotation_euler.y = math.atan2(novo.x, novo.z)
-
-    return quadro, (-36, 16), 9
+def botao_transfer():
+    antes = set(bpy.context.scene.objects)
+    carro(True)
+    for o in set(bpy.context.scene.objects) - antes:
+        if not o.get('parte'):
+            marcar(o, 'carro')
+    caixa((3.6, 1.75, 0.10), (0, 0, -0.05), M.grafite, 0.05)
+    for k in range(4):
+        x = k * 0.9 - 1.35
+        marcar(caixa((0.34, 0.065, 0.012), (x, -0.745, 0.006), M.branco, 0.005), 'faixa%d' % k, (x, -0.745, 0.006))
 
 
-def botao_seguros(n):
-    pecas = novos(escudo)
-    centro = agrupar(pecas)
+def botao_seguros(solto=False):
+    """solto=True: a órbita sai direita e ao centro, para o navegador a mover."""
+    for o in novos(escudo):
+        marcar(o, 'escudo')
+    aro = marcar(anel(1.62, 0.018, (0, 0, 0), M.prata), 'aro')
+    itens = []
+    for k, peca in enumerate((novos(coracao, 0.3, 0.42, M.branco, (0, 0, 0)), novos(chato, [cruz(0.27)], 0.04, 0.035, M.prata),
+                              novos(bola, 0.1, (0, 0, 0), M.branco))):
+        for o in peca:
+            marcar(o, 'orbita%d' % k)
+        itens.append(peca)
+    if solto:
+        return
     orbita = bpy.data.objects.new('orbita', None)
     bpy.context.collection.objects.link(orbita)
     orbita.rotation_euler = (math.radians(14), math.radians(-12), 0)
-    aro = anel(1.62, 0.018, (0, 0, -0.1), M.prata)
     aro.parent = orbita
-    a = agrupar(novos(coracao, 0.3, 0.42, M.branco, (0, 0, 0)))
-    b = agrupar(novos(chato, [cruz(0.27)], 0.04, 0.035, M.prata))
-    c = agrupar(novos(bola, 0.1, (0, 0, 0), M.branco))
-    for o in (a, b, c):
-        o.parent = orbita
-
-    def quadro(i):
-        f = i / n
-        for k, o in enumerate((a, b, c)):
-            ang = 2 * PI * (f + k) / 3
-            o.location = (1.62 * math.cos(ang), 1.62 * math.sin(ang), -0.1)
-        centro.rotation_euler.z = math.radians(20) * math.sin(2 * PI * f)
-
-    return quadro, (-12, 12), 0
+    for k, peca in enumerate(itens):
+        ang = 2 * PI * k / 3
+        pai = agrupar(peca, (1.62 * math.cos(ang), 1.62 * math.sin(ang), 0))
+        pai.parent = orbita
 
 
-ANIMADOS = {'impressora': botao_impressora, 'carro': botao_transfer, 'escudo': botao_seguros}
+BOTOES = {'impressora-botao': (botao_impressora, (-26, 16)), 'carro-botao': (botao_transfer, (-36, 16)), 'escudo-botao': (botao_seguros, (-12, 12))}
 
 
 # ---------------------------------------------------------------- estúdio
@@ -955,67 +1129,100 @@ def preparar():
 
 
 def estatico(nome, saida, rapido):
+    """Desenho parado: é o que aparece onde não há 3D."""
     preparar()
-    lado = 720 if nome == 'escudo' else 400
+    botao = BOTOES.get(nome)
+    larg, alt = (520, 360) if botao else (720, 720) if nome == 'escudo' else (400, 400)
     if rapido:
-        lado = 300
-    estudio(lado, lado, 16 if rapido else 96)
-    ESTATICOS[nome]()
+        larg, alt = larg * 3 // 4, alt * 3 // 4
+    estudio(larg, alt, 16 if rapido else 96)
+    (botao[0] if botao else ESTATICOS[nome])()
     bpy.context.view_layer.update()
-    enquadrar(vertices(), VISTAS.get(nome, (-28, 16)), lado, lado, 1.14)
+    enquadrar(vertices(), botao[1] if botao else VISTAS.get(nome, (-28, 16)), larg, alt, 1.1 if botao else 1.14)
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, 'q.png')
         render(png)
         im = Image.open(png).convert('RGBA')
-    # os que não assentam no chão (avião, coração…) ficam sem sombra
-    if nome not in {'viagem', 'vida', 'saude', 'engrenagem', 'escudo', 'caca', 'animais'}:
+    if nome not in SEM_CHAO:
         im = assentar(im, caixa_da_forma([im]))
     im.save(os.path.join(saida, nome + '.webp'), quality=88, alpha_quality=92, method=6)
 
 
-def animado(nome, saida, rapido):
-    preparar()
-    larg, alt = (390, 270) if rapido else (520, 360)
-    n = 6 if rapido else 30
-    estudio(larg, alt, 12 if rapido else 48)
-    quadro, vista, balanco = ANIMADOS[nome](n)
-    raiz = None
-    if balanco:
-        raiz = bpy.data.objects.new('raiz', None)
-        bpy.context.collection.objects.link(raiz)
-        for o in list(bpy.context.scene.objects):
-            if o.parent is None and o.type != 'LIGHT' and o is not raiz:
-                o.parent = raiz
-    pts = []
-    for i in range(0, n, max(1, n // 6)):
-        quadro(i)
-        if raiz:
-            raiz.rotation_euler.z = math.radians(balanco) * math.sin(2 * PI * i / n)
-            for o in bpy.context.scene.objects:
-                if o.parent is None and o.type != 'LIGHT' and o is not raiz:
-                    o.parent = raiz
-        bpy.context.view_layer.update()
-        pts += vertices()
-    enquadrar(pts, vista, larg, alt, 1.1)
-    with tempfile.TemporaryDirectory() as tmp:
-        imagens = []
-        for i in range(n):
-            quadro(i)
-            if raiz:
-                raiz.rotation_euler.z = math.radians(balanco) * math.sin(2 * PI * i / n)
-                for o in bpy.context.scene.objects:
-                    if o.parent is None and o.type not in {'LIGHT', 'CAMERA'} and o is not raiz:
-                        o.parent = raiz
-            png = os.path.join(tmp, '%02d.png' % i)
-            render(png)
-            imagens.append(Image.open(png).convert('RGBA'))
-        if nome != 'escudo':
-            moldura = caixa_da_forma(imagens)
-            imagens = [assentar(im, moldura) for im in imagens]
-        imagens[0].save(os.path.join(saida, nome + '-anim.webp'), save_all=True, append_images=imagens[1:],
-                        duration=90, loop=0, quality=80, alpha_quality=85, method=4)
-        # imagem parada, para quem pede menos movimento
-        imagens[int(n * 0.75) if nome == 'impressora' else 0].save(os.path.join(saida, nome + '-botao.webp'), quality=88, alpha_quality=92, method=6)
+# os que não assentam no chão (avião, coração…) ficam sem sombra
+SEM_CHAO = {'viagem', 'vida', 'saude', 'engrenagem', 'escudo', 'caca', 'animais', 'escudo-botao'}
+
+
+# ---------------------------------------------------------------- modelos para o navegador
+def dados_material(mat):
+    b = mat.node_tree.nodes.get('Principled BSDF')
+
+    def v(nome):
+        return b.inputs[nome].default_value
+    return [round(c, 4) for c in (*v('Base Color')[:3], v('Roughness'), v('Metallic'), v('Coat Weight'),
+                                  *v('Emission Color')[:3], v('Emission Strength'))]
+
+
+def partes(materiais_, chaves):
+    """A cena atual em triângulos, por parte e material, com os eixos do three.js (y para cima)."""
+    deps = bpy.context.evaluated_depsgraph_get()
+    grupos, pivos = {}, {}
+    for o in bpy.context.scene.objects:
+        if o.type not in {'MESH', 'CURVE', 'FONT'}:
+            continue
+        parte, pivo = o.get('parte', ''), Vector(o.get('pivo', (0, 0, 0)))
+        pivos[parte] = pivo
+        ev = o.evaluated_get(deps)
+        me = ev.to_mesh()
+        mw = ev.matrix_world
+        mn = mw.to_3x3().inverted_safe().transposed()
+        normais = me.corner_normals
+        me.calc_loop_triangles()
+        for tri in me.loop_triangles:
+            dados = tuple(dados_material(me.materials[tri.material_index]))
+            if dados not in chaves:
+                chaves[dados] = len(materiais_)
+                materiais_.append(dados)
+            vistos, pos, nor, ind = grupos.setdefault((parte, chaves[dados]), ({}, array.array('h'), array.array('b'), array.array('H')))
+            cantos = [(mw @ me.vertices[me.loops[li].vertex_index].co - pivo, (mn @ normais[li].vector).normalized()) for li in tri.loops]
+            (a, na), (b, nb), (c, nc) = cantos
+            if (b - a).cross(c - a).dot(na + nb + nc) < 0:
+                cantos.reverse()
+            for p, q in cantos:
+                chave = (round(p.x * 4096), round(p.z * 4096), round(-p.y * 4096), round(q.x * 127), round(q.z * 127), round(-q.y * 127))
+                if chave not in vistos:
+                    vistos[chave] = len(vistos)
+                    pos.extend(chave[:3])
+                    nor.extend(chave[3:])
+                ind.append(vistos[chave])
+        ev.to_mesh_clear()
+    texto_ = lambda a: base64.b64encode(a.tobytes()).decode()
+    saida = {}
+    for (parte, m), (_, pos, nor, ind) in grupos.items():
+        p = pivos[parte]
+        saida.setdefault(parte, {'n': parte, 'o': [round(p.x, 4), round(p.z, 4), round(-p.y, 4)], 'g': []})['g'].append([m, texto_(pos), texto_(nor), texto_(ind)])
+    return list(saida.values())
+
+
+def exportar(destino):
+    global DETALHE
+    DETALHE = 0.34
+    pacotes = {
+        'portas': {'impressora': (lambda: botao_impressora(36), (-26, 16), True), 'carro': (botao_transfer, (-36, 16), True),
+                   'escudo': (lambda: botao_seguros(True), (-12, 12), False)},
+        'seguros': {nome: (fn, VISTAS.get(nome, (-28, 16)), nome not in SEM_CHAO) for nome, fn in ESTATICOS.items()},
+    }
+    os.makedirs(destino, exist_ok=True)
+    for ficheiro, modelos in pacotes.items():
+        lista, chaves, saida = [], {}, {}
+        for nome, (fn, vista, chao) in modelos.items():
+            preparar()
+            fn()
+            bpy.context.view_layer.update()
+            saida[nome] = {'v': vista, 'c': int(chao), 'p': partes(lista, chaves)}
+            print('modelo', nome, sum(len(g[3]) for p in saida[nome]['p'] for g in p['g']) * 3 // 4 // 6, 'triângulos', flush=True)
+        with open(os.path.join(destino, ficheiro + '.js'), 'w', encoding='utf-8') as f:
+            f.write('/* Modelos 3D gerados por ferramentas/renderizar_icones.py --modelos. Não editar à mão. */\n')
+            f.write('(window.ALES3D = window.ALES3D || []).push(%s);\n' % json.dumps({'n': ficheiro, 'm': lista, 'o': saida}, separators=(',', ':')))
 
 
 if __name__ == '__main__':
@@ -1023,11 +1230,10 @@ if __name__ == '__main__':
     if not args:
         sys.exit(__doc__)
     saida, nomes = args[0], args[1:]
+    if '--modelos' in sys.argv:
+        exportar(saida)
+        sys.exit()
     os.makedirs(saida, exist_ok=True)
-    rapido = '--rapido' in sys.argv
-    for nome in nomes or [*ESTATICOS, *('botao-' + k for k in ANIMADOS)]:
-        if nome.startswith('botao-'):
-            animado(nome[6:], saida, rapido)
-        else:
-            estatico(nome, saida, rapido)
+    for nome in nomes or [*ESTATICOS, *BOTOES]:
+        estatico(nome, saida, '--rapido' in sys.argv)
         print('pronto', nome, flush=True)

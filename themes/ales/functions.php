@@ -177,13 +177,11 @@ add_action(
 		$adiar = array( 'in_footer' => true, 'strategy' => 'defer' );
 		if ( is_front_page() || is_page( 'seguros' ) ) {
 			wp_enqueue_style( 'ales-portal', get_theme_file_uri( 'assets/css/portal.css' ), array( 'ales-style' ), $versao );
-			$precisa = array();
-			if ( is_front_page() ) {
-				// o three.js só faz falta para montar o logo.
-				wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
-				$precisa[] = 'ales-three';
-			}
-			wp_enqueue_script( 'ales-portal', get_theme_file_uri( 'assets/js/portal.js' ), $precisa, $versao, $adiar );
+			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );
+			wp_enqueue_script( 'ales-portal', get_theme_file_uri( 'assets/js/portal.js' ), array( 'ales-three' ), $versao, $adiar );
+			$modelos = is_front_page() ? 'portas' : 'seguros';
+			wp_enqueue_script( 'ales-modelos', get_theme_file_uri( 'assets/models/' . $modelos . '.js' ), array(), $versao, $adiar );
+			wp_enqueue_script( 'ales-icones3d', get_theme_file_uri( 'assets/js/icones3d.js' ), array( 'ales-three', 'ales-modelos' ), $versao, $adiar );
 		}
 		if ( is_page( 'transfer' ) ) {
 			wp_enqueue_script( 'ales-three', get_theme_file_uri( 'assets/js/three.min.js' ), array(), '147', $adiar );

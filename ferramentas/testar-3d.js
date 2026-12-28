@@ -41,6 +41,22 @@ const imagens = (p) => p.evaluate(async () => {
 	return todas.length;
 });
 
+// O que está desenhado numa área em 3D: quantos pontos pintados tem, e uma cópia para comparar.
+const desenho = (area) => area.locator('.al-3d__tela').evaluate((c) => {
+	const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+	let pintados = 0;
+	for (let i = 3; i < d.length; i += 4) { if (d[i] > 200) { pintados += 1; } }
+	return { parte: pintados / (c.width * c.height), copia: c.toDataURL() };
+});
+
+async function pronta(p, area) {
+	await area.scrollIntoViewIfNeeded();
+	await area.locator('xpath=self::*[contains(@class, "al-3d--pronto")]').waitFor();
+	const d = await desenho(area);
+	assert(d.parte > 0.03, 'área 3D vazia');
+	return d.copia;
+}
+
 async function portal(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
 	const portas = await p.locator('.al-porta').evaluateAll((l) => l.map((a) => new URL(a.href).pathname.split('/').filter(Boolean).pop()));
@@ -48,30 +64,55 @@ async function portal(browser, url, semWebgl) {
 	assert.match(await p.locator('.al-webmail').getAttribute('href'), /\/webmail\/$/);
 	assert.strictEqual(await p.locator('.al-logo.al-com-3d').count(), semWebgl ? 0 : 1, 'logo 3D');
 	await imagens(p);
-	const botoes = () => p.locator('.al-porta__cena img').evaluateAll((l) => l.map((i) => i.currentSrc.split('/').pop()));
-	assert.deepStrictEqual(await botoes(), ['impressora-anim.webp', 'carro-anim.webp', 'escudo-anim.webp']);
-	// quem pede menos movimento vê os desenhos parados.
-	await p.emulateMedia({ reducedMotion: 'reduce' });
-	await p.reload({ waitUntil: 'load' });
-	assert.deepStrictEqual(await botoes(), ['impressora-botao.webp', 'carro-botao.webp', 'escudo-botao.webp']);
-	await imagens(p);
+	const carro = p.locator('.al-porta__cena').nth(1);
+	if (semWebgl) {
+		assert.strictEqual(await p.locator('.al-3d__tela').count(), 0);
+		assert(await carro.locator('img').isVisible(), 'sem 3D tem de ficar a imagem');
+	} else {
+		for (let i = 0; i < 3; i++) { await pronta(p, p.locator('.al-porta__cena').nth(i)); }
+		const antes = await pronta(p, carro);
+		await p.waitForTimeout(700);
+		assert.notStrictEqual((await desenho(carro)).copia, antes, 'o 3D não se mexe');
+		// quem pede menos movimento vê o 3D parado; arrastar roda-o sem abrir a ligação.
+		await p.emulateMedia({ reducedMotion: 'reduce' });
+		await p.reload({ waitUntil: 'load' });
+		const parado = await pronta(p, carro);
+		await p.waitForTimeout(700);
+		assert.strictEqual((await desenho(carro)).copia, parado, 'devia estar parado');
+		const r = await carro.boundingBox();
+		await p.mouse.move(r.x + 10, r.y + r.height / 2);
+		await p.mouse.down();
+		await p.mouse.move(r.x + r.width - 10, r.y + r.height / 2, { steps: 10 });
+		await p.mouse.up();
+		await p.waitForTimeout(700);
+		assert.notStrictEqual((await desenho(carro)).copia, parado, 'arrastar não roda');
+		assert.strictEqual(p.url(), url, 'arrastar abriu a ligação');
+		await carro.click();
+		await p.waitForURL(/\/transfer\/$/);
+	}
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }
 
 async function seguros(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
-	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 9, 'seguros para si');
-	await p.getByRole('button', { name: 'Para empresas' }).click();
-	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 9, 'seguros para empresas');
+	if (!semWebgl) { await pronta(p, p.locator('.al-heroi__cena')); }
+	for (const grupo of ['Para si', 'Para empresas']) {
+		await p.getByRole('button', { name: grupo }).click();
+		assert.strictEqual(await p.locator('.al-cartao:visible').count(), 9, 'seguros ' + grupo);
+		if (!semWebgl) {
+			const artes = p.locator('.al-cartao__arte:visible');
+			for (let i = 0; i < 9; i++) { await pronta(p, artes.nth(i)); }
+		}
+	}
+	assert.strictEqual(await p.locator('.al-3d__tela').count(), semWebgl ? 0 : 19, 'áreas em 3D');
 	// só há dois destinos: a simulação do agente e o WhatsApp.
 	const destinos = await p.locator('.al-cartao a, .al-acoes a, .al-seg__topo .al-btn').evaluateAll((l) => l.map((a) => a.href));
 	assert(destinos.length === 42 && destinos.every((d) => d === 'https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola' || d.startsWith('https://wa.me/351924786464?text=')), 'destino inesperado');
 	// sem publicidade à seguradora no que se lê.
 	const lido = await p.evaluate(() => [document.title, document.body.textContent, ...[...document.querySelectorAll('meta, img')].map((e) => e.content || e.alt)].join(' '));
 	assert.doesNotMatch(lido, /tranquilidade|generali/i);
-	assert.strictEqual(await imagens(p), 37, 'imagens 3D');
-	assert.strictEqual(await p.locator('.al-orbita--pronta').count(), 1, 'ícones à volta do escudo');
+	assert.strictEqual(await imagens(p), 29, 'imagens paradas');
 	assert.deepStrictEqual(erros, []);
 	await p.close();
 }

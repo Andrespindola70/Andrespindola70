@@ -10,7 +10,8 @@ Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e bran
 - `/` passa a ser a página principal: logo ALES em 3D a montar-se, marca de água, três botões em 3D (AL3SD, Transfers, Seguros) e botão do webmail (`patterns/portal.php`).
 - O site dos transfers passa para `/transfer/`, sem mudanças no conteúdo.
 - `/seguros/` é nova: só os seguros que estão no site da seguradora, por categoria (9 para particulares, 9 para empresas), com um resumo curto de cada um, botões de simulação (página do agente) e de WhatsApp, sem nome nem logótipo da seguradora (`patterns/seguros.php`).
-- Os desenhos 3D (botões e seguros) são imagens próprias em `assets/images/3d/`, feitas com o Blender: `python ferramentas/renderizar_icones.py SAÍDA` (precisa de `bpy` e `pillow`).
+- Os botões e os ícones dos seguros são **3D de verdade**, desenhados no navegador (`assets/js/icones3d.js` com o three.js): giram sozinhos e rodam ao arrastar. Os modelos são próprios e saem do Blender: `python ferramentas/renderizar_icones.py themes/ales/assets/models --modelos` (precisa de `bpy` e `pillow`).
+- As imagens paradas em `assets/images/3d/` só aparecem onde não há 3D: `python ferramentas/renderizar_icones.py themes/ales/assets/images/3d`.
 - O tema cria as páginas `/transfer` e `/seguros` sozinho; não é preciso entrar no wp-admin.
 - Lista e resumos tirados do site oficial em 28/12/2026 (ficaram de fora campanhas, parcerias e produtos vendidos pelos bancos). Antes de publicar: preencher o n.º da ASF (`ALES_ASF` no `functions.php`).
 

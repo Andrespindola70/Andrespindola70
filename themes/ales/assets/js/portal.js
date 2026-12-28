@@ -1,5 +1,5 @@
 /* ALES — página principal e página de seguros.
-   O logo é montado em 3D (precisa de three.min.js r147, MIT); o resto são imagens 3D já desenhadas. */
+   O logo é montado em 3D (precisa de three.min.js r147, MIT); os ícones estão em icones3d.js. */
 (function () {
 	'use strict';
 	var calmo = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -168,35 +168,6 @@
 		requestAnimationFrame(quadro);
 	}
 
-	/* Seguros: os ícones giram à volta do escudo; os de trás ficam mais pequenos e escuros. */
-	function orbita(palco) {
-		var itens = Array.prototype.slice.call(palco.querySelectorAll('.al-orbita__item'));
-		var visivel = true;
-		function pintar(t) {
-			var rx = palco.clientWidth * 0.39, ry = palco.clientHeight * 0.3;
-			itens.forEach(function (el, k) {
-				var a = t * 0.28 + k / itens.length * Math.PI * 2, z = Math.sin(a);
-				var x = Math.cos(a) * rx, y = z * ry + Math.sin(t * 1.2 + k * 1.7) * 6;
-				el.style.transform = 'translate(-50%, -50%) translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px) scale(' + (0.82 + 0.18 * z).toFixed(3) + ')';
-				el.style.zIndex = z > 0 ? 3 : 1;
-				el.style.filter = 'brightness(' + Math.min(1, 0.85 + 0.35 * z).toFixed(2) + ')';
-			});
-		}
-		pintar(0.6);
-		palco.classList.add('al-orbita--pronta');
-		if (calmo.matches) {
-			window.addEventListener('resize', function () { pintar(0.6); });
-			return;
-		}
-		if (window.IntersectionObserver) {
-			new IntersectionObserver(function (es) { visivel = es[es.length - 1].isIntersecting; }).observe(palco);
-		}
-		(function quadro(agora) {
-			requestAnimationFrame(quadro);
-			if (visivel && agora) { pintar(agora / 1000); }
-		})();
-	}
-
 	/* "Para si" / "Para empresas" (sem JavaScript ficam os dois visíveis). */
 	function filtro() {
 		var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-al-filtro]'));
@@ -235,8 +206,6 @@
 			tela.parentNode.classList.add('al-com-3d');
 		} catch (e) { if (window.console) { console.warn(e); } }
 	}
-	var palco = document.querySelector('.al-orbita');
-	if (palco) { orbita(palco); }
 	filtro();
 	inclinar('.al-porta, .al-cartao');
 })();

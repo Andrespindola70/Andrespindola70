@@ -210,11 +210,8 @@ $grupos   = array(
 					<a class="al-btn" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
 				</p>
 			</div>
-			<div class="al-heroi__cena al-orbita" aria-hidden="true">
-				<img class="al-orbita__centro" src="<?php echo esc_url( $imagem . 'escudo.webp' ); ?>" alt="" width="720" height="720">
-				<?php foreach ( array( 'carro', 'casa', 'saude', 'vida', 'animais', 'viagem', 'moto', 'poupanca' ) as $nome ) : ?>
-				<img class="al-orbita__item" src="<?php echo esc_url( $imagem . $nome . '.webp' ); ?>" alt="" width="400" height="400">
-				<?php endforeach; ?>
+			<div class="al-heroi__cena" aria-hidden="true" data-al-3d="seguros:escudo" data-al-orbita="carro,casa,saude,vida,animais,viagem,moto,poupanca">
+				<img src="<?php echo esc_url( $imagem . 'escudo.webp' ); ?>" alt="" width="720" height="720">
 			</div>
 		</section>
 
@@ -233,7 +230,7 @@ $grupos   = array(
 						list( $categoria, $icones, $seguros ) = $cartao;
 						?>
 					<li class="al-cartao">
-						<div class="al-cartao__arte" aria-hidden="true">
+						<div class="al-cartao__arte" aria-hidden="true" data-al-3d="seguros:<?php echo esc_attr( implode( ',', $icones ) ); ?>">
 							<?php foreach ( $icones as $n => $icone ) : ?>
 							<img class="<?php echo 0 === $n ? 'al-cartao__icone' : 'al-cartao__extra'; ?>" src="<?php echo esc_url( $imagem . $icone . '.webp' ); ?>" alt="" width="400" height="400" loading="lazy" decoding="async">
 							<?php endforeach; ?>
