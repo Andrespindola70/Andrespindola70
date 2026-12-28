@@ -268,8 +268,7 @@ $grupos   = array(
 		</section>
 	</main>
 	<footer class="al-seg__rodape">
-		<p><?php echo esc_html( ALES_MEDIADOR ); ?>, mediador de seguros · Registo ASF n.º
-			<?php echo '' !== ALES_ASF ? esc_html( ALES_ASF ) : '<mark class="al-falta">falta preencher</mark>'; ?></p>
+		<p><?php echo esc_html( ALES_MEDIADOR ); ?>, mediador de seguros<?php echo '' !== ALES_ASF ? ' · Registo ASF n.º ' . esc_html( ALES_ASF ) : ''; ?></p>
 		<p>
 			<a href="https://www.asf.com.pt/" target="_blank" rel="noreferrer noopener">ASF</a> ·
 			<a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noreferrer noopener">Livro de Reclamações</a> ·
