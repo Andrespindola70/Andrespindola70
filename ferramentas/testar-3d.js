@@ -7,6 +7,8 @@ async function abrir(browser, url, semWebgl) {
 	const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
 	const erros = [];
 	p.on('pageerror', (e) => erros.push(e.message));
+	// endereços "http" numa página "https" partem o 3D em alguns telemóveis.
+	p.on('console', (m) => { if (/Mixed Content/.test(m.text())) { erros.push(m.text().slice(0, 200)); } });
 	if (semWebgl) {
 		await p.addInitScript(() => {
 			const original = HTMLCanvasElement.prototype.getContext;

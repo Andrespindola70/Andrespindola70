@@ -97,7 +97,8 @@ function ales_tel_url() {
  */
 function ales_upload_url( $relativo ) {
 	$up = wp_get_upload_dir();
-	return trailingslashit( $up['baseurl'] ) . ltrim( $relativo, '/' );
+	// o WordPress dá este endereço com o "http" guardado nas definições; segue o da página.
+	return set_url_scheme( trailingslashit( $up['baseurl'] ) . ltrim( $relativo, '/' ) );
 }
 
 /**
@@ -146,7 +147,7 @@ function ales_icone( $nome ) {
 	$up   = wp_get_upload_dir();
 	$foto = '/ales-icones/' . $nome . '.webp';
 	if ( file_exists( $up['basedir'] . $foto ) ) {
-		return $up['baseurl'] . $foto;
+		return ales_upload_url( $foto );
 	}
 	if ( 'carro' === $nome || 'carro-botao' === $nome ) {
 		if ( file_exists( trailingslashit( $up['basedir'] ) . ALES_FOTO_CARRO ) ) {
