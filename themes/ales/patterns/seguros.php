@@ -14,40 +14,179 @@ $logo     = get_theme_file_uri( 'assets/images/logo-ales-3d.svg' );
 $imagem   = get_theme_file_uri( 'assets/images/3d/' );
 $agente   = ALES_SEGUROS_AGENTE;
 $whatsapp = ales_whatsapp_url( 'Olá! Gostaria de mais informações sobre seguros.' );
+// Categorias, seguros e resumos tirados do site oficial da seguradora (lido em 28/12/2026).
 $grupos   = array(
 	'particulares' => array(
 		'Para si',
 		array(
-			array( 'carro', 'Automóvel', 'Responsabilidade civil obrigatória e, se quiser, danos próprios, roubo, vidros e assistência em viagem.' ),
-			array( 'moto', 'Moto', 'Cobertura obrigatória para motos e scooters, com proteções extra para o condutor e o veículo.' ),
-			array( 'classico', 'Clássicos', 'Para veículos de coleção: proteção a terceiros ou ao próprio veículo e assistência.' ),
-			array( 'bicicleta', 'Bicicleta e Trotinete', 'Danos a terceiros, roubo e assistência, também para as elétricas.' ),
-			array( 'casa', 'Casa', 'Habitação e recheio: incêndio, água, furto e responsabilidade civil da família.' ),
-			array( 'condominio', 'Condomínio', 'Prédio e partes comuns, com o seguro de incêndio obrigatório.' ),
-			array( 'saude', 'Saúde', 'Consultas, exames e internamento numa rede de prestadores privados.' ),
-			array( 'vida', 'Vida', 'Apoio à família em caso de morte ou invalidez.' ),
-			array( 'acidentes', 'Acidentes Pessoais', 'Indemnização e despesas de tratamento após um acidente.' ),
-			array( 'trabalho', 'Acidentes de Trabalho', 'Para trabalhadores independentes e serviço doméstico.' ),
-			array( 'animais', 'Cães e Gatos', 'Despesas veterinárias e responsabilidade civil.' ),
-			array( 'viagem', 'Viagem', 'Despesas médicas, bagagem e assistência fora de casa.' ),
-			array( 'barco', 'Embarcações de Recreio', 'Responsabilidade civil, danos na embarcação e assistência.' ),
-			array( 'caca', 'Caça', 'Responsabilidade civil obrigatória do caçador, com opções para armas e cães.' ),
-			array( 'poupanca', 'Poupança e PPR', 'Soluções de poupança e reforma.' ),
+			array(
+				'Automóvel',
+				array( 'carro', 'moto', 'classico' ),
+				array(
+					array( 'Automóvel', 'Da responsabilidade civil e assistência em viagem ao furto, choque e quebra de vidros.' ),
+					array( 'Moto', 'Assistência em viagem e rede de oficinas por todo o país.' ),
+					array( 'Clássicos', 'Proteção contra furto, roubo ou acidente, com assistência em viagem.' ),
+				),
+			),
+			array(
+				'Habitação',
+				array( 'casa' ),
+				array(
+					array( 'Casa', 'Proteção do lar e dos bens, com assistência e médico ao domicílio.' ),
+					array( 'Empregados Domésticos', 'Obrigatório: cobre as despesas de um acidente de trabalho.' ),
+					array( 'Arrendamento Acessível', 'Para senhorios e inquilinos do Programa de Arrendamento Acessível.' ),
+					array( 'Proteção de Rendas', 'Garante o pagamento das rendas entre 4 e 6 meses em caso de necessidade.' ),
+				),
+			),
+			array(
+				'Saúde',
+				array( 'saude' ),
+				array(
+					array( 'Saúde Individual', 'Acesso a uma vasta rede de profissionais de saúde.' ),
+					array( 'Saúde +55', 'Médico em casa, rede de especialistas e poupança nas principais despesas.' ),
+					array( 'Saúde Dentária', 'Consultas, exames e extrações sem pagar, numa rede de especialistas.' ),
+				),
+			),
+			array(
+				'Vida',
+				array( 'vida' ),
+				array(
+					array( 'Crédito Casa', 'Paga a dívida da casa em caso de morte ou invalidez.' ),
+					array( 'Proteção da Família', 'Protege a família em caso de morte ou invalidez.' ),
+					array( 'Oncologia', 'Capital disponível desde o diagnóstico de doença oncológica.' ),
+					array( 'Vida Ativa', 'Para quem pratica desporto.' ),
+					array( 'Profissionais de Saúde', 'Para casos de doença, desemprego ou incapacidade.' ),
+					array( 'Sem Fronteiras', 'Proteção de vida quando viaja para qualquer parte do mundo.' ),
+				),
+			),
+			array(
+				'Acidentes Pessoais',
+				array( 'acidentes' ),
+				array(
+					array( 'Proteção Dia a Dia', 'Em Portugal e no estrangeiro, com despesas médicas.' ),
+					array( 'Hospitalização', 'Subsídio diário durante o internamento por acidente.' ),
+					array( 'Incapacidades', 'Subsídio diário em caso de incapacidade temporária por acidente.' ),
+					array( 'Atividades Desportivas', 'Proteção extra além dos seguros das federações.' ),
+					array( 'Estudar no Estrangeiro', 'Despesas médicas, assistência e proteção do computador ou tablet.' ),
+				),
+			),
+			array(
+				'Responsabilidade Civil',
+				array( 'rc', 'caca' ),
+				array(
+					array( 'Familiar', 'Paga prejuízos causados a terceiros.' ),
+					array( 'Caça', 'Responsabilidade civil obrigatória do caçador, com proteção extra.' ),
+				),
+			),
+			array(
+				'Animais Domésticos',
+				array( 'animais' ),
+				array(
+					array( 'Cães e Gatos', 'Acidente ou doença, com serviços ao domicílio e vacinação.' ),
+					array( 'Responsabilidade Civil Cães', 'Para os imprevistos causados pelo seu cão.' ),
+				),
+			),
+			array(
+				'Lazer e Tempos Livres',
+				array( 'viagem', 'barco', 'bicicleta' ),
+				array(
+					array( 'Viagem', 'Despesas médicas, bagagem e assistência em caso de imprevisto.' ),
+					array( 'Bicicleta e Trotinete', 'Proteção em acidentes com outras pessoas ou veículos.' ),
+					array( 'Embarcações de Recreio', 'Barcos e motas de água, em Portugal ou Espanha.' ),
+					array( 'Golfe', 'Acidentes, responsabilidade civil e danos no equipamento.' ),
+					array( 'Instrumentos Musicais', 'Protegidos no trabalho, em casa ou em viagem.' ),
+				),
+			),
+			array(
+				'Poupança e Investimento',
+				array( 'poupanca' ),
+				array(
+					array( 'PPR', 'Complemento para a reforma, a médio e longo prazo.' ),
+					array( 'Poupança Garantida', 'Capital garantido, com prazo fixo.' ),
+					array( 'Investimento Verde', 'Ligado a fundos com práticas ambientais, sociais e de governação.' ),
+				),
+			),
 		),
 	),
-	'empresas'     => array(
+	'empresas' => array(
 		'Para empresas',
 		array(
-			array( 'trabalho', 'Acidentes de Trabalho', 'Obrigatório para quem tem colaboradores.' ),
-			array( 'empresa', 'Multirriscos', 'Instalações, mercadorias, máquinas e mobiliário.' ),
-			array( 'rc', 'Responsabilidade Civil', 'Danos causados a terceiros no exercício da atividade.' ),
-			array( 'frota', 'Automóvel e Frotas', 'As viaturas da empresa, os condutores e os ocupantes.' ),
-			array( 'saude', 'Saúde', 'Plano de saúde para os colaboradores.' ),
-			array( 'grupo', 'Vida', 'Proteção para os colaboradores e as suas famílias.' ),
-			array( 'caixa', 'Transporte de Mercadorias', 'Perdas, danos ou roubo dos bens transportados.' ),
-			array( 'engrenagem', 'Avaria de Máquinas', 'Avarias internas, erros de operação e picos de corrente.' ),
-			array( 'portatil', 'Equipamento Eletrónico', 'Computadores e outros equipamentos: incêndio, água, furto e avarias.' ),
-			array( 'pasta', 'Pacotes por Setor', 'Soluções combinadas para atividades como restauração ou comércio.' ),
+			array(
+				'Acidentes de Trabalho',
+				array( 'trabalho' ),
+				array(
+					array( '', 'Obrigatório: cobre os colaboradores durante o horário de trabalho.' ),
+				),
+			),
+			array(
+				'Automóvel',
+				array( 'frota' ),
+				array(
+					array( '', 'Viatura de substituição, proteção dos ocupantes, assistência em viagem e proteção jurídica.' ),
+				),
+			),
+			array(
+				'Multirrisco',
+				array( 'empresa', 'condominio' ),
+				array(
+					array( 'Empresas', 'Imóveis, mercadorias, máquinas e mobiliário, incluindo riscos cibernéticos.' ),
+					array( 'Alojamento Local', 'Proteção para os hóspedes e para o negócio.' ),
+					array( 'Condomínio', 'Para habitação, comércio ou escritórios, com o incêndio obrigatório.' ),
+				),
+			),
+			array(
+				'Saúde',
+				array( 'saude' ),
+				array(
+					array( '', 'Seguro de saúde para os seus colaboradores.' ),
+				),
+			),
+			array(
+				'Vida',
+				array( 'grupo' ),
+				array(
+					array( 'Vida Empresas', 'Protege as famílias dos colaboradores em caso de morte ou invalidez.' ),
+					array( 'Sem Fronteiras', 'Assistência em viagem e seguro de vida, em qualquer parte do mundo.' ),
+				),
+			),
+			array(
+				'Responsabilidade Civil',
+				array( 'rc' ),
+				array(
+					array( '', 'Danos causados a terceiros na atividade da empresa.' ),
+				),
+			),
+			array(
+				'Acidentes Pessoais',
+				array( 'acidentes' ),
+				array(
+					array( 'Colaboradores', 'Proteção 24 horas, que completa os Acidentes de Trabalho.' ),
+					array( 'Animação Turística', 'Tuk-tuk, passeios turísticos e TVDE.' ),
+					array( 'Desporto e Eventos', 'Ginásios, desporto, cultura, recreio e festas populares.' ),
+					array( 'Escolar e Tempos Livres', 'Alunos e escolas, incluindo visitas de estudo.' ),
+					array( 'Programas Ocupacionais', 'Obrigatório nos Contratos Emprego-Inserção.' ),
+				),
+			),
+			array(
+				'Outros Seguros',
+				array( 'engrenagem', 'caixa', 'portatil' ),
+				array(
+					array( 'Proteção Jurídica', 'Advogados, custos judiciais e fianças.' ),
+					array( 'Perdas de Exploração', 'Prejuízos por paragem da atividade após um sinistro.' ),
+					array( 'Avaria de Máquinas', 'Avarias internas, erros de manobra e efeitos da corrente elétrica.' ),
+					array( 'Equipamento Eletrónico', 'Incêndio, inundação, furto e avarias internas.' ),
+					array( 'Transporte de Mercadorias', 'Perdas ou danos dos bens durante o transporte.' ),
+				),
+			),
+			array(
+				'Benefícios e Soluções',
+				array( 'pasta' ),
+				array(
+					array( 'Benefícios Colaboradores', 'Saúde mental, nutrição, casa e família e trabalho remoto.' ),
+					array( 'Pacotes para Empresas', 'Os seguros do seu setor de atividade juntos num pacote.' ),
+					array( 'Corporate e Multinacionais', 'Prevenção de risco e benefícios para negócios internacionais.' ),
+				),
+			),
 		),
 	),
 );
@@ -89,21 +228,37 @@ $grupos   = array(
 			<div data-al-grupo="<?php echo esc_attr( $id ); ?>">
 				<h3 class="al-grupo__titulo"><?php echo esc_html( $grupo[0] ); ?></h3>
 				<ul class="al-grelha">
-					<?php foreach ( $grupo[1] as $seguro ) : ?>
+					<?php
+					foreach ( $grupo[1] as $cartao ) :
+						list( $categoria, $icones, $seguros ) = $cartao;
+						?>
 					<li class="al-cartao">
-						<img class="al-cartao__icone" src="<?php echo esc_url( $imagem . $seguro[0] . '.webp' ); ?>" alt="" width="400" height="400" loading="lazy" decoding="async">
-						<h4><?php echo esc_html( $seguro[1] ); ?></h4>
-						<p><?php echo esc_html( $seguro[2] ); ?></p>
+						<div class="al-cartao__arte" aria-hidden="true">
+							<?php foreach ( $icones as $n => $icone ) : ?>
+							<img class="<?php echo 0 === $n ? 'al-cartao__icone' : 'al-cartao__extra'; ?>" src="<?php echo esc_url( $imagem . $icone . '.webp' ); ?>" alt="" width="400" height="400" loading="lazy" decoding="async">
+							<?php endforeach; ?>
+						</div>
+						<h4><?php echo esc_html( $categoria ); ?></h4>
+						<ul class="al-cartao__lista">
+							<?php foreach ( $seguros as $seguro ) : ?>
+							<li>
+								<?php if ( '' !== $seguro[0] ) : ?>
+								<strong><?php echo esc_html( $seguro[0] ); ?></strong>
+								<?php endif; ?>
+								<?php echo esc_html( $seguro[1] ); ?>
+							</li>
+							<?php endforeach; ?>
+						</ul>
 						<div class="al-cartao__acoes">
-							<a href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular<span class="screen-reader-text">: <?php echo esc_html( $seguro[1] ); ?></span></a>
-							<a href="<?php echo esc_url( ales_whatsapp_url( 'Olá! Gostaria de mais informações sobre o seguro: ' . $seguro[1] . ' (' . $grupo[0] . ').' ) ); ?>" target="_blank" rel="noopener">WhatsApp<span class="screen-reader-text">: <?php echo esc_html( $seguro[1] ); ?></span></a>
+							<a href="<?php echo esc_url( $agente ); ?>" target="_blank" rel="noopener">Simular<span class="screen-reader-text">: <?php echo esc_html( $categoria ); ?></span></a>
+							<a href="<?php echo esc_url( ales_whatsapp_url( 'Olá! Gostaria de mais informações sobre seguros: ' . $categoria . ' (' . $grupo[0] . ').' ) ); ?>" target="_blank" rel="noopener">WhatsApp<span class="screen-reader-text">: <?php echo esc_html( $categoria ); ?></span></a>
 						</div>
 					</li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 			<?php endforeach; ?>
-			<p class="al-nota">Informação resumida. Não dispensa a consulta da informação pré-contratual e contratual.</p>
+			<p class="al-nota">Informação resumida. Não dispensa a consulta da informação pré-contratual e contratual legalmente exigida.</p>
 		</section>
 
 		<section class="al-cta">

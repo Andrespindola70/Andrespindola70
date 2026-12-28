@@ -61,16 +61,16 @@ async function portal(browser, url, semWebgl) {
 
 async function seguros(browser, url, semWebgl) {
 	const { p, erros } = await abrir(browser, url, semWebgl);
-	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 15, 'seguros para si');
+	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 9, 'seguros para si');
 	await p.getByRole('button', { name: 'Para empresas' }).click();
-	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 10, 'seguros para empresas');
+	assert.strictEqual(await p.locator('.al-cartao:visible').count(), 9, 'seguros para empresas');
 	// só há dois destinos: a simulação do agente e o WhatsApp.
 	const destinos = await p.locator('.al-cartao a, .al-acoes a, .al-seg__topo .al-btn').evaluateAll((l) => l.map((a) => a.href));
-	assert(destinos.length >= 50 && destinos.every((d) => d === 'https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola' || d.startsWith('https://wa.me/351924786464?text=')), 'destino inesperado');
+	assert(destinos.length === 42 && destinos.every((d) => d === 'https://agentes.tranquilidade.pt/viseu/generali-tranquilidade-agente-andre-espindola' || d.startsWith('https://wa.me/351924786464?text=')), 'destino inesperado');
 	// sem publicidade à seguradora no que se lê.
 	const lido = await p.evaluate(() => [document.title, document.body.textContent, ...[...document.querySelectorAll('meta, img')].map((e) => e.content || e.alt)].join(' '));
 	assert.doesNotMatch(lido, /tranquilidade|generali/i);
-	assert.strictEqual(await imagens(p), 36, 'imagens 3D');
+	assert.strictEqual(await imagens(p), 37, 'imagens 3D');
 	assert.strictEqual(await p.locator('.al-orbita--pronta').count(), 1, 'ícones à volta do escudo');
 	assert.deepStrictEqual(erros, []);
 	await p.close();

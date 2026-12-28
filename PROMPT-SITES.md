@@ -45,6 +45,6 @@ Desativados (não apagados) em 27/12/2026: Elementor, ElementsKit Lite, MetForm,
 
 ## Pendente
 - Ficheiros 3D próprios (porta-chaves e outros) para a impressora mostrar peças verdadeiras.
-- Seguros: n.º da ASF (`ALES_ASF`) e conferir a lista e os resumos com o site oficial (ainda vieram de pesquisa).
+- Seguros: n.º da ASF (`ALES_ASF`). A lista e os resumos vieram do site oficial em 28/12/2026; rever de vez em quando, porque os produtos mudam.
 - Decidir se o logo novo também vai para o cabeçalho do site dos transfers.
 - A confirmar: NIF no rodapé, página /crm vazia, Facebook da ALES, foto interior do Tesla, foto das moedas amarelas.
