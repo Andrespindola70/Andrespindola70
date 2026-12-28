@@ -13,7 +13,7 @@ Tema novo para https://espindola.biz/, no lugar do Hello Elementor. Preto e bran
 - Os ícones dos botões e dos seguros são imagens recortadas a que o navegador dá relevo e movimento 3D (`assets/js/icones3d.js`, com o three.js); arrastar roda-as.
 - As **fotografias não se guardam no Git** (o repositório é público): `python ferramentas/fotos_icones.py PASTA` descarrega e recorta-as; no servidor ficam em `wp-content/uploads/ales-icones/`. Onde não houver fotografia aparece o desenho de `assets/images/3d/` (o carro usa a foto do Tesla que o site já tem).
 - O tema cria as páginas `/transfer` e `/seguros` sozinho; não é preciso entrar no wp-admin.
-- Lista e resumos tirados do site oficial em 28/12/2026 (ficaram de fora campanhas, parcerias e produtos vendidos pelos bancos). Antes de publicar: preencher o n.º da ASF (`ALES_ASF` no `functions.php`).
+- Lista e resumos tirados do site oficial em 28/12/2026 (ficaram de fora campanhas, parcerias e produtos vendidos pelos bancos). O n.º da ASF fica só no servidor, em `wp-content/mu-plugins/ales-dados.php` (define `ALES_ASF`), porque este repositório é público.
 
 - Páginas: Início, Serviços, Sobre nós, Contato e Reservas (`templates/page-reservas.html`: Tesla branco e o mesmo formulário do Contato). Termos de Uso e Política de Privacidade mantêm o texto atual.
 - 3D na página inicial: o Tesla em profundidade e o escolhedor de trajetos com mapa (destinos em `patterns/trajetos.php`). Sem 3D no navegador, o resto funciona igual.
