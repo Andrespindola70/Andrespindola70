@@ -123,17 +123,22 @@
 		};
 	}
 
-	/* Cartão: a principal ao meio, à frente; as outras aos lados, mais atrás (dão a profundidade). */
+	/* Cartão: a principal ao meio, à frente; as outras encostadas, mais atrás (dão a profundidade). */
 	function cartao(cena, imagens) {
-		var lados = imagens.length === 2 ? [0.55, -1.25] : [0, -1.85, 1.85];
-		var lista = imagens.map(function (img, i) {
-			var m = i ? peca(img, 1.3, 1.15) : peca(img, 2.5, 1.75);
-			m.no.position.set(lados[i], i ? (m.alto - 1.75) / 2 + 0.1 : 0, i ? -0.7 : 0.15);
+		var lista = imagens.map(function (img, i) { return i ? peca(img, 1.6, 1.35) : peca(img, 2.5, 1.75); });
+		var principal = lista[0], esquerda = 0, direita = 0;
+		lista.forEach(function (m, i) {
+			var lado = i === 1 ? -1 : i ? 1 : 0, x = lado * (principal.largo + m.largo) * 0.43;
+			m.no.position.set(x, i ? (m.alto - principal.alto) / 2 + 0.1 : 0, i ? -0.6 : 0.15);
+			esquerda = Math.min(esquerda, x - m.largo / 2);
+			direita = Math.max(direita, x + m.largo / 2);
+		});
+		lista.forEach(function (m) {
+			m.no.position.x -= (esquerda + direita) / 2;
 			cena.add(m.no);
-			return m;
 		});
 		return {
-			el: 0.06, meio: imagens.length === 2 ? 2 : 2.55, alto: 0.98, fundo: 0.6,
+			el: 0.06, meio: (direita - esquerda) / 2 * 1.08, alto: 0.98, fundo: 0.6,
 			mexer: function (t, gira) {
 				cena.rotation.y = gira * 0.5 + (calmo.matches ? 0 : Math.sin(t * 0.5) * 0.13);
 				lista.forEach(function (m, i) {
@@ -145,7 +150,7 @@
 
 	/* A primeira imagem fica ao centro e as outras giram à volta, por trás e pela frente. */
 	function orbita(cena, imagens) {
-		var centro = peca(imagens[0], 2.2, 2.45), rx = 2.05, ry = 0.8, rz = 1.5;
+		var centro = peca(imagens[0], 1.95, 2.2), rx = 2.05, ry = 0.85, rz = 1.5;
 		centro.chao.visible = false;
 		cena.add(centro.no);
 		var aro = new THREE.Mesh(new THREE.TorusGeometry(1, 0.004, 6, 120), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28 }));
@@ -153,13 +158,13 @@
 		aro.rotation.x = Math.atan2(rz, -ry);
 		cena.add(aro);
 		var itens = imagens.slice(1).map(function (img) {
-			var m = peca(img, imagens.length > 5 ? 1.15 : 1.45, imagens.length > 5 ? 0.95 : 1.15);
+			var m = peca(img, imagens.length > 5 ? 1.35 : 1.45, imagens.length > 5 ? 1.1 : 1.15);
 			m.chao.visible = false;
 			cena.add(m.no);
 			return m;
 		});
 		return {
-			el: 0.08, meio: rx + 0.55, alto: 1.5, fundo: 1.2,
+			el: 0.08, meio: rx + 0.6, alto: 1.55, fundo: 1.2,
 			mexer: function (t, gira) {
 				centro.roda.rotation.y = gira * 0.4 + (calmo.matches ? 0 : Math.sin(t * 0.55) * 0.3);
 				itens.forEach(function (m, k) {

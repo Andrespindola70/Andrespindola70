@@ -53,7 +53,7 @@ async function pronta(p, area) {
 	await area.scrollIntoViewIfNeeded();
 	await area.locator('xpath=self::*[contains(@class, "al-3d--pronto")]').waitFor();
 	const d = await desenho(area);
-	assert(d.parte > 0.03, 'área 3D vazia');
+	assert(d.parte > 0.01, 'área 3D vazia'); // peças finas (o estetoscópio) pintam pouco
 	return d.copia;
 }
 
